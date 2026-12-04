@@ -38,65 +38,81 @@ const makeImage = () => ({
   },
 });
 
-test("next video verifies the complete file and waits for a decoded frame, then promotes without a second request", async () => {
-  const requests = [],
-    revoked = [],
-    video = new FrameProbe(),
-    progress = [];
-  const loader = createStageLoader({
-    files: { "next.mp4": { bytes: 4, sha256: digest("good") } },
-    fetcher: async (url, { cache }) => {
-      requests.push([url, cache]);
-      return new Response(
-        url === "next.mp4" ? (cache === "default" ? "evil" : "good") : "image",
+test(
+  "next video verifies the complete file and waits for a decoded frame, then promotes without a second request",
+  { timeout: 5000 },
+  async () => {
+    const requests = [],
+      revoked = [],
+      video = new FrameProbe(),
+      progress = [];
+    // Hash verification is asynchronous; event-loop turns are not a completion signal.
+    const sourceAssigned = new Promise((resolve) =>
+      video.addEventListener("loadeddata", resolve, { once: true }),
+    );
+    const loader = createStageLoader({
+      files: { "next.mp4": { bytes: 4, sha256: digest("good") } },
+      fetcher: async (url, { cache }) => {
+        requests.push([url, cache]);
+        return new Response(
+          url === "next.mp4"
+            ? cache === "default"
+              ? "evil"
+              : "good"
+            : "image",
+        );
+      },
+      retryDelays: [0],
+      makeVideo: () => video,
+      makeImage,
+      createUrl: (blob) => "blob:" + blob.type,
+      revokeUrl: (url) => revoked.push(url),
+      onProgress: (row) => progress.push(row),
+    });
+    try {
+      const stage = loader.stage({
+        current: ["now.webp"],
+        next: ["next.mp4", "next.mp4"],
+      });
+      assert.equal((await stage.currentReady)[0].image.naturalWidth, 20);
+      await sourceAssigned;
+      assert.ok(video.src);
+      assert.equal(loader.get("next.mp4"), undefined);
+      assert.deepEqual(
+        requests.filter(([url]) => url === "next.mp4"),
+        [
+          ["next.mp4", "default"],
+          ["next.mp4", "reload"],
+        ],
       );
-    },
-    retryDelays: [0],
-    makeVideo: () => video,
-    makeImage,
-    createUrl: (blob) => "blob:" + blob.type,
-    revokeUrl: (url) => revoked.push(url),
-    onProgress: (row) => progress.push(row),
-  });
-  try {
-    const stage = loader.stage({
-      current: ["now.webp"],
-      next: ["next.mp4", "next.mp4"],
-    });
-    assert.equal((await stage.currentReady)[0].image.naturalWidth, 20);
-    for (let i = 0; i < 100 && !video.src; i++) await tick();
-    assert.ok(video.src);
-    assert.equal(loader.get("next.mp4"), undefined);
-    assert.deepEqual(
-      requests.filter(([url]) => url === "next.mp4"),
-      [
-        ["next.mp4", "default"],
-        ["next.mp4", "reload"],
-      ],
-    );
-    assert.ok(
-      progress.some(
-        (row) => row.file === "next.mp4" && row.phase === "verifying",
-      ),
-    );
-    const promoted = loader.stage({
-      current: ["next.mp4"],
-      next: ["later.webp"],
-    });
-    video.frame();
-    const [clip] = await promoted.currentReady;
-    assert.deepEqual(clip.firstFrame, { width: 320, height: 180, duration: 2 });
-    assert.equal((await stage.nextReady)[0].value, clip);
-    assert.equal(loader.get("next.mp4"), clip);
-    assert.equal(video.src, "");
-    assert.equal((await promoted.nextReady)[0].status, "fulfilled");
-    assert.equal(requests.filter(([url]) => url === "next.mp4").length, 2);
-    assert.ok(revoked.includes("blob:image/webp"));
-  } finally {
-    loader.dispose();
-  }
-  assert.ok(revoked.includes("blob:video/mp4"));
-});
+      assert.ok(
+        progress.some(
+          (row) => row.file === "next.mp4" && row.phase === "verifying",
+        ),
+      );
+      const promoted = loader.stage({
+        current: ["next.mp4"],
+        next: ["later.webp"],
+      });
+      video.frame();
+      const [clip] = await promoted.currentReady;
+      assert.deepEqual(clip.firstFrame, {
+        width: 320,
+        height: 180,
+        duration: 2,
+      });
+      assert.equal((await stage.nextReady)[0].value, clip);
+      assert.equal(loader.get("next.mp4"), clip);
+      assert.equal(video.src, "");
+      assert.equal((await promoted.nextReady)[0].status, "fulfilled");
+      assert.equal(requests.filter(([url]) => url === "next.mp4").length, 2);
+      assert.ok(revoked.includes("blob:image/webp"));
+    } finally {
+      loader.dispose();
+    }
+    assert.ok(revoked.includes("blob:video/mp4"));
+  },
+);
 
 test("branch changes cancel stale queued work and abort an old probe while the new stage remains playable", async () => {
   const requests = [],
