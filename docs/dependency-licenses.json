@@ -3,6 +3,22 @@
   "scope": "npm lock inventory; installed dependencies retain their own licenses",
   "packages": [
     {
+      "name": "@emnapi/core",
+      "version": "2.0.0-beta.2",
+      "license": "MIT",
+      "development": true,
+      "optional": true,
+      "source": "https://registry.npmjs.org/@emnapi/core/-/core-2.0.0-beta.2.tgz"
+    },
+    {
+      "name": "@emnapi/runtime",
+      "version": "2.0.0-beta.2",
+      "license": "MIT",
+      "development": true,
+      "optional": true,
+      "source": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-2.0.0-beta.2.tgz"
+    },
+    {
       "name": "@emnapi/wasi-threads",
       "version": "2.2.0",
       "license": "MIT",
@@ -532,11 +548,11 @@
     },
     {
       "name": "fsevents",
-      "version": "2.3.3",
+      "version": "2.3.2",
       "license": "MIT",
       "development": true,
       "optional": true,
-      "source": "https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz"
+      "source": "https://registry.npmjs.org/fsevents/-/fsevents-2.3.2.tgz"
     },
     {
       "name": "gifuct-js",
@@ -715,14 +731,6 @@
       "source": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.62.1.tgz"
     },
     {
-      "name": "fsevents",
-      "version": "2.3.2",
-      "license": "MIT",
-      "development": true,
-      "optional": true,
-      "source": "https://registry.npmjs.org/fsevents/-/fsevents-2.3.2.tgz"
-    },
-    {
       "name": "postcss",
       "version": "8.5.34",
       "license": "MIT",
@@ -825,6 +833,14 @@
       "development": true,
       "optional": false,
       "source": "https://registry.npmjs.org/vite/-/vite-8.3.8.tgz"
+    },
+    {
+      "name": "fsevents",
+      "version": "2.3.3",
+      "license": "MIT",
+      "development": true,
+      "optional": true,
+      "source": "https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz"
     }
   ]
 }
