@@ -55,6 +55,7 @@ const controlsIntro = $("controls-intro") as HTMLDialogElement;
 controlsIntro.addEventListener("cancel", (event) => event.preventDefault());
 $("controls-start").onclick = () => {
   controlsIntro.close();
+  lastStamp = 0;
   canvas.focus({ preventScroll: true });
   frameHost.invalidate();
 };
@@ -89,8 +90,8 @@ const frameHost = new FrameHost({
   draw: frame,
   policy: () => ({
     fps: 30,
-    animated: !paused,
-    covered: document.hidden,
+    animated: !paused && !controlsIntro.open,
+    covered: document.hidden || controlsIntro.open,
     idleMs: 120,
   }),
   onError: (_phase, error) => console.error(error),

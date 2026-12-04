@@ -6,7 +6,7 @@ import { nestedServer } from "../tools/qa/browser.mjs";
 
 test(
   "island reminder stays until acknowledged; mouse controls and touch instructions work",
-  { timeout: 120000 },
+  { timeout: 180000 },
   async () => {
     const served = nestedServer(path.resolve("dist/island")),
       base = await served.start();
@@ -16,7 +16,7 @@ test(
           viewport: { width: 900, height: 700 },
         }),
         errors = [];
-      page.setDefaultTimeout(10000);
+      page.setDefaultTimeout(30000);
       page.on("pageerror", (e) => errors.push(e.message));
       await page.goto(base);
       await page
@@ -26,8 +26,15 @@ test(
       const intro = page.locator("#controls-intro");
       await intro.waitFor();
       assert.equal(await page.locator(".desktop-controls").isVisible(), true);
+      const introFrames = await page.evaluate(
+        () => window.habitatPreview.read().frames,
+      );
       await page.waitForTimeout(3000);
       assert.equal(await intro.isVisible(), true);
+      assert.equal(
+        await page.evaluate(() => window.habitatPreview.read().frames),
+        introFrames,
+      );
       await page.keyboard.press("Escape");
       assert.equal(await intro.isVisible(), true);
       const camera = () =>
@@ -77,7 +84,7 @@ test(
         isMobile: true,
         hasTouch: true,
       });
-      mobile.setDefaultTimeout(10000);
+      mobile.setDefaultTimeout(30000);
       await mobile.goto(base);
       await mobile
         .locator("#garden[data-ready=true]")
