@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "readmeIntro": "# 神犬大黄狗\n\nShenquan Dahuanggou · 从小游戏实践整理的开发框架\n\n我把自己这些年做小游戏积累的一套开发框架放到了 GitHub。它不能帮你想出好玩法，也不能保证你做出好游戏。但如果它能让你少踩几个我踩过的坑，我觉得这件事就有意义。\n\n这是一套按需引入的 JavaScript 模块与开发工具。你可以阅读、复制、修改核心代码，并放进自己的项目。原有代码和本次公开的自有素材采用 [MIT](LICENSE)；第三方部分保留[各自许可](THIRD_PARTY_NOTICES.md)。\n\n## 先跑完整示例\n\n需要 Node 22.12+，推荐 Node 24。运行时模块在浏览器执行，Node 用于开发和构建。\n\n```sh\nnpm ci\nnpm run doctor\nnpm run dev\n```\n\n打开终端给出的本机网址。完整示例是《养一个岛》的 **48×48 生境模式**：原有 3D 画面、24 种动物、地形编辑、气候、动物行为和存档都包含在源码中。它与后续 181 种动物的大世界版本有所区别，见[示例说明](docs/island.md)。\n\n```sh\nnpm test\nnpm run build\nnpm run preview\n```\n\n## 它能帮你规避哪些问题\n\n- 多个循环互相争抢、场景退出后仍在重绘：统一帧宿主与成对清理。\n- 重复载入、取消后迟到结果覆盖当前场景、失败后一直等待：资源优先级、取消与有上限的重试。\n- 一个场景释放了另一个场景还在用的图片或纹理：显式资源租约与引用计数。\n- 存储失败却显示成功、卸载后留下事件：可观察的保存状态与生命周期。\n- 需要骨骼、Pixi 或字体处理时整份复制专用脚本：可选适配器、静态 Pixi 构建、字体子集和缺字检查。\n- 把本机账号、制作资料和缓存一起发布：源码检查与明确的公开边界。\n\n它不承诺快速开发，也不承诺降低所有开发门槛。玩法、故事、美术、操控、设备性能和真人难度都需要你自己判断。轻量绘制入口不等于完整通用渲染引擎；需要场景图、滤镜等功能时，可接入 Pixi 等已有实现。\n\n![养一个岛手机界面](docs/images/island-mobile.png)\n\n## 在自己的项目使用\n\n```js\nimport {FrameHost, SceneScope, ResourcePool, PluginRegistry} from './src/index.mjs';\n```\n\n也可以只复制或引用需要的单个模块。小岛的命名界面、统一调度与资源生命周期展示了实际接法；[架构说明](docs/architecture.md)和[工具指南](docs/tools.md)解释接口与边界。\n\n## 经验也一起公开\n\n[经验文档](docs/experience/开发经验参考.md)保留了首屏、暂停、坐标、素材、叙事、反馈、测试和发布中踩过的坑。它们是方法与案例，不是统一美术或玩法模板；原项目的私有账号、渠道业务和回执不附带。\n\n## 维护边界\n\n这是个人维护项目。欢迎范围合理、可复现的 Issue 和 PR；没有响应时限、随叫随到、免费定制或长期兼容承诺。是否处理、何时处理及是否合并，由维护者按时间和项目方向决定。见[贡献说明](CONTRIBUTING.md)。\n",
+  "documents": [
+    {
+      "path": "docs/architecture.md",
+      "group": "架构与边界",
+      "summary": "调度、生命周期、插件、渲染与验证范围",
+      "keywords": [
+        "生命周期",
+        "插件",
+        "引用计数"
+      ],
+      "sections": [
+        "内核与可选适配器",
+        "生命周期与共享资源"
+      ]
+    },
+    {
+      "path": "docs/tools.md",
+      "group": "工具接入",
+      "summary": "资源租约、静态 Pixi、字体子集与开发检查",
+      "keywords": [
+        "Pixi",
+        "字体",
+        "插件"
+      ],
+      "sections": [
+        "Pixi 静态实现",
+        "字体子集与缺字"
+      ]
+    },
+    {
+      "path": "docs/island.md",
+      "group": "完整示例",
+      "summary": "养一个岛48×48生境模式：源码、美术、运行与改造入口",
+      "keywords": [
+        "小岛",
+        "示例",
+        "3D"
+      ],
+      "sections": [
+        "本次公开范围",
+        "从哪里读代码"
+      ]
+    },
+    {
+      "path": "docs/dependency-licenses.json",
+      "group": "许可证",
+      "summary": "已锁 npm 开发依赖的版本、来源和许可证清单",
+      "keywords": [
+        "MIT",
+        "MPL",
+        "依赖",
+        "授权"
+      ],
+      "sections": []
+    },
+    {
+      "path": "docs/experience/开发经验参考.md",
+      "group": "开发经验",
+      "summary": "开发经验参考：项目中的问题、处理方法和验证边界",
+      "keywords": [
+        "经验",
+        "开发",
+        "开发经验参考"
+      ],
+      "sections": []
+    },
+    {
+      "path": "docs/experience/统一绘制与首屏资源规范.md",
+      "group": "开发经验",
+      "summary": "统一绘制与首屏资源规范：项目中的问题、处理方法和验证边界",
+      "keywords": [
+        "经验",
+        "开发",
+        "统一绘制与首屏资源规范"
+      ],
+      "sections": []
+    },
+    {
+      "path": "docs/experience/作品变体与无默认外观规范.md",
+      "group": "开发经验",
+      "summary": "作品变体与无默认外观规范：项目中的问题、处理方法和验证边界",
+      "keywords": [
+        "经验",
+        "开发",
+        "作品变体与无默认外观规范"
+      ],
+      "sections": []
+    },
+    {
+      "path": "docs/experience/内置输入法与横屏接入.md",
+      "group": "开发经验",
+      "summary": "内置输入法与横屏接入：项目中的问题、处理方法和验证边界",
+      "keywords": [
+        "经验",
+        "开发",
+        "内置输入法与横屏接入"
+      ],
+      "sections": []
+    },
+    {
+      "path": "docs/experience/图集与自适应画质.md",
+      "group": "开发经验",
+      "summary": "图集与自适应画质：项目中的问题、处理方法和验证边界",
+      "keywords": [
+        "经验",
+        "开发",
+        "图集与自适应画质"
+      ],
+      "sections": []
+    },
+    {
+      "path": "docs/experience/透视贴片与合成缓存.md",
+      "group": "开发经验",
+      "summary": "透视贴片与合成缓存：项目中的问题、处理方法和验证边界",
+      "keywords": [
+        "经验",
+        "开发",
+        "透视贴片与合成缓存"
+      ],
+      "sections": []
+    },
+    {
+      "path": "docs/experience/加密与压缩边界.md",
+      "group": "开发经验",
+      "summary": "加密与压缩边界：项目中的问题、处理方法和验证边界",
+      "keywords": [
+        "经验",
+        "开发",
+        "加密与压缩边界"
+      ],
+      "sections": []
+    }
+  ]
+}

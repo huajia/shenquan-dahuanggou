@@ -1,0 +1,552 @@
+{
+  "schema": 1,
+  "catalogSha256": "0b9158336985199edfcda69c28af4e4602283615ccc2efb29664a2c8eab7f189",
+  "documents": [
+    {
+      "path": "docs/architecture.md",
+      "group": "架构与边界",
+      "summary": "调度、生命周期、插件、渲染与验证范围",
+      "keywords": [
+        "生命周期",
+        "插件",
+        "引用计数"
+      ],
+      "sections": [
+        {
+          "title": "适用范围与模块边界",
+          "level": 1,
+          "start": 1,
+          "end": 28
+        },
+        {
+          "title": "它解决哪些问题",
+          "level": 2,
+          "start": 3,
+          "end": 10
+        },
+        {
+          "title": "内核与可选适配器",
+          "level": 2,
+          "start": 11,
+          "end": 18
+        },
+        {
+          "title": "生命周期与共享资源",
+          "level": 2,
+          "start": 19,
+          "end": 24
+        },
+        {
+          "title": "验证边界",
+          "level": 2,
+          "start": 25,
+          "end": 28
+        }
+      ],
+      "sha256": "bdfd59ee9f35530fb4486a0dee2cae8ef85dee555c7cf11c030253a18f5df421",
+      "lines": 28,
+      "locations": [
+        {
+          "title": "内核与可选适配器",
+          "level": 2,
+          "start": 11,
+          "end": 18
+        },
+        {
+          "title": "生命周期与共享资源",
+          "level": 2,
+          "start": 19,
+          "end": 24
+        }
+      ]
+    },
+    {
+      "path": "docs/tools.md",
+      "group": "工具接入",
+      "summary": "资源租约、静态 Pixi、字体子集与开发检查",
+      "keywords": [
+        "Pixi",
+        "字体",
+        "插件"
+      ],
+      "sections": [
+        {
+          "title": "工具与适配器",
+          "level": 1,
+          "start": 1,
+          "end": 92
+        },
+        {
+          "title": "资源与插件",
+          "level": 2,
+          "start": 3,
+          "end": 23
+        },
+        {
+          "title": "Pixi 静态实现",
+          "level": 2,
+          "start": 24,
+          "end": 47
+        },
+        {
+          "title": "字体子集与缺字",
+          "level": 2,
+          "start": 48,
+          "end": 68
+        },
+        {
+          "title": "开发与发布检查",
+          "level": 2,
+          "start": 69,
+          "end": 74
+        },
+        {
+          "title": "页面内协作任务与平台限制",
+          "level": 2,
+          "start": 75,
+          "end": 92
+        }
+      ],
+      "sha256": "94c42b8fc8533730537df7704de32f0530a9d83d114645ff7f72d32f2af765b3",
+      "lines": 92,
+      "locations": [
+        {
+          "title": "Pixi 静态实现",
+          "level": 2,
+          "start": 24,
+          "end": 47
+        },
+        {
+          "title": "字体子集与缺字",
+          "level": 2,
+          "start": 48,
+          "end": 68
+        }
+      ]
+    },
+    {
+      "path": "docs/island.md",
+      "group": "完整示例",
+      "summary": "养一个岛48×48生境模式：源码、美术、运行与改造入口",
+      "keywords": [
+        "小岛",
+        "示例",
+        "3D"
+      ],
+      "sections": [
+        {
+          "title": "《养一个岛》完整示例",
+          "level": 1,
+          "start": 1,
+          "end": 30
+        },
+        {
+          "title": "本次公开范围",
+          "level": 2,
+          "start": 3,
+          "end": 10
+        },
+        {
+          "title": "如何运行和玩",
+          "level": 2,
+          "start": 11,
+          "end": 18
+        },
+        {
+          "title": "从哪里读代码",
+          "level": 2,
+          "start": 19,
+          "end": 30
+        }
+      ],
+      "sha256": "af8584c41d9456a164593d36e36bd01d1f02c7d40f3f2eb29d8b23ed0cda53f4",
+      "lines": 30,
+      "locations": [
+        {
+          "title": "本次公开范围",
+          "level": 2,
+          "start": 3,
+          "end": 10
+        },
+        {
+          "title": "从哪里读代码",
+          "level": 2,
+          "start": 19,
+          "end": 30
+        }
+      ]
+    },
+    {
+      "path": "docs/dependency-licenses.json",
+      "group": "许可证",
+      "summary": "已锁 npm 开发依赖的版本、来源和许可证清单",
+      "keywords": [
+        "MIT",
+        "MPL",
+        "依赖",
+        "授权"
+      ],
+      "sections": [],
+      "sha256": "6e91c582f7938797a642bce4ca6d9070b26a2895fe908ce1447a1ef0ffdecec7",
+      "lines": 799,
+      "locations": []
+    },
+    {
+      "path": "docs/experience/开发经验参考.md",
+      "group": "开发经验",
+      "summary": "开发经验参考：项目中的问题、处理方法和验证边界",
+      "keywords": [
+        "经验",
+        "开发",
+        "开发经验参考"
+      ],
+      "sections": [
+        {
+          "title": "开发经验参考",
+          "level": 1,
+          "start": 1,
+          "end": 69
+        },
+        {
+          "title": "玩家先玩明白，再逐渐发现",
+          "level": 2,
+          "start": 7,
+          "end": 13
+        },
+        {
+          "title": "文案服务当下，开发说明留开发侧",
+          "level": 2,
+          "start": 14,
+          "end": 22
+        },
+        {
+          "title": "人物与故事要留下没说完的部分",
+          "level": 2,
+          "start": 23,
+          "end": 31
+        },
+        {
+          "title": "AI 开发最常见的偷懒",
+          "level": 2,
+          "start": 32,
+          "end": 40
+        },
+        {
+          "title": "菜单、选择与原画边框",
+          "level": 2,
+          "start": 41,
+          "end": 52
+        },
+        {
+          "title": "工程与素材",
+          "level": 2,
+          "start": 53,
+          "end": 63
+        },
+        {
+          "title": "参考如何使用",
+          "level": 2,
+          "start": 64,
+          "end": 69
+        }
+      ],
+      "sha256": "22918468f7db1ac63f82138c1ef677b0f84eee9df992d4366320e815e92b22eb",
+      "lines": 69,
+      "locations": []
+    },
+    {
+      "path": "docs/experience/统一绘制与首屏资源规范.md",
+      "group": "开发经验",
+      "summary": "统一绘制与首屏资源规范：项目中的问题、处理方法和验证边界",
+      "keywords": [
+        "经验",
+        "开发",
+        "统一绘制与首屏资源规范"
+      ],
+      "sections": [
+        {
+          "title": "统一绘制、暂停与首屏资源",
+          "level": 1,
+          "start": 1,
+          "end": 92
+        },
+        {
+          "title": "绘制由一个宿主管理",
+          "level": 2,
+          "start": 9,
+          "end": 16
+        },
+        {
+          "title": "菜单暂停时不重画同一帧",
+          "level": 2,
+          "start": 17,
+          "end": 27
+        },
+        {
+          "title": "有界缓存与分频",
+          "level": 2,
+          "start": 28,
+          "end": 36
+        },
+        {
+          "title": "首屏可玩，再加载其余资源",
+          "level": 2,
+          "start": 37,
+          "end": 80
+        },
+        {
+          "title": "加载途中刷新与启动恢复",
+          "level": 3,
+          "start": 48,
+          "end": 57
+        },
+        {
+          "title": "玩当前段时准备下一段",
+          "level": 3,
+          "start": 58,
+          "end": 80
+        },
+        {
+          "title": "点击与原画菜单",
+          "level": 2,
+          "start": 81,
+          "end": 88
+        },
+        {
+          "title": "交付边界",
+          "level": 2,
+          "start": 89,
+          "end": 92
+        }
+      ],
+      "sha256": "d85c063da2afa8450ac9ae656f3d623c3c1b0b6616086244933fe9c6e8d5fe8b",
+      "lines": 92,
+      "locations": []
+    },
+    {
+      "path": "docs/experience/作品变体与无默认外观规范.md",
+      "group": "开发经验",
+      "summary": "作品变体与无默认外观规范：项目中的问题、处理方法和验证边界",
+      "keywords": [
+        "经验",
+        "开发",
+        "作品变体与无默认外观规范"
+      ],
+      "sections": [
+        {
+          "title": "作品拥有外观，引擎提供能力",
+          "level": 1,
+          "start": 1,
+          "end": 94
+        },
+        {
+          "title": "接手时按这个顺序",
+          "level": 2,
+          "start": 7,
+          "end": 14
+        },
+        {
+          "title": "默认完全不显示加载 UI",
+          "level": 2,
+          "start": 15,
+          "end": 55
+        },
+        {
+          "title": "构建为作品的变体",
+          "level": 2,
+          "start": 56,
+          "end": 84
+        },
+        {
+          "title": "效率与生命周期",
+          "level": 2,
+          "start": 85,
+          "end": 94
+        }
+      ],
+      "sha256": "e4a7607384105739a0660873d6438fc2417b1f9f9006233692ece5aa2d07f714",
+      "lines": 94,
+      "locations": []
+    },
+    {
+      "path": "docs/experience/内置输入法与横屏接入.md",
+      "group": "开发经验",
+      "summary": "内置输入法与横屏接入：项目中的问题、处理方法和验证边界",
+      "keywords": [
+        "经验",
+        "开发",
+        "内置输入法与横屏接入"
+      ],
+      "sections": [
+        {
+          "title": "内置输入法与横屏接入",
+          "level": 1,
+          "start": 1,
+          "end": 34
+        },
+        {
+          "title": "输入窗口默认规则",
+          "level": 2,
+          "start": 5,
+          "end": 10
+        },
+        {
+          "title": "模块与使用",
+          "level": 2,
+          "start": 11,
+          "end": 17
+        },
+        {
+          "title": "仅有横屏需要的项目启用旋转",
+          "level": 2,
+          "start": 18,
+          "end": 25
+        },
+        {
+          "title": "两个项目的回流与核验",
+          "level": 2,
+          "start": 26,
+          "end": 34
+        }
+      ],
+      "sha256": "82ab3c53281fe3cc6713972cbf9043b95c79376c55da76c32d8b621096904f8c",
+      "lines": 34,
+      "locations": []
+    },
+    {
+      "path": "docs/experience/图集与自适应画质.md",
+      "group": "开发经验",
+      "summary": "图集与自适应画质：项目中的问题、处理方法和验证边界",
+      "keywords": [
+        "经验",
+        "开发",
+        "图集与自适应画质"
+      ],
+      "sections": [
+        {
+          "title": "图集与自适应画质",
+          "level": 1,
+          "start": 1,
+          "end": 92
+        },
+        {
+          "title": "无损图集构建",
+          "level": 2,
+          "start": 7,
+          "end": 34
+        },
+        {
+          "title": "运行时消费",
+          "level": 2,
+          "start": 35,
+          "end": 56
+        },
+        {
+          "title": "自适应画质",
+          "level": 2,
+          "start": 57,
+          "end": 80
+        },
+        {
+          "title": "验证与边界",
+          "level": 2,
+          "start": 81,
+          "end": 92
+        }
+      ],
+      "sha256": "51163ab03e9aad86debbc3e61c15925cc20b35b5ac163675e7b14146f30e318f",
+      "lines": 92,
+      "locations": []
+    },
+    {
+      "path": "docs/experience/透视贴片与合成缓存.md",
+      "group": "开发经验",
+      "summary": "透视贴片与合成缓存：项目中的问题、处理方法和验证边界",
+      "keywords": [
+        "经验",
+        "开发",
+        "透视贴片与合成缓存"
+      ],
+      "sections": [
+        {
+          "title": "透视贴片与合成缓存",
+          "level": 1,
+          "start": 1,
+          "end": 37
+        },
+        {
+          "title": "为什么两片三角形不够",
+          "level": 2,
+          "start": 7,
+          "end": 12
+        },
+        {
+          "title": "为什么先合成再裁切",
+          "level": 2,
+          "start": 13,
+          "end": 20
+        },
+        {
+          "title": "缓存和生命周期",
+          "level": 2,
+          "start": 21,
+          "end": 29
+        },
+        {
+          "title": "当前证据及边界",
+          "level": 2,
+          "start": 30,
+          "end": 37
+        }
+      ],
+      "sha256": "233cfbbbe18a50a3ce65da8be92be89e494d5d7b61f033b7b9d9f2b00359b227",
+      "lines": 37,
+      "locations": []
+    },
+    {
+      "path": "docs/experience/加密与压缩边界.md",
+      "group": "开发经验",
+      "summary": "加密与压缩边界：项目中的问题、处理方法和验证边界",
+      "keywords": [
+        "经验",
+        "开发",
+        "加密与压缩边界"
+      ],
+      "sections": [
+        {
+          "title": "加密与压缩边界",
+          "level": 1,
+          "start": 1,
+          "end": 53
+        },
+        {
+          "title": "三种用途分开",
+          "level": 2,
+          "start": 5,
+          "end": 14
+        },
+        {
+          "title": "运营报告复用",
+          "level": 2,
+          "start": 15,
+          "end": 32
+        },
+        {
+          "title": "私有归档命令",
+          "level": 2,
+          "start": 33,
+          "end": 47
+        },
+        {
+          "title": "审计不能被加密取代",
+          "level": 2,
+          "start": 48,
+          "end": 53
+        }
+      ],
+      "sha256": "fbf7c87f7fd69bf091d99090bcb39b20b010833b489ccae2f2cf25c7a39c088d",
+      "lines": 53,
+      "locations": []
+    }
+  ]
+}

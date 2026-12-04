@@ -1,0 +1,1072 @@
+{
+  "columns": 8,
+  "rows": 6,
+  "tile": 256,
+  "count": 48,
+  "file": "vector-plants.webp",
+  "source_pixels": [
+    1254,
+    1254
+  ],
+  "plants": [
+    {
+      "index": 1,
+      "id": "tropical-palm",
+      "name": "棕榈",
+      "climate": "tropical",
+      "row": 1,
+      "column": 1,
+      "box": [
+        -0.4886337608795236,
+        -0.05084745762711865,
+        1.0847457627118644,
+        1.0847457627118644
+      ],
+      "height": 3.8,
+      "source_crop": [
+        0,
+        0,
+        314,
+        314
+      ],
+      "root": [
+        115.31756756756756,
+        244
+      ],
+      "opaque_pixels": 24132
+    },
+    {
+      "index": 2,
+      "id": "banana",
+      "name": "芭蕉",
+      "climate": "tropical",
+      "row": 1,
+      "column": 2,
+      "box": [
+        -0.5408621960206337,
+        -0.05217391304347826,
+        1.1130434782608696,
+        1.1130434782608696
+      ],
+      "height": 2.8,
+      "source_crop": [
+        314,
+        0,
+        627,
+        314
+      ],
+      "root": [
+        124.39830508474576,
+        244
+      ],
+      "opaque_pixels": 27535
+    },
+    {
+      "index": 3,
+      "id": "monstera",
+      "name": "龟背竹",
+      "climate": "tropical",
+      "row": 1,
+      "column": 3,
+      "box": [
+        -0.6640291806958474,
+        -0.05555555555555555,
+        1.1851851851851851,
+        1.1851851851851851
+      ],
+      "height": 0.65,
+      "source_crop": [
+        627,
+        0,
+        940,
+        314
+      ],
+      "root": [
+        143.43030303030304,
+        244
+      ],
+      "opaque_pixels": 30350
+    },
+    {
+      "index": 4,
+      "id": "mangrove",
+      "name": "红树林",
+      "climate": "tropical",
+      "row": 1,
+      "column": 4,
+      "box": [
+        -0.5184359203092477,
+        -0.05084745762711865,
+        1.0847457627118644,
+        1.0847457627118644
+      ],
+      "height": 3.5,
+      "source_crop": [
+        940,
+        0,
+        1254,
+        314
+      ],
+      "root": [
+        122.35087719298245,
+        244
+      ],
+      "opaque_pixels": 26402
+    },
+    {
+      "index": 5,
+      "id": "oak",
+      "name": "橡树",
+      "climate": "temperate",
+      "row": 1,
+      "column": 5,
+      "box": [
+        -0.5400188323917138,
+        -0.05084745762711865,
+        1.0847457627118644,
+        1.0847457627118644
+      ],
+      "height": 3.7,
+      "source_crop": [
+        0,
+        314,
+        314,
+        627
+      ],
+      "root": [
+        127.44444444444444,
+        244
+      ],
+      "opaque_pixels": 32995
+    },
+    {
+      "index": 6,
+      "id": "birch",
+      "name": "白桦",
+      "climate": "temperate",
+      "row": 1,
+      "column": 6,
+      "box": [
+        -0.5463128159381504,
+        -0.05084745762711865,
+        1.0847457627118644,
+        1.0847457627118644
+      ],
+      "height": 4.2,
+      "source_crop": [
+        314,
+        314,
+        627,
+        627
+      ],
+      "root": [
+        128.9298245614035,
+        244
+      ],
+      "opaque_pixels": 24487
+    },
+    {
+      "index": 7,
+      "id": "fern",
+      "name": "蕨草",
+      "climate": "temperate",
+      "row": 1,
+      "column": 7,
+      "box": [
+        -0.7487018095987411,
+        -0.05853658536585366,
+        1.248780487804878,
+        1.248780487804878
+      ],
+      "height": 0.55,
+      "source_crop": [
+        627,
+        314,
+        940,
+        627
+      ],
+      "root": [
+        153.48387096774192,
+        244
+      ],
+      "opaque_pixels": 27742
+    },
+    {
+      "index": 8,
+      "id": "flowering-shrub",
+      "name": "花灌木",
+      "climate": "temperate",
+      "row": 1,
+      "column": 8,
+      "box": [
+        -0.5614035087719298,
+        -0.05333333333333334,
+        1.1377777777777778,
+        1.1377777777777778
+      ],
+      "height": 0.8,
+      "source_crop": [
+        940,
+        314,
+        1254,
+        627
+      ],
+      "root": [
+        126.3157894736842,
+        244
+      ],
+      "opaque_pixels": 35275
+    },
+    {
+      "index": 9,
+      "id": "spruce",
+      "name": "云杉",
+      "climate": "cold",
+      "row": 2,
+      "column": 1,
+      "box": [
+        -0.5441094748541261,
+        -0.05084745762711865,
+        1.0847457627118644,
+        1.0847457627118644
+      ],
+      "height": 4.3,
+      "source_crop": [
+        0,
+        627,
+        314,
+        940
+      ],
+      "root": [
+        128.40983606557376,
+        244
+      ],
+      "opaque_pixels": 23508
+    },
+    {
+      "index": 10,
+      "id": "snow-fir",
+      "name": "冷杉",
+      "climate": "cold",
+      "row": 2,
+      "column": 2,
+      "box": [
+        -0.5375651890482399,
+        -0.05084745762711865,
+        1.0847457627118644,
+        1.0847457627118644
+      ],
+      "height": 4,
+      "source_crop": [
+        314,
+        627,
+        627,
+        940
+      ],
+      "root": [
+        126.86538461538461,
+        244
+      ],
+      "opaque_pixels": 23722
+    },
+    {
+      "index": 11,
+      "id": "alpine-shrub",
+      "name": "高山矮灌木",
+      "climate": "cold",
+      "row": 2,
+      "column": 3,
+      "box": [
+        -0.6962962962962963,
+        -0.06666666666666667,
+        1.4222222222222223,
+        1.4222222222222223
+      ],
+      "height": 0.65,
+      "source_crop": [
+        627,
+        627,
+        940,
+        940
+      ],
+      "root": [
+        125.33333333333333,
+        244
+      ],
+      "opaque_pixels": 25728,
+      "source": "authored-cold-shrub-20261129"
+    },
+    {
+      "index": 12,
+      "id": "alpine-grass",
+      "name": "高山草簇",
+      "climate": "cold",
+      "row": 2,
+      "column": 4,
+      "box": [
+        -0.5593760814752559,
+        -0.05309734513274336,
+        1.1327433628318584,
+        1.1327433628318584
+      ],
+      "height": 0.4,
+      "source_crop": [
+        940,
+        627,
+        1254,
+        940
+      ],
+      "root": [
+        126.41899441340782,
+        244
+      ],
+      "opaque_pixels": 24464
+    },
+    {
+      "index": 13,
+      "id": "saguaro",
+      "name": "柱状仙人掌",
+      "climate": "arid",
+      "row": 2,
+      "column": 5,
+      "box": [
+        -0.5538502602428934,
+        -0.05084745762711865,
+        1.0847457627118644,
+        1.0847457627118644
+      ],
+      "height": 2.1,
+      "source_crop": [
+        0,
+        940,
+        314,
+        1254
+      ],
+      "root": [
+        130.70866141732284,
+        244
+      ],
+      "opaque_pixels": 22592
+    },
+    {
+      "index": 14,
+      "id": "prickly-pear",
+      "name": "仙人掌",
+      "climate": "arid",
+      "row": 2,
+      "column": 6,
+      "box": [
+        -0.5365274657953849,
+        -0.05084745762711865,
+        1.0847457627118644,
+        1.0847457627118644
+      ],
+      "height": 1.4,
+      "source_crop": [
+        314,
+        940,
+        627,
+        1254
+      ],
+      "root": [
+        126.62048192771084,
+        244
+      ],
+      "opaque_pixels": 27798
+    },
+    {
+      "index": 15,
+      "id": "agave",
+      "name": "龙舌兰",
+      "climate": "arid",
+      "row": 2,
+      "column": 7,
+      "box": [
+        -0.5724031007751937,
+        -0.05581395348837209,
+        1.1906976744186046,
+        1.1906976744186046
+      ],
+      "height": 0.6,
+      "source_crop": [
+        627,
+        940,
+        940,
+        1254
+      ],
+      "root": [
+        123.06666666666666,
+        244
+      ],
+      "opaque_pixels": 29665
+    },
+    {
+      "index": 16,
+      "id": "dry-shrub",
+      "name": "旱生灌木",
+      "climate": "arid",
+      "row": 2,
+      "column": 8,
+      "box": [
+        -0.5595149631831385,
+        -0.05309734513274336,
+        1.1327433628318584,
+        1.1327433628318584
+      ],
+      "height": 0.65,
+      "source_crop": [
+        940,
+        940,
+        1254,
+        1254
+      ],
+      "root": [
+        126.45038167938931,
+        244
+      ],
+      "opaque_pixels": 31757
+    },
+    {
+      "index": 17,
+      "id": "acacia",
+      "name": "伞冠金合欢",
+      "climate": "arid",
+      "row": 3,
+      "column": 1,
+      "box": [
+        -0.5,
+        -0.05,
+        1,
+        1
+      ],
+      "height": 1,
+      "vectorDerivedFrom": "oak.svg",
+      "source": "local-svg-biome-extension-20261129"
+    },
+    {
+      "index": 18,
+      "id": "bamboo",
+      "name": "竹丛",
+      "climate": "tropical",
+      "row": 3,
+      "column": 2,
+      "box": [
+        -0.5,
+        -0.05,
+        1,
+        1
+      ],
+      "height": 3,
+      "vectorDerivedFrom": "authored-curved-paths",
+      "source": "local-svg-biome-extension-20261129"
+    },
+    {
+      "index": 19,
+      "id": "banyan",
+      "name": "热带榕树",
+      "climate": "tropical",
+      "row": 3,
+      "column": 3,
+      "box": [
+        -0.5,
+        -0.05,
+        1,
+        1
+      ],
+      "height": 3,
+      "vectorDerivedFrom": "mangrove.svg",
+      "source": "local-svg-biome-extension-20261129"
+    },
+    {
+      "index": 20,
+      "id": "tree-fern",
+      "name": "树蕨",
+      "climate": "tropical",
+      "row": 3,
+      "column": 4,
+      "box": [
+        -0.5,
+        -0.05,
+        1,
+        1
+      ],
+      "height": 3,
+      "vectorDerivedFrom": "fern.svg",
+      "source": "local-svg-biome-extension-20261129"
+    },
+    {
+      "index": 21,
+      "id": "dwarf-willow",
+      "name": "矮柳",
+      "climate": "cold",
+      "row": 3,
+      "column": 5,
+      "box": [
+        -0.5,
+        -0.05,
+        1,
+        1
+      ],
+      "height": 1,
+      "source": "authored-cold-shrub-20261129"
+    },
+    {
+      "index": 22,
+      "id": "tundra-moss",
+      "name": "苔原苔丛",
+      "climate": "cold",
+      "row": 3,
+      "column": 6,
+      "box": [
+        -0.5,
+        -0.05,
+        1,
+        1
+      ],
+      "height": 1,
+      "vectorDerivedFrom": "alpine-grass.svg",
+      "source": "local-svg-biome-extension-20261129"
+    },
+    {
+      "index": 23,
+      "id": "rock-lichen",
+      "name": "岩生地衣",
+      "climate": "alpine",
+      "row": 3,
+      "column": 7,
+      "box": [
+        -0.5,
+        -0.05,
+        1,
+        1
+      ],
+      "height": 1,
+      "vectorDerivedFrom": "fern.svg",
+      "source": "local-svg-biome-extension-20261129"
+    },
+    {
+      "index": 24,
+      "id": "larch",
+      "name": "落叶松",
+      "climate": "cold",
+      "row": 3,
+      "column": 8,
+      "box": [
+        -0.5,
+        -0.05,
+        1,
+        1
+      ],
+      "height": 1,
+      "vectorDerivedFrom": "spruce.svg",
+      "source": "local-svg-biome-extension-20261129"
+    },
+    {
+      "index": 25,
+      "id": "tamarisk",
+      "name": "红柳",
+      "climate": "arid",
+      "row": 4,
+      "column": 1,
+      "box": [
+        -0.5,
+        -0.05,
+        1,
+        1
+      ],
+      "height": 1,
+      "vectorDerivedFrom": "birch.svg",
+      "source": "local-svg-biome-extension-20261129"
+    },
+    {
+      "index": 26,
+      "id": "desert-grass",
+      "name": "荒漠针茅",
+      "climate": "arid",
+      "row": 4,
+      "column": 2,
+      "box": [
+        -0.5,
+        -0.05,
+        1,
+        1
+      ],
+      "height": 1,
+      "vectorDerivedFrom": "alpine-grass.svg",
+      "source": "local-svg-biome-extension-20261129"
+    },
+    {
+      "index": 27,
+      "id": "aloe",
+      "name": "芦荟",
+      "climate": "arid",
+      "row": 4,
+      "column": 3,
+      "box": [
+        -0.5,
+        -0.05,
+        1,
+        1
+      ],
+      "height": 1,
+      "vectorDerivedFrom": "agave.svg",
+      "source": "local-svg-biome-extension-20261129"
+    },
+    {
+      "index": 28,
+      "id": "saltbush",
+      "name": "盐生灌丛",
+      "climate": "arid",
+      "row": 4,
+      "column": 4,
+      "box": [
+        -0.5,
+        -0.05,
+        1,
+        1
+      ],
+      "height": 1,
+      "vectorDerivedFrom": "dry-shrub.svg",
+      "source": "local-svg-biome-extension-20261129"
+    },
+    {
+      "index": 29,
+      "id": "reeds",
+      "name": "芦苇",
+      "climate": "wetland",
+      "row": 4,
+      "column": 5,
+      "box": [
+        -0.5,
+        -0.05,
+        1,
+        1
+      ],
+      "height": 1,
+      "vectorDerivedFrom": "authored-curved-paths",
+      "source": "local-svg-biome-extension-20261129"
+    },
+    {
+      "index": 30,
+      "id": "cattails",
+      "name": "香蒲",
+      "climate": "wetland",
+      "row": 4,
+      "column": 6,
+      "box": [
+        -0.5,
+        -0.05,
+        1,
+        1
+      ],
+      "height": 1,
+      "vectorDerivedFrom": "authored-curved-paths",
+      "source": "local-svg-biome-extension-20261129"
+    },
+    {
+      "index": 31,
+      "id": "heath",
+      "name": "寒地石楠",
+      "climate": "cold",
+      "row": 4,
+      "column": 7,
+      "box": [
+        -0.5,
+        -0.05,
+        1,
+        1
+      ],
+      "height": 1,
+      "vectorDerivedFrom": "flowering-shrub.svg",
+      "source": "local-svg-biome-extension-20261129"
+    },
+    {
+      "index": 32,
+      "id": "alpine-flowers",
+      "name": "高山花丛",
+      "climate": "alpine",
+      "row": 4,
+      "column": 8,
+      "box": [
+        -0.5,
+        -0.05,
+        1,
+        1
+      ],
+      "height": 1,
+      "vectorDerivedFrom": "flowering-shrub.svg",
+      "source": "local-svg-biome-extension-20261129"
+    },
+    {
+      "index": 33,
+      "id": "mountain-pine",
+      "name": "山地松",
+      "climate": "mountain",
+      "row": 9,
+      "column": 1,
+      "box": [
+        -0.5614035087719298,
+        -0.05263157894736842,
+        1.1228070175438596,
+        1.1228070175438596
+      ],
+      "height": 3,
+      "source": "work/mountain-plants-20261129/sheet.png",
+      "source_crop": [
+        50,
+        19,
+        672,
+        703
+      ],
+      "svg": "vectors/mountain-pine.svg"
+    },
+    {
+      "index": 34,
+      "id": "himalayan-cedar",
+      "name": "山地雪松",
+      "climate": "mountain",
+      "row": 9,
+      "column": 2,
+      "box": [
+        -0.5714285714285714,
+        -0.05357142857142857,
+        1.1428571428571428,
+        1.1428571428571428
+      ],
+      "height": 3,
+      "source": "work/mountain-plants-20261129/sheet.png",
+      "source_crop": [
+        18,
+        19,
+        703,
+        705
+      ],
+      "svg": "vectors/himalayan-cedar.svg"
+    },
+    {
+      "index": 35,
+      "id": "mountain-hemlock",
+      "name": "山地铁杉",
+      "climate": "mountain",
+      "row": 9,
+      "column": 3,
+      "box": [
+        -0.5614035087719298,
+        -0.05263157894736842,
+        1.1228070175438596,
+        1.1228070175438596
+      ],
+      "height": 3,
+      "source": "work/mountain-plants-20261129/sheet.png",
+      "source_crop": [
+        93,
+        18,
+        609,
+        720
+      ],
+      "svg": "vectors/mountain-hemlock.svg"
+    },
+    {
+      "index": 36,
+      "id": "mountain-birch",
+      "name": "山桦",
+      "climate": "mountain",
+      "row": 9,
+      "column": 4,
+      "box": [
+        -0.5614035087719298,
+        -0.05263157894736842,
+        1.1228070175438596,
+        1.1228070175438596
+      ],
+      "height": 3,
+      "source": "work/mountain-plants-20261129/sheet.png",
+      "source_crop": [
+        74,
+        20,
+        637,
+        720
+      ],
+      "svg": "vectors/mountain-birch.svg"
+    },
+    {
+      "index": 37,
+      "id": "mountain-maple",
+      "name": "山地槭树",
+      "climate": "mountain",
+      "row": 10,
+      "column": 1,
+      "box": [
+        -0.5614035087719298,
+        -0.05263157894736842,
+        1.1228070175438596,
+        1.1228070175438596
+      ],
+      "height": 3,
+      "source": "work/mountain-plants-20261129/sheet.png",
+      "source_crop": [
+        39,
+        24,
+        684,
+        703
+      ],
+      "svg": "vectors/mountain-maple.svg"
+    },
+    {
+      "index": 38,
+      "id": "mountain-rowan",
+      "name": "花楸",
+      "climate": "mountain",
+      "row": 10,
+      "column": 2,
+      "box": [
+        -0.5614035087719298,
+        -0.05263157894736842,
+        1.1228070175438596,
+        1.1228070175438596
+      ],
+      "height": 3,
+      "source": "work/mountain-plants-20261129/sheet.png",
+      "source_crop": [
+        59,
+        23,
+        671,
+        703
+      ],
+      "svg": "vectors/mountain-rowan.svg"
+    },
+    {
+      "index": 39,
+      "id": "dwarf-pine",
+      "name": "高山矮松",
+      "climate": "mountain",
+      "row": 10,
+      "column": 3,
+      "box": [
+        -0.6095238095238096,
+        -0.05714285714285714,
+        1.2190476190476192,
+        1.2190476190476192
+      ],
+      "height": 0.8,
+      "source": "work/mountain-plants-20261129/sheet.png",
+      "source_crop": [
+        27,
+        0,
+        704,
+        636
+      ],
+      "svg": "vectors/dwarf-pine.svg"
+    },
+    {
+      "index": 40,
+      "id": "alpine-juniper",
+      "name": "高山圆柏",
+      "climate": "mountain",
+      "row": 10,
+      "column": 4,
+      "box": [
+        -0.5871559633027523,
+        -0.05504587155963303,
+        1.1743119266055047,
+        1.1743119266055047
+      ],
+      "height": 0.8,
+      "source": "work/mountain-plants-20261129/sheet.png",
+      "source_crop": [
+        33,
+        0,
+        688,
+        637
+      ],
+      "svg": "vectors/alpine-juniper.svg"
+    },
+    {
+      "index": 41,
+      "id": "pink-rhododendron",
+      "name": "粉花高山杜鹃",
+      "climate": "mountain",
+      "row": 11,
+      "column": 1,
+      "box": [
+        -0.5614035087719298,
+        -0.05263157894736842,
+        1.1228070175438596,
+        1.1228070175438596
+      ],
+      "height": 0.8,
+      "source": "work/mountain-plants-20261129/sheet.png",
+      "source_crop": [
+        51,
+        37,
+        677,
+        720
+      ],
+      "svg": "vectors/pink-rhododendron.svg"
+    },
+    {
+      "index": 42,
+      "id": "cream-rhododendron",
+      "name": "淡花高山杜鹃",
+      "climate": "mountain",
+      "row": 11,
+      "column": 2,
+      "box": [
+        -0.5614035087719298,
+        -0.05263157894736842,
+        1.1228070175438596,
+        1.1228070175438596
+      ],
+      "height": 0.8,
+      "source": "work/mountain-plants-20261129/sheet.png",
+      "source_crop": [
+        58,
+        32,
+        670,
+        720
+      ],
+      "svg": "vectors/cream-rhododendron.svg"
+    },
+    {
+      "index": 43,
+      "id": "dwarf-azalea",
+      "name": "矮杜鹃",
+      "climate": "mountain",
+      "row": 11,
+      "column": 3,
+      "box": [
+        -0.6066350710900474,
+        -0.05687203791469194,
+        1.2132701421800949,
+        1.2132701421800949
+      ],
+      "height": 0.8,
+      "source": "work/mountain-plants-20261129/sheet.png",
+      "source_crop": [
+        25,
+        85,
+        700,
+        720
+      ],
+      "svg": "vectors/dwarf-azalea.svg"
+    },
+    {
+      "index": 44,
+      "id": "alpine-willow",
+      "name": "高山柳",
+      "climate": "mountain",
+      "row": 11,
+      "column": 4,
+      "box": [
+        -0.5614035087719298,
+        -0.05263157894736842,
+        1.1228070175438596,
+        1.1228070175438596
+      ],
+      "height": 0.8,
+      "source": "work/mountain-plants-20261129/sheet.png",
+      "source_crop": [
+        66,
+        7,
+        657,
+        619
+      ],
+      "svg": "vectors/alpine-willow.svg"
+    },
+    {
+      "index": 45,
+      "id": "mountain-larch",
+      "name": "山地落叶松",
+      "climate": "mountain",
+      "row": 12,
+      "column": 1,
+      "box": [
+        -0.5688888888888889,
+        -0.05333333333333334,
+        1.1377777777777778,
+        1.1377777777777778
+      ],
+      "height": 3,
+      "source": "work/mountain-plants-20261129/sheet.png",
+      "source_crop": [
+        32,
+        0,
+        689,
+        659
+      ],
+      "svg": "vectors/mountain-larch.svg"
+    },
+    {
+      "index": 46,
+      "id": "mountain-oak",
+      "name": "山地栎树",
+      "climate": "mountain",
+      "row": 12,
+      "column": 2,
+      "box": [
+        -0.5688888888888889,
+        -0.05333333333333334,
+        1.1377777777777778,
+        1.1377777777777778
+      ],
+      "height": 3,
+      "source": "work/mountain-plants-20261129/sheet.png",
+      "source_crop": [
+        39,
+        0,
+        691,
+        654
+      ],
+      "svg": "vectors/mountain-oak.svg"
+    },
+    {
+      "index": 47,
+      "id": "edelweiss",
+      "name": "雪绒花",
+      "climate": "mountain",
+      "row": 12,
+      "column": 3,
+      "box": [
+        -0.5614035087719298,
+        -0.05263157894736842,
+        1.1228070175438596,
+        1.1228070175438596
+      ],
+      "height": 0.8,
+      "source": "work/mountain-plants-20261129/sheet.png",
+      "source_crop": [
+        86,
+        0,
+        653,
+        649
+      ],
+      "svg": "vectors/edelweiss.svg"
+    },
+    {
+      "index": 48,
+      "id": "alpine-cushion",
+      "name": "高山垫状草丛",
+      "climate": "mountain",
+      "row": 12,
+      "column": 4,
+      "box": [
+        -0.6274509803921569,
+        -0.058823529411764705,
+        1.2549019607843137,
+        1.2549019607843137
+      ],
+      "height": 0.8,
+      "source": "work/mountain-plants-20261129/sheet.png",
+      "source_crop": [
+        41,
+        46,
+        686,
+        634
+      ],
+      "svg": "vectors/alpine-cushion.svg"
+    }
+  ],
+  "vectorRevision": 2,
+  "originalRasterCount": 16,
+  "runtimeVectorCount": 32
+}

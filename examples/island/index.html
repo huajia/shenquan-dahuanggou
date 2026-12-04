@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f8f3e5" />
+    <link rel="icon" href="data:," />
+    <title>生境小岛 · 动物园里有什么</title>
+    <link rel="stylesheet" href="./src/habitat/style.css" />
+  </head>
+  <body>
+    <main id="garden" aria-label="生境小岛" data-mode="view">
+      <canvas
+        id="island"
+        aria-label="动物园小岛。拖动游览，双指缩放和旋转；建造时拖动涂画。"
+        tabindex="0"
+      ></canvas
+      ><canvas id="brush-preview" aria-hidden="true"></canvas>
+      <header class="topbar paper">
+        <button
+          id="growth-toggle"
+          class="island-mark"
+          aria-label="查看园区成长"
+          aria-expanded="false"
+        >
+          <span data-icon="leaf"></span
+          ><span class="desktop-name"
+            >生境小岛<small>让这里成为它们的家</small></span
+          ></button
+        ><button
+          id="collection-toggle"
+          class="stat"
+          aria-label="打开动物手记"
+          aria-expanded="false"
+        >
+          <span data-icon="paw"></span><strong id="species-count">3</strong
+          ><span class="stat-slash">/ 24</span></button
+        ><span class="top-rule"></span
+        ><button id="residents-toggle" class="stat" aria-label="查看居民与成长">
+          <span data-icon="residents"></span><strong id="animal-count">6</strong
+          ><small>居民</small>
+        </button>
+        <div class="top-spacer"></div>
+        <button id="overview" class="top-action" aria-label="查看全园">
+          <span data-icon="overview"></span><span>全园</span></button
+        ><button
+          id="scene-toggle"
+          class="top-action"
+          aria-label="光影与天气"
+          aria-expanded="false"
+        >
+          <span data-icon="sun"></span>
+        </button>
+      </header>
+      <aside
+        id="growth-panel"
+        class="habitat-card paper journal"
+        aria-label="园区成长"
+        hidden
+      >
+        <div class="card-title">
+          <span>小岛成长日志</span
+          ><button id="collapse-growth" class="close" aria-label="关闭园区成长">
+            ×
+          </button>
+        </div>
+        <h2>慢慢热闹起来</h2>
+        <p class="gentle-note">把喜欢的环境连成片，邻居就会到来。</p>
+        <div id="growth-body">
+          <div id="biome-stats" class="biome-stats"></div>
+          <div class="next-arrival">
+            <span class="small-label">下一位邻居 · NEW FRIEND</span
+            ><strong id="next-name">梅花鹿</strong>
+            <p id="next-requirement"></p>
+            <div class="progress-track"><span id="next-progress"></span></div>
+            <button id="suggest-tool">去扩一片草地 ↗</button>
+          </div>
+        </div>
+        <section class="life-note">
+          <span class="small-label">小岛生态观察</span
+          ><strong id="life-title">邻居们正过自己的小日子</strong>
+          <p id="life-note">食物会慢慢恢复，岸边与林荫让邻居更自在。</p>
+        </section>
+        <button id="journal-open" class="collection-button">
+          <span data-icon="book"></span>翻开动物手记
+          <span id="collection-count">3 / 24</span><span>↗</span>
+        </button>
+      </aside>
+      <aside
+        id="scene-panel"
+        class="scene-panel paper journal"
+        aria-label="光影与天气"
+        hidden
+      >
+        <div class="card-title">
+          <span>收集小岛的每一种光</span
+          ><button id="scene-close" class="close" aria-label="关闭天气面板">
+            ×
+          </button>
+        </div>
+        <div class="scene-options" aria-label="时间">
+          <button data-time="day" aria-pressed="true">
+            <span data-icon="sun"></span>晴昼</button
+          ><button data-time="dusk" aria-pressed="false">
+            <span data-icon="sunset"></span>夕阳</button
+          ><button data-time="night" aria-pressed="false">
+            <span data-icon="moon"></span>星夜</button
+          ><button data-time="run" aria-pressed="false">
+            <span data-icon="cycle"></span>流转
+          </button>
+        </div>
+        <div class="weather-options">
+          <button data-weather="clear" aria-pressed="true">晴空</button
+          ><button data-weather="rain" aria-pressed="false">微雨</button
+          ><button data-weather="snow" aria-pressed="false">飘雪</button
+          ><button id="pause" aria-label="暂停动物活动" aria-pressed="false">
+            暂停</button
+          ><button id="sound" aria-label="关闭建造声音" aria-pressed="true">
+            声音开
+          </button>
+        </div>
+        <div class="climate-controls">
+          <div>
+            <span>海平面温度</span
+            ><button id="temperature-down" aria-label="降低基础温度">−</button
+            ><output id="temperature-value">22°C</output
+            ><button id="temperature-up" aria-label="升高基础温度">＋</button>
+          </div>
+          <div>
+            <button id="humidity-toggle">水汽：适中</button
+            ><button id="wind-toggle">风从西来 →</button>
+          </div>
+          <button id="climate-inspect" aria-pressed="false">
+            观察局地气候
+          </button>
+          <p id="climate-summary">山地会影响冷暖与迎风降雨。</p>
+          <a href="ecosystem.html">进入 181 种动物的生态大世界 ↗</a
+          ><a href="?example=nature" id="nature-example-link"
+            >打开山地·雪峰·火山试验岛 ↗</a
+          >
+        </div>
+      </aside>
+      <aside
+        id="collection"
+        class="collection paper journal"
+        aria-label="动物手记"
+        hidden
+      >
+        <div class="collection-heading">
+          <div>
+            <span class="eyebrow">LITTLE ISLAND FIELD NOTES</span>
+            <h2>动物手记</h2>
+          </div>
+          <button id="collection-close" class="close" aria-label="关闭动物手记">
+            ×
+          </button>
+        </div>
+        <div class="collection-tabs" role="tablist" aria-label="栖地分类">
+          <button role="tab" aria-selected="true" data-filter="all">全部</button
+          ><button role="tab" aria-selected="false" data-filter="grass">
+            草地</button
+          ><button role="tab" aria-selected="false" data-filter="forest">
+            林地</button
+          ><button role="tab" aria-selected="false" data-filter="water">
+            水塘</button
+          ><button role="tab" aria-selected="false" data-filter="rock">
+            岩地
+          </button>
+        </div>
+        <div id="species-list" class="species-list"></div>
+      </aside>
+      <aside
+        id="animal-card"
+        class="animal-card paper journal"
+        aria-label="居民观察"
+        hidden
+      ></aside>
+      <div
+        id="toast"
+        class="toast paper"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
+      <div id="gesture-hint" class="gesture-hint paper" hidden>
+        <span id="tool-name">铺一片草地</span><small id="tool-help"></small>
+      </div>
+      <div class="browse-dock">
+        <button id="build-toggle" class="build-button paper">
+          <span data-icon="forest"></span
+          ><span>营造生境<small>让新的邻居到来</small></span
+          ><b>＋</b></button
+        ><button
+          id="photo-open"
+          class="photo-button paper"
+          aria-label="打开拍立得相机"
+        >
+          <span data-icon="camera"></span><span>留个影</span>
+        </button>
+      </div>
+      <div class="bottom-area" id="build-dock" hidden>
+        <div class="build-header">
+          <div class="palette-tags paper" role="group" aria-label="建造分类">
+            <button
+              data-palette="habitat"
+              aria-pressed="true"
+              aria-controls="habitat-tools"
+            >
+              生境</button
+            ><button
+              data-palette="landform"
+              aria-pressed="false"
+              aria-controls="landform-tools"
+            >
+              地貌</button
+            ><button
+              data-palette="powers"
+              aria-pressed="false"
+              aria-controls="powers-tools"
+            >
+              天象
+            </button>
+          </div>
+          <div class="build-actions paper">
+            <button id="undo" aria-label="撤销上次环境修改" disabled>↶</button
+            ><button id="redo" aria-label="重做环境修改" disabled>↷</button
+            ><span></span><button id="brush-size">小笔刷</button
+            ><button id="zoom-out" aria-label="缩小">−</button
+            ><button id="zoom-in" aria-label="放大">＋</button
+            ><button id="build-done">完成 ✓</button>
+          </div>
+        </div>
+        <div class="tool-rail paper">
+          <nav id="habitat-tools" class="toolbox" aria-label="改变环境">
+            <button
+              class="tool"
+              data-tool="grass"
+              aria-label="铺草地"
+              aria-pressed="false"
+            >
+              <span class="tool-picture" data-icon="grass"></span
+              ><span>草地</span></button
+            ><button
+              class="tool"
+              data-tool="forest"
+              aria-label="种林地"
+              aria-pressed="false"
+            >
+              <span class="tool-picture" data-icon="forest"></span
+              ><span>林地</span></button
+            ><button
+              class="tool"
+              data-tool="water"
+              aria-label="挖水塘"
+              aria-pressed="false"
+            >
+              <span class="tool-picture" data-icon="water"></span
+              ><span>水塘</span></button
+            ><button
+              class="tool"
+              data-tool="rock"
+              aria-label="堆岩地"
+              aria-pressed="false"
+            >
+              <span class="tool-picture" data-icon="rock"></span
+              ><span>岩地</span></button
+            ><button
+              class="tool"
+              data-tool="path"
+              aria-label="铺步道"
+              aria-pressed="false"
+            >
+              <span class="tool-picture" data-icon="path"></span
+              ><span>步道</span></button
+            ><button
+              class="tool"
+              data-tool="bare"
+              aria-label="还原空地"
+              aria-pressed="false"
+            >
+              <span class="tool-picture" data-icon="bare"></span
+              ><span>空地</span>
+            </button>
+          </nav>
+          <nav
+            id="landform-tools"
+            class="toolbox nature-tools"
+            aria-label="自然地貌"
+            hidden
+          >
+            <button
+              class="tool"
+              data-tool="mountain"
+              aria-label="抬升山地"
+              aria-pressed="false"
+            >
+              <span class="tool-picture" data-icon="mountain"></span
+              ><span>山地</span></button
+            ><button
+              class="tool"
+              data-tool="lower"
+              aria-label="削低山地"
+              aria-pressed="false"
+            >
+              <span class="tool-picture" data-icon="lower"></span
+              ><span>削低</span></button
+            ><button
+              class="tool"
+              data-tool="snow"
+              aria-label="铺上积雪"
+              aria-pressed="false"
+            >
+              <span class="tool-picture" data-icon="snow"></span
+              ><span>积雪</span></button
+            ><button
+              class="tool"
+              data-tool="volcano"
+              aria-label="形成火山"
+              aria-pressed="false"
+            >
+              <span class="tool-picture" data-icon="volcano"></span
+              ><span>火山</span></button
+            ><button
+              class="tool"
+              data-tool="shrub"
+              aria-label="营造灌丛"
+              aria-pressed="false"
+            >
+              <span class="tool-picture" data-icon="forest"></span
+              ><span>灌丛</span></button
+            ><button
+              class="tool"
+              data-tool="moss"
+              aria-label="营造苔地"
+              aria-pressed="false"
+            >
+              <span class="tool-picture" data-icon="grass"></span
+              ><span>苔地</span></button
+            ><button
+              class="tool"
+              data-tool="gravel"
+              aria-label="营造砂砾"
+              aria-pressed="false"
+            >
+              <span class="tool-picture" data-icon="rock"></span
+              ><span>砂砾</span>
+            </button>
+          </nav>
+          <nav id="powers-tools" class="toolbox" aria-label="庇佑与灾变" hidden>
+            <button
+              class="tool power-tool"
+              data-tool="power-rain"
+              aria-label="施展甘霖"
+              aria-pressed="false"
+            >
+              <span class="tool-picture" data-icon="water"></span
+              ><span>甘霖</span></button
+            ><button
+              class="tool power-tool"
+              data-tool="power-abundance"
+              aria-label="施展生长"
+              aria-pressed="false"
+            >
+              <span class="tool-picture" data-icon="forest"></span
+              ><span>生长</span></button
+            ><button
+              class="tool power-tool"
+              data-tool="power-warmth"
+              aria-label="施展暖阳"
+              aria-pressed="false"
+            >
+              <span class="tool-picture" data-icon="sun"></span
+              ><span>暖阳</span></button
+            ><button
+              class="tool power-tool"
+              data-tool="power-drought"
+              aria-label="施展干旱"
+              aria-pressed="false"
+            >
+              <span class="tool-picture" data-icon="bare"></span
+              ><span>干旱</span></button
+            ><button
+              class="tool power-tool"
+              data-tool="power-cold"
+              aria-label="施展寒潮"
+              aria-pressed="false"
+            >
+              <span class="tool-picture" data-icon="snow"></span
+              ><span>寒潮</span></button
+            ><button
+              class="tool power-tool"
+              data-tool="power-storm"
+              aria-label="施展风暴"
+              aria-pressed="false"
+            >
+              <span class="tool-picture" data-icon="water"></span
+              ><span>风暴</span>
+            </button>
+          </nav>
+          <span class="rail-edge rail-edge-left" aria-hidden="true">‹</span
+          ><span class="rail-edge rail-edge-right" aria-hidden="true">›</span>
+        </div>
+      </div>
+      <div id="climate-probe" class="climate-probe paper" hidden>
+        点击地面，观察局地冷暖与水分
+      </div>
+      <section id="photo-mode" aria-label="拍立得取景" hidden>
+        <div class="photo-label paper">
+          小岛拍立得 <span>拖动取景 · 双指缩放 · 点动物拍特写</span>
+        </div>
+        <div class="photo-guides" aria-hidden="true"></div>
+        <div class="photo-controls paper">
+          <button id="photo-close">返回小岛</button
+          ><button id="photo-orbit" aria-label="转动镜头">↻</button
+          ><button id="photo-zoom-out" aria-label="相机缩小">−</button
+          ><button id="photo-zoom-in" aria-label="相机放大">＋</button
+          ><button id="photo-shutter" class="shutter" aria-label="拍下照片">
+            <span></span>
+          </button>
+        </div>
+      </section>
+      <section
+        id="photo-result"
+        class="photo-result"
+        aria-label="照片预览"
+        hidden
+      >
+        <div class="photo-result-inner paper">
+          <button id="photo-result-close" class="close" aria-label="关闭照片">
+            ×</button
+          ><img id="photo-preview" alt="我的动物园拍立得照片" /><a
+            id="photo-download"
+            class="download-button"
+            download="我的动物园.png"
+            >保存照片 ↓</a
+          ><button id="photo-again">再拍一张</button>
+        </div>
+      </section>
+      <footer>
+        <a href="https://littlecity.io/" target="_blank" rel="noopener"
+          >Little City × 生境小岛</a
+        ><span id="save-state" aria-live="polite">自动保存于本机</span>
+      </footer>
+      <div id="loading" role="status">
+        <div class="loading-drawing" data-icon="forest"></div>
+        <strong>正在唤醒这座小岛…</strong
+        ><span>草地、树林，还有最早的几位邻居</span>
+      </div>
+      <div id="fatal" class="paper" hidden>
+        <h2>小岛暂时没有打开</h2>
+        <p id="fatal-message"></p>
+        <button onclick="location.reload()">重新打开</button>
+      </div>
+    </main>
+    <script type="module" src="./src/habitat/main.ts"></script>
+  </body>
+</html>

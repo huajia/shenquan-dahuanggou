@@ -1,0 +1,339 @@
+{
+  "schema": 1,
+  "tile": 96,
+  "columns": 16,
+  "rows": 14,
+  "poses": 7,
+  "views": 5,
+  "species": {
+    "rabbit": {
+      "file": "rabbit.webp",
+      "box": [
+        -0.4027342508797773,
+        -0.05367179634705803,
+        0.7984385212078965,
+        0.7984385212078965
+      ],
+      "bytes": 547890,
+      "frames": 210,
+      "empty": 0,
+      "clipped": 0,
+      "sourceFingerprint": "c67034021cdb37295ecd27ede2bbaf9dd5c72477db0d31e33d7a970383463017"
+    },
+    "chicken": {
+      "file": "chicken.webp",
+      "box": [
+        -0.38239842824846954,
+        -0.043444723006049075,
+        0.7513043478260869,
+        0.7513043478260869
+      ],
+      "bytes": 721928,
+      "frames": 210,
+      "empty": 0,
+      "clipped": 0,
+      "sourceFingerprint": "7517af5392f7466c224c448f87c4ddec1b71136d39f3f8b68451941d32b112e1"
+    },
+    "sheep": {
+      "file": "sheep.webp",
+      "box": [
+        -0.5470546300890824,
+        -0.06204149494764184,
+        1.0750040866663853,
+        1.0750040866663853
+      ],
+      "bytes": 737780,
+      "frames": 210,
+      "empty": 0,
+      "clipped": 0
+    },
+    "deer": {
+      "file": "deer.webp",
+      "box": [
+        -0.3936140594577248,
+        -0.04713669511964285,
+        0.7978974084329626,
+        0.7978974084329626
+      ],
+      "bytes": 724678,
+      "frames": 210,
+      "empty": 0,
+      "clipped": 0,
+      "sourceFingerprint": "2388313e033043a86c6ceaaa94610bb7ece1464d89a04c6573cb2f498c1e1dfa"
+    },
+    "alpaca": {
+      "file": "alpaca.webp",
+      "box": [
+        -0.6357898263924648,
+        -0.061156941160434006,
+        1.2521739130434784,
+        1.2521739130434784
+      ],
+      "bytes": 686358,
+      "frames": 210,
+      "empty": 0,
+      "clipped": 0
+    },
+    "zebra": {
+      "file": "zebra.webp",
+      "box": [
+        -0.6428492363541423,
+        -0.18993502778305782,
+        1.2936475145591995,
+        1.2936475145591995
+      ],
+      "bytes": 689320,
+      "frames": 210,
+      "empty": 0,
+      "clipped": 0,
+      "sourceFingerprint": "544272744e737a25472ed9a508854f2569e766c6cf95ea59109e9d7f167466e0"
+    },
+    "giraffe": {
+      "file": "giraffe.webp",
+      "box": [
+        -0.9417708286497909,
+        -0.12103659907378256,
+        2.034782608695652,
+        2.034782608695652
+      ],
+      "bytes": 344976,
+      "frames": 210,
+      "empty": 0,
+      "clipped": 0,
+      "sourceFingerprint": "20ed5b00557f0fb9d481e9915553fccc930f5ba494671efd81920294d424b562",
+      "jointSourceFingerprint": "29a95f17deb7e301f7ed39d5863dc68aca472bfb8be788afa1067ad3737f63b5"
+    },
+    "elephant": {
+      "file": "elephant.webp",
+      "box": [
+        -1.3494515657882953,
+        -0.5310798391770263,
+        2.689934201152504,
+        2.689934201152504
+      ],
+      "bytes": 734838,
+      "frames": 210,
+      "empty": 0,
+      "clipped": 0,
+      "sourceFingerprint": "7d9252a3d7bfabb4e6991c76c0a8f244cc4e7745663c58f2a6752494edd4bd5e"
+    },
+    "goat": {
+      "file": "goat.webp",
+      "box": [
+        -0.5141068171897014,
+        -0.04974880571579075,
+        1.0330434782608695,
+        1.0330434782608695
+      ],
+      "bytes": 531872,
+      "frames": 210,
+      "empty": 0,
+      "clipped": 0
+    },
+    "tortoise": {
+      "file": "tortoise.webp",
+      "box": [
+        -0.5865975509757171,
+        -0.27617971386363116,
+        1.1572438884847889,
+        1.1572438884847889
+      ],
+      "bytes": 662230,
+      "frames": 210,
+      "empty": 0,
+      "clipped": 0
+    },
+    "burrowing-owl": {
+      "file": "burrowing-owl.webp",
+      "box": [
+        -0.30386180887749736,
+        -0.044178610834007245,
+        0.6005738450888399,
+        0.6005738450888399
+      ],
+      "bytes": 831574,
+      "frames": 210,
+      "empty": 0,
+      "clipped": 0,
+      "sourceFingerprint": "6e3c2aae319b4329e8b5a7d7f0b301606d89b59998dfef5653c4a0c55dc332f6"
+    },
+    "komodo": {
+      "file": "komodo.webp",
+      "box": [
+        -0.638534375000756,
+        -0.31012739701545966,
+        1.278273709520161,
+        1.278273709520161
+      ],
+      "bytes": 508678,
+      "frames": 210,
+      "empty": 0,
+      "clipped": 0,
+      "sourceFingerprint": "b8c3f9001ee830a85459242627fbc78c4a5db595686df24a142b2aa3babc465d"
+    },
+    "panda": {
+      "file": "panda.webp",
+      "box": [
+        -0.5120927709199118,
+        -0.2486347018019872,
+        1.0444029866801818,
+        1.0444029866801818
+      ],
+      "bytes": 591042,
+      "frames": 210,
+      "empty": 0,
+      "clipped": 0,
+      "sourceFingerprint": "d867e3d97d537532e603206adb5fdc0ba867fc0e488fe43b1a2fe9099030a978"
+    },
+    "peafowl": {
+      "file": "peafowl.webp",
+      "box": [
+        -0.6150098312370015,
+        -0.24759518791194854,
+        1.2256443195952704,
+        1.2256443195952704
+      ],
+      "bytes": 583656,
+      "frames": 210,
+      "empty": 0,
+      "clipped": 0,
+      "sourceFingerprint": "c14c47f287db14f0329931d74938c352f89dffa51e53080399d19e406ae688ef"
+    },
+    "ring-tailed-lemur": {
+      "file": "ring-tailed-lemur.webp",
+      "box": [
+        -0.5814806551446475,
+        -0.07087630586673205,
+        1.1534925403717378,
+        1.1534925403717378
+      ],
+      "bytes": 744826,
+      "frames": 210,
+      "empty": 0,
+      "clipped": 0,
+      "sourceFingerprint": "5b2603de18db92cddfce9c725b69f3831ae0061ccab93f89b5aa1ef4067a53cc"
+    },
+    "giant-panda": {
+      "file": "giant-panda.webp",
+      "box": [
+        -0.6848564143927912,
+        -0.2671273010632394,
+        1.369022206267613,
+        1.369022206267613
+      ],
+      "bytes": 658864,
+      "frames": 210,
+      "empty": 0,
+      "clipped": 0,
+      "sourceFingerprint": "7a8ca913ba915faf80e682c8fc106166fa95fc8e0a10c888011e90ea460c8344"
+    },
+    "bear": {
+      "file": "bear.webp",
+      "box": [
+        -0.9611671467229694,
+        -0.2577468821481735,
+        1.9092880416582667,
+        1.9092880416582667
+      ],
+      "bytes": 739786,
+      "frames": 210,
+      "empty": 0,
+      "clipped": 0
+    },
+    "tiger": {
+      "file": "tiger.webp",
+      "box": [
+        -0.7680382721761891,
+        -0.3246860045083508,
+        1.5294699043620317,
+        1.5294699043620317
+      ],
+      "bytes": 779812,
+      "frames": 210,
+      "empty": 0,
+      "clipped": 0,
+      "sourceFingerprint": "562d1a38bbbe45a417befa1242f723cee96fed393a2e68d7578e8cbee20438fd"
+    },
+    "duck": {
+      "file": "duck.webp",
+      "box": [
+        -0.4349432314126844,
+        -0.08497431708530512,
+        0.8551916674610622,
+        0.8551916674610622
+      ],
+      "bytes": 175200,
+      "frames": 210,
+      "empty": 0,
+      "clipped": 0
+    },
+    "koi": {
+      "file": "koi.webp",
+      "box": [
+        -0.5615451902971343,
+        -0.17244268426100018,
+        1.1149904931176084,
+        1.1149904931176084
+      ],
+      "bytes": 134142,
+      "frames": 210,
+      "empty": 0,
+      "clipped": 0
+    },
+    "capy": {
+      "file": "capy.webp",
+      "box": [
+        -0.6519411811222243,
+        -0.1639965277466917,
+        1.2819464815527342,
+        1.2819464815527342
+      ],
+      "bytes": 162728,
+      "frames": 210,
+      "empty": 0,
+      "clipped": 0
+    },
+    "frog": {
+      "file": "frog.webp",
+      "box": [
+        -0.4469632878605297,
+        -0.12996442964930763,
+        0.8760588712354024,
+        0.8760588712354024
+      ],
+      "bytes": 232730,
+      "frames": 210,
+      "empty": 0,
+      "clipped": 0,
+      "sourceFingerprint": "5443339b4fef10675d1d88a347d6b44abe8006d2b9e537a99fbbe9eb342a632e"
+    },
+    "axolotl": {
+      "file": "axolotl.webp",
+      "box": [
+        -0.48058818105056195,
+        -0.12810524390567885,
+        0.9540960183959277,
+        0.9540960183959277
+      ],
+      "bytes": 140178,
+      "frames": 210,
+      "empty": 0,
+      "clipped": 0,
+      "sourceFingerprint": "40767bcbbb4d19dc80c06a9a61157b4ca458089e5836e7ec596537a825908bc3"
+    },
+    "alligator": {
+      "file": "alligator.webp",
+      "box": [
+        -0.7628690155324633,
+        -0.3613801010699824,
+        1.5147000671515052,
+        1.5147000671515052
+      ],
+      "bytes": 167378,
+      "frames": 210,
+      "empty": 0,
+      "clipped": 0,
+      "sourceFingerprint": "20af33a137a537ca818ce71d366bebd1e34617310f82b9c8b16d1ffee663cd88"
+    }
+  }
+}

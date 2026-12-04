@@ -1,0 +1,7 @@
+vendor/
+examples/island/vendor/
+examples/island/art/
+work/
+dist/
+node_modules/
+docs/sections.json

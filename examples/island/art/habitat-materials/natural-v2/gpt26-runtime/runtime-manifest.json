@@ -1,0 +1,1042 @@
+{
+  "columns": 7,
+  "rows": 7,
+  "tile": 256,
+  "count": 49,
+  "file": "runtime-materials.webp",
+  "source_pixels": [
+    2880,
+    2880
+  ],
+  "boundaries": {
+    "x": [
+      0,
+      179,
+      358,
+      537,
+      716,
+      895,
+      1075,
+      1254
+    ],
+    "y": [
+      0,
+      177,
+      356,
+      531,
+      715,
+      894,
+      1073,
+      1254
+    ]
+  },
+  "materials": [
+    {
+      "index": 1,
+      "row": 1,
+      "column": 1,
+      "name": "嫩草",
+      "id": "fresh-grass",
+      "source_crop": [
+        2,
+        2,
+        177,
+        175
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 2,
+      "row": 1,
+      "column": 2,
+      "name": "短草",
+      "id": "short-grass",
+      "source_crop": [
+        181,
+        2,
+        356,
+        175
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 3,
+      "row": 1,
+      "column": 3,
+      "name": "长草地表",
+      "id": "meadow-grass",
+      "source_crop": [
+        360,
+        2,
+        535,
+        175
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 4,
+      "row": 1,
+      "column": 4,
+      "name": "花草",
+      "id": "wildflower-grass",
+      "source_crop": [
+        539,
+        2,
+        714,
+        175
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 5,
+      "row": 1,
+      "column": 5,
+      "name": "林荫草",
+      "id": "shaded-grass",
+      "source_crop": [
+        718,
+        2,
+        893,
+        175
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 6,
+      "row": 1,
+      "column": 6,
+      "name": "干草",
+      "id": "dry-grass",
+      "source_crop": [
+        897,
+        2,
+        1073,
+        175
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 7,
+      "row": 1,
+      "column": 7,
+      "name": "苔藓",
+      "id": "moss",
+      "source_crop": [
+        1077,
+        2,
+        1252,
+        175
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 8,
+      "row": 2,
+      "column": 1,
+      "name": "湿土",
+      "id": "wet-soil",
+      "source_crop": [
+        2,
+        179,
+        177,
+        354
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 9,
+      "row": 2,
+      "column": 2,
+      "name": "干土",
+      "id": "dry-soil",
+      "source_crop": [
+        181,
+        179,
+        356,
+        354
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 10,
+      "row": 2,
+      "column": 3,
+      "name": "落叶土",
+      "id": "leaf-litter",
+      "source_crop": [
+        360,
+        179,
+        535,
+        354
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 11,
+      "row": 2,
+      "column": 4,
+      "name": "腐殖土",
+      "id": "humus",
+      "source_crop": [
+        539,
+        179,
+        714,
+        354
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 12,
+      "row": 2,
+      "column": 5,
+      "name": "松针土",
+      "id": "pine-needles",
+      "source_crop": [
+        718,
+        179,
+        893,
+        354
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 13,
+      "row": 2,
+      "column": 6,
+      "name": "根须土",
+      "id": "root-soil",
+      "source_crop": [
+        897,
+        179,
+        1073,
+        354
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 14,
+      "row": 2,
+      "column": 7,
+      "name": "泥沙",
+      "id": "silt",
+      "source_crop": [
+        1077,
+        179,
+        1252,
+        354
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 15,
+      "row": 3,
+      "column": 1,
+      "name": "浅石灰岩",
+      "id": "limestone",
+      "source_crop": [
+        2,
+        358,
+        177,
+        529
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 16,
+      "row": 3,
+      "column": 2,
+      "name": "灰岩",
+      "id": "gray-rock",
+      "source_crop": [
+        181,
+        358,
+        356,
+        529
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 17,
+      "row": 3,
+      "column": 3,
+      "name": "暖砂岩",
+      "id": "sandstone",
+      "source_crop": [
+        360,
+        358,
+        535,
+        529
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 18,
+      "row": 3,
+      "column": 4,
+      "name": "花岗岩",
+      "id": "granite",
+      "source_crop": [
+        539,
+        358,
+        714,
+        529
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 19,
+      "row": 3,
+      "column": 5,
+      "name": "页岩",
+      "id": "shale",
+      "source_crop": [
+        718,
+        358,
+        893,
+        529
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 20,
+      "row": 3,
+      "column": 6,
+      "name": "风化岩",
+      "id": "weathered-rock",
+      "source_crop": [
+        897,
+        358,
+        1073,
+        529
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 21,
+      "row": 3,
+      "column": 7,
+      "name": "苔石",
+      "id": "mossy-rock",
+      "source_crop": [
+        1077,
+        358,
+        1252,
+        529
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 22,
+      "row": 4,
+      "column": 1,
+      "name": "清水微波",
+      "id": "clear-water",
+      "source_crop": [
+        2,
+        533,
+        177,
+        713
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 23,
+      "row": 4,
+      "column": 2,
+      "name": "浅滩水",
+      "id": "shallow-water",
+      "source_crop": [
+        181,
+        533,
+        356,
+        713
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 24,
+      "row": 4,
+      "column": 3,
+      "name": "深湖水",
+      "id": "deep-water",
+      "source_crop": [
+        360,
+        533,
+        535,
+        713
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 25,
+      "row": 4,
+      "column": 4,
+      "name": "溪流水",
+      "id": "stream-water",
+      "source_crop": [
+        539,
+        533,
+        714,
+        713
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 26,
+      "row": 4,
+      "column": 5,
+      "name": "雨水涟漪",
+      "id": "rain-ripples",
+      "source_crop": [
+        718,
+        533,
+        893,
+        713
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 27,
+      "row": 4,
+      "column": 6,
+      "name": "温泉水",
+      "id": "hot-spring",
+      "source_crop": [
+        897,
+        533,
+        1073,
+        713
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 28,
+      "row": 4,
+      "column": 7,
+      "name": "冰面",
+      "id": "lake-ice",
+      "source_crop": [
+        1077,
+        533,
+        1252,
+        713
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 29,
+      "row": 5,
+      "column": 1,
+      "name": "新雪",
+      "id": "fresh-snow",
+      "source_crop": [
+        2,
+        717,
+        177,
+        892
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 30,
+      "row": 5,
+      "column": 2,
+      "name": "压雪",
+      "id": "packed-snow",
+      "source_crop": [
+        181,
+        717,
+        356,
+        892
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 31,
+      "row": 5,
+      "column": 3,
+      "name": "风吹雪",
+      "id": "wind-snow",
+      "source_crop": [
+        360,
+        717,
+        535,
+        892
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 32,
+      "row": 5,
+      "column": 4,
+      "name": "霜草",
+      "id": "frost-grass",
+      "source_crop": [
+        539,
+        717,
+        714,
+        892
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 33,
+      "row": 5,
+      "column": 5,
+      "name": "雪岩",
+      "id": "snow-rock",
+      "source_crop": [
+        718,
+        717,
+        893,
+        892
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 34,
+      "row": 5,
+      "column": 6,
+      "name": "薄冰",
+      "id": "thin-ice",
+      "source_crop": [
+        897,
+        717,
+        1073,
+        892
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 35,
+      "row": 5,
+      "column": 7,
+      "name": "碎冰",
+      "id": "broken-ice",
+      "source_crop": [
+        1077,
+        717,
+        1252,
+        892
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 36,
+      "row": 6,
+      "column": 1,
+      "name": "玄武岩",
+      "id": "basalt",
+      "source_crop": [
+        2,
+        896,
+        177,
+        1071
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 37,
+      "row": 6,
+      "column": 2,
+      "name": "熔岩脆壳",
+      "id": "lava-crust",
+      "source_crop": [
+        181,
+        896,
+        356,
+        1071
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 38,
+      "row": 6,
+      "column": 3,
+      "name": "冷凝岩浆纹",
+      "id": "cooled-lava",
+      "source_crop": [
+        360,
+        896,
+        535,
+        1071
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 39,
+      "row": 6,
+      "column": 4,
+      "name": "火山灰",
+      "id": "volcanic-ash",
+      "source_crop": [
+        539,
+        896,
+        714,
+        1071
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 40,
+      "row": 6,
+      "column": 5,
+      "name": "硫磺岩",
+      "id": "sulfur-rock",
+      "source_crop": [
+        718,
+        896,
+        893,
+        1071
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 41,
+      "row": 6,
+      "column": 6,
+      "name": "地热湿岩",
+      "id": "geothermal-rock",
+      "source_crop": [
+        897,
+        896,
+        1073,
+        1071
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 42,
+      "row": 6,
+      "column": 7,
+      "name": "黑砂",
+      "id": "black-sand",
+      "source_crop": [
+        1077,
+        896,
+        1252,
+        1071
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 43,
+      "row": 7,
+      "column": 1,
+      "name": "浅沙",
+      "id": "pale-sand",
+      "source_crop": [
+        2,
+        1075,
+        177,
+        1252
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 44,
+      "row": 7,
+      "column": 2,
+      "name": "湿沙",
+      "id": "wet-sand",
+      "source_crop": [
+        181,
+        1075,
+        356,
+        1252
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 45,
+      "row": 7,
+      "column": 3,
+      "name": "红砂",
+      "id": "red-sand",
+      "source_crop": [
+        360,
+        1075,
+        535,
+        1252
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 46,
+      "row": 7,
+      "column": 4,
+      "name": "河卵石",
+      "id": "river-pebbles",
+      "source_crop": [
+        539,
+        1075,
+        714,
+        1252
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 47,
+      "row": 7,
+      "column": 5,
+      "name": "细砾石",
+      "id": "fine-gravel",
+      "source_crop": [
+        718,
+        1075,
+        893,
+        1252
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 48,
+      "row": 7,
+      "column": 6,
+      "name": "自然土路",
+      "id": "earth-path",
+      "source_crop": [
+        897,
+        1075,
+        1073,
+        1252
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    },
+    {
+      "index": 49,
+      "row": 7,
+      "column": 7,
+      "name": "圆石步道",
+      "id": "cobble-path",
+      "source_crop": [
+        1077,
+        1075,
+        1252,
+        1252
+      ],
+      "tile_pixels": 128,
+      "periodic_edges": true
+    }
+  ],
+  "source": "gpt26-4k-upstream/material-sheet.png",
+  "source_sha256": "1bf5b230d4661b7e0c0dc1c566577c5a61016f3a3c989dd0356cc96316744041",
+  "model": "gpt-image-2.6",
+  "requested_resolution": "4k",
+  "actual_resolution": [
+    2880,
+    2880
+  ],
+  "tile_mapping": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 1,
+    "5": 1,
+    "6": 2,
+    "8": 15,
+    "9": 4,
+    "10": 5,
+    "11": 5,
+    "12": 2,
+    "13": 3,
+    "14": 4,
+    "15": 4,
+    "17": 12,
+    "18": 12,
+    "19": 11,
+    "20": 11,
+    "21": 8,
+    "22": 9,
+    "23": 10,
+    "24": 8,
+    "25": 8,
+    "27": 11,
+    "28": 13,
+    "29": 13,
+    "30": 14,
+    "31": 13,
+    "32": 14,
+    "42": 6,
+    "43": 7,
+    "44": 15,
+    "45": 11
+  },
+  "new_tiles": [
+    {
+      "index": 0,
+      "id": "meadow",
+      "source_crop": [
+        7,
+        7,
+        713,
+        713
+      ],
+      "native_crop": 706,
+      "runtime_pixels": 256,
+      "periodic_edges": true
+    },
+    {
+      "index": 1,
+      "id": "dry-grass",
+      "source_crop": [
+        727,
+        7,
+        1433,
+        713
+      ],
+      "native_crop": 706,
+      "runtime_pixels": 256,
+      "periodic_edges": true
+    },
+    {
+      "index": 2,
+      "id": "moss",
+      "source_crop": [
+        1447,
+        7,
+        2153,
+        713
+      ],
+      "native_crop": 706,
+      "runtime_pixels": 256,
+      "periodic_edges": true
+    },
+    {
+      "index": 3,
+      "id": "grazed",
+      "source_crop": [
+        2167,
+        7,
+        2873,
+        713
+      ],
+      "native_crop": 706,
+      "runtime_pixels": 256,
+      "periodic_edges": true
+    },
+    {
+      "index": 4,
+      "id": "woodland-soil",
+      "source_crop": [
+        7,
+        727,
+        713,
+        1433
+      ],
+      "native_crop": 706,
+      "runtime_pixels": 256,
+      "periodic_edges": true
+    },
+    {
+      "index": 5,
+      "id": "conifer-soil",
+      "source_crop": [
+        727,
+        727,
+        1433,
+        1433
+      ],
+      "native_crop": 706,
+      "runtime_pixels": 256,
+      "periodic_edges": true
+    },
+    {
+      "index": 6,
+      "id": "sand",
+      "source_crop": [
+        1447,
+        727,
+        2153,
+        1433
+      ],
+      "native_crop": 706,
+      "runtime_pixels": 256,
+      "periodic_edges": true
+    },
+    {
+      "index": 7,
+      "id": "wet-sand",
+      "source_crop": [
+        2167,
+        727,
+        2873,
+        1433
+      ],
+      "native_crop": 706,
+      "runtime_pixels": 256,
+      "periodic_edges": true
+    },
+    {
+      "index": 8,
+      "id": "water-bed",
+      "source_crop": [
+        7,
+        1447,
+        713,
+        2153
+      ],
+      "native_crop": 706,
+      "runtime_pixels": 256,
+      "periodic_edges": true
+    },
+    {
+      "index": 9,
+      "id": "freshwater",
+      "source_crop": [
+        727,
+        1447,
+        1433,
+        2153
+      ],
+      "native_crop": 706,
+      "runtime_pixels": 256,
+      "periodic_edges": true
+    },
+    {
+      "index": 10,
+      "id": "ocean",
+      "source_crop": [
+        1447,
+        1447,
+        2153,
+        2153
+      ],
+      "native_crop": 706,
+      "runtime_pixels": 256,
+      "periodic_edges": true
+    },
+    {
+      "index": 11,
+      "id": "gravel",
+      "source_crop": [
+        2167,
+        1447,
+        2873,
+        2153
+      ],
+      "native_crop": 706,
+      "runtime_pixels": 256,
+      "periodic_edges": true
+    },
+    {
+      "index": 12,
+      "id": "bedrock",
+      "source_crop": [
+        7,
+        2167,
+        713,
+        2873
+      ],
+      "native_crop": 706,
+      "runtime_pixels": 256,
+      "periodic_edges": true
+    },
+    {
+      "index": 13,
+      "id": "snow",
+      "source_crop": [
+        727,
+        2167,
+        1433,
+        2873
+      ],
+      "native_crop": 706,
+      "runtime_pixels": 256,
+      "periodic_edges": true
+    },
+    {
+      "index": 14,
+      "id": "ice",
+      "source_crop": [
+        1447,
+        2167,
+        2153,
+        2873
+      ],
+      "native_crop": 706,
+      "runtime_pixels": 256,
+      "periodic_edges": true
+    },
+    {
+      "index": 15,
+      "id": "scrub",
+      "source_crop": [
+        2167,
+        2167,
+        2873,
+        2873
+      ],
+      "native_crop": 706,
+      "runtime_pixels": 256,
+      "periodic_edges": true
+    }
+  ],
+  "untouched_old_slots": [
+    7,
+    16,
+    26,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    46,
+    47,
+    48
+  ],
+  "old_slots_note": "Legacy-only slots are resampled from old 128px tiles; this does not add source detail."
+}

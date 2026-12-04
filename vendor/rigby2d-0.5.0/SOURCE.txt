@@ -1,0 +1,4 @@
+Rigby2D 0.5.0 · https://github.com/jaisurya-dev-art/rigby2d
+Source revision d3cc4010f41da43ff970154756b4c000110bdcc7.
+Unmodified core/model.js, core/pose.js, core/interop.js, core/autorig.js, editor/zip.js and their dependencies.
+Distributed under the MIT option of MIT OR Apache-2.0. The original notices accompany these files.
