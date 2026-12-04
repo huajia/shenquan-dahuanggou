@@ -354,7 +354,7 @@
           "title": "《养一个岛》完整示例",
           "level": 1,
           "start": 1,
-          "end": 51
+          "end": 54
         },
         {
           "title": "本次公开范围",
@@ -396,11 +396,11 @@
           "title": "在线示例如何更新",
           "level": 2,
           "start": 48,
-          "end": 51
+          "end": 54
         }
       ],
-      "sha256": "8beefa9fdf70ffee10cf25d15094cbba0e24a755a253c38fdce3408b9893a44d",
-      "lines": 51,
+      "sha256": "81b6a5df604a93aa2ed3138625f67d049ccacf78374b170ea5011cf12de00975",
+      "lines": 54,
       "locations": [
         {
           "title": "本次公开范围",
