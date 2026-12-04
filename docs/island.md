@@ -8,6 +8,10 @@
 
 原游戏素材由维护者持有，本例源码和这些素材按根 MIT 许可公开。3D 场景底层使用 Little City，保留其 MIT 许可、来源和改动记录；Three.js 由 npm 安装。示例不加载上游分析服务，不连接远程账号或素材生成 API，包含维护者自有的完整背景音乐。
 
+## 在线直接玩
+
+[打开《养一个岛》](https://huajia.github.io/shenquan-dahuanggou/)。手机或电脑浏览器均可直接进入，无需下载仓库或安装开发环境。首次真实操作后播放音乐；声音开关、暂停和本机存档均保留。存档只在当前浏览器本地，不跨设备同步。
+
 ## 如何运行和玩
 
 在仓库根运行 `npm ci`、`npm run dev`，打开终端给出的本机网址。`npm run build` 构建，`npm run preview` 检查最终产物。构建使用相对路径，可以把 dist/island 放在静态站点的子目录。
@@ -39,3 +43,8 @@
 project.json、qa.json 和 qa-browser.mjs 把本例接入引擎工作流与浏览器 QA。运行 npm run build 后，可执行 npm run qa；报告明确列出缺少的玩法 contract 和原生客户端覆盖，不伪造“全部场景已通过”。
 
 本次唯一完整作品示例是《养一个岛》上述生境模式。维护者其他作品的完整源码、关卡、剧情、音乐和美术不包含在此仓库。
+
+
+## 在线示例如何更新
+
+GitHub Pages 通过 .github/workflows/pages.yml 构建发布，只上传 dist/island 的运行产物，不公开额外文件。main 更新后，示例经过测试、源码检查、文档检查、构建和 Worker/动态执行审计再部署。源码页面用于阅读与下载，在线试玩链接用于直接运行。

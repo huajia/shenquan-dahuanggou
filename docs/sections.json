@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "catalogSha256": "28464b2a2e4a87a21ec0435797950b3cf5d4b45b0e5228e8eb5e5e0183e37c52",
+  "catalogSha256": "3523d70ddfcdf40edef6099a944036eaf37f5885299025560b8dbe9bc44c8f35",
   "documents": [
     {
       "path": "docs/capabilities.md",
@@ -354,7 +354,7 @@
           "title": "《养一个岛》完整示例",
           "level": 1,
           "start": 1,
-          "end": 42
+          "end": 51
         },
         {
           "title": "本次公开范围",
@@ -363,32 +363,44 @@
           "end": 10
         },
         {
-          "title": "如何运行和玩",
+          "title": "在线直接玩",
           "level": 2,
           "start": 11,
-          "end": 18
+          "end": 14
+        },
+        {
+          "title": "如何运行和玩",
+          "level": 2,
+          "start": 15,
+          "end": 22
         },
         {
           "title": "从哪里读代码",
           "level": 2,
-          "start": 19,
-          "end": 30
+          "start": 23,
+          "end": 34
         },
         {
           "title": "音乐与声音",
           "level": 2,
-          "start": 31,
-          "end": 36
+          "start": 35,
+          "end": 40
         },
         {
           "title": "通用工具接入",
           "level": 2,
-          "start": 37,
-          "end": 42
+          "start": 41,
+          "end": 47
+        },
+        {
+          "title": "在线示例如何更新",
+          "level": 2,
+          "start": 48,
+          "end": 51
         }
       ],
-      "sha256": "1549dba7f9defdeb640acdf6e75021eae655f918b155c4172379e9a391ddac5c",
-      "lines": 42,
+      "sha256": "3a75fbabaf02bec2dc6cd98be2c4d05a12f42ebf4beeb6eb7e0cc2a8b9bb125a",
+      "lines": 51,
       "locations": [
         {
           "title": "本次公开范围",
@@ -399,8 +411,8 @@
         {
           "title": "从哪里读代码",
           "level": 2,
-          "start": 19,
-          "end": 30
+          "start": 23,
+          "end": 34
         }
       ]
     },
