@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>精灵路径工坊</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f6f5ef;
+      color: #283b31;
+      font:
+        15px/1.55 "Microsoft YaHei",
+        system-ui,
+        sans-serif;
+    }
+    main {
+      max-width: 1250px;
+      margin: auto;
+      padding: 28px clamp(12px, 4vw, 55px);
+    }
+    header,
+    .actions,
+    .controls,
+    .line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0;
+      font:
+        600 clamp(24px, 4vw, 36px) / 1.2 "Microsoft YaHei",
+        system-ui;
+    }
+    h2 {
+      font-size: 16px;
+      margin: 0;
+    }
+    .controls,
+    .actions {
+      padding: 12px 0;
+    }
+    .controls label,
+    .actions label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+    }
+    button,
+    select,
+    input[type="text"] {
+      border: 1px solid #b8c5b9;
+      border-radius: 7px;
+      background: #fffef9;
+      padding: 6px 10px;
+    }
+    button {
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.48;
+      cursor: default;
+    }
+    .primary {
+      background: #365e4a;
+      color: white;
+      border-color: #365e4a;
+    }
+    a {
+      color: #365e4a;
+    }
+    .panels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .panel {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid #ccd3c8;
+      border-radius: 12px;
+      background: #fffef9;
+    }
+    .heading {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .heading span,
+    .note {
+      font-size: 13px;
+      color: #526458;
+    }
+    .stage {
+      height: clamp(225px, 31vw, 390px);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background-color: #f4f4ed;
+      background-image: conic-gradient(
+        #e5e8dd 25%,
+        transparent 0 50%,
+        #e5e8dd 0 75%,
+        transparent 0
+      );
+      background-size: 18px 18px;
+    }
+    #source,
+    #vector {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+    #source {
+      cursor: crosshair;
+    }
+    #vector path {
+      cursor: pointer;
+    }
+    #anchor[aria-pressed="true"] {
+      background: #dbeedf;
+    }
+    #status {
+      min-height: 24px;
+    }
+    .actions input {
+      max-width: 150px;
+    }
+    input[type="file"] {
+      max-width: 100%;
+    }
+    #paths {
+      max-width: 185px;
+    }
+    #sample[hidden] {
+      display: none;
+    }
+    @media (max-width: 650px) {
+      .panels {
+        grid-template-columns: 1fr;
+      }
+      .stage {
+        height: 235px;
+      }
+      main {
+        padding: 14px;
+      }
+      .actions,
+      .controls {
+        gap: 8px;
+      }
+      .heading {
+        padding: 8px 10px;
+      }
+    }
+  </style>
+  <main>
+    <header><h1>精灵路径工坊</h1></header>
+    <div class="line">
+      <input
+        id="file"
+        type="file"
+        accept="image/png,image/jpeg,image/webp"
+        aria-label="导入参考图"
+      />
+    </div>
+    <div class="controls">
+      <label
+        >提取方式<select id="mode">
+          <option value="color">彩色色块</option>
+          <option value="ink">深色线稿</option>
+          <option value="alpha">透明底外形</option>
+        </select></label
+      >
+      <label id="colorsLabel"
+        >颜色数<select id="colors">
+          <option>8</option>
+          <option selected>16</option>
+          <option>32</option>
+          <option>64</option>
+        </select></label
+      >
+      <label id="inkLabel" hidden
+        >深浅阈值<input
+          id="threshold"
+          type="range"
+          min="0"
+          max="255"
+          value="150"
+      /></label>
+      <label
+        >采样长边<select id="edge">
+          <option value="512">512 px</option>
+          <option selected value="1024">1024 px</option>
+          <option value="2048">2048 px</option>
+          <option value="4096">4096 px</option>
+        </select></label
+      >
+      <label><input id="subject" type="checkbox" disabled />框内主体抠图</label>
+      <button class="primary" id="run" disabled>提取路径</button
+      ><button id="clear" disabled>清除选区</button>
+    </div>
+    <div class="panels">
+      <section class="panel">
+        <div class="heading">
+          <h2>原图</h2>
+          <span id="dims">拖动框选动物或道具</span>
+        </div>
+        <div class="stage">
+          <svg id="source" xmlns="http://www.w3.org/2000/svg">
+            <image id="photo" />
+            <rect
+              id="box"
+              fill="#5a9f7430"
+              stroke="#314d3e"
+              vector-effect="non-scaling-stroke"
+              stroke-width="2"
+              display="none"
+            />
+          </svg>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="heading">
+          <h2>矢量路径</h2>
+          <span>点选色块可命名</span>
+        </div>
+        <div class="stage">
+          <svg id="vector" xmlns="http://www.w3.org/2000/svg">
+            <g id="parts"></g>
+            <g id="marks" pointer-events="none"></g>
+          </svg>
+        </div>
+      </section>
+    </div>
+    <div class="actions">
+      <select id="paths" disabled aria-label="选择路径"></select
+      ><label
+        >部件名<input
+          id="name"
+          type="text"
+          disabled
+          placeholder="例如 左耳" /></label
+      ><button id="anchor" disabled aria-pressed="false">设落脚点</button
+      ><button id="copy" disabled>复制选中路径</button
+      ><button id="svgout" disabled>导出 SVG</button
+      ><button id="jsonout" disabled>导出引擎素材</button>
+    </div>
+    <p id="status" role="status">导入一张图片。留空选区可提取整张图。</p>
+    <section class="panel" style="padding: 14px">
+      <h2>分层 SVG 自动绑骨</h2>
+      <p class="note">
+        导入已有命名部件的 SVG，导出可继续编辑的 Rigby
+        工程；请检查骨骼、权重和遮挡。
+      </p>
+      <input
+        id="rigfile"
+        type="file"
+        accept="image/svg+xml,.svg"
+        aria-label="导入分层SVG"
+      /><button id="rigout">导出绑骨工程</button>
+      <p id="rigstatus" role="status"></p>
+    </section>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      ns = "http://www.w3.org/2000/svg";
+    let current = null,
+      sourceUrl = "",
+      base = "sprite",
+      crop = null,
+      start = null,
+      asset = null,
+      selected = -1,
+      movingAnchor = false,
+      revision = 0,
+      opening = 0,
+      busy = false;
+    const controls = ["paths", "name", "anchor", "copy", "svgout", "jsonout"];
+    function node(tag, attrs) {
+      const el = document.createElementNS(ns, tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      return el;
+    }
+    function resetResult() {
+      revision++;
+      asset = null;
+      selected = -1;
+      movingAnchor = false;
+      $("anchor").setAttribute("aria-pressed", "false");
+      $("parts").replaceChildren();
+      $("marks").replaceChildren();
+      $("paths").replaceChildren();
+      for (const id of controls) $(id).disabled = true;
+      $("name").value = "";
+    }
+    function sourceStatus() {
+      return crop
+        ? "选区 " + crop.join(" / ")
+        : current
+          ? current.width + " × " + current.height + " · 整图"
+          : "";
+    }
+    function dirty() {
+      resetResult();
+      $("status").textContent = "设置已更新，点击提取路径。";
+    }
+    async function load(blob, label) {
+      const serial = ++opening,
+        url = URL.createObjectURL(blob),
+        img = new Image();
+      img.src = url;
+      try {
+        await img.decode();
+      } catch {
+        URL.revokeObjectURL(url);
+        if (serial === opening) $("status").textContent = "无法读取图片";
+        return;
+      }
+      if (serial !== opening) {
+        URL.revokeObjectURL(url);
+        return;
+      }
+      resetResult();
+      if (sourceUrl) URL.revokeObjectURL(sourceUrl);
+      sourceUrl = url;
+      current = { blob, width: img.naturalWidth, height: img.naturalHeight };
+      base = label.replace(/\.[^.]+$/, "");
+      crop = null;
+      start = null;
+      $("source").setAttribute(
+        "viewBox",
+        "0 0 " + current.width + " " + current.height,
+      );
+      for (const [key, val] of Object.entries({
+        href: url,
+        width: current.width,
+        height: current.height,
+      }))
+        $("photo").setAttribute(key, val);
+      $("box").setAttribute("display", "none");
+      $("dims").textContent = sourceStatus();
+      $("clear").disabled = true;
+      $("subject").checked = false;
+      $("subject").disabled = true;
+      $("run").disabled = busy;
+      $("status").textContent = "可拖动框选局部，或直接提取整张图。";
+    }
+    function point(svg, e) {
+      return new DOMPoint(e.clientX, e.clientY).matrixTransform(
+        svg.getScreenCTM().inverse(),
+      );
+    }
+    function area(a, b) {
+      const clamp = (v, max) => Math.max(0, Math.min(max, Math.round(v)));
+      const x = clamp(Math.min(a.x, b.x), current.width),
+        y = clamp(Math.min(a.y, b.y), current.height);
+      return [
+        x,
+        y,
+        clamp(Math.max(a.x, b.x), current.width) - x,
+        clamp(Math.max(a.y, b.y), current.height) - y,
+      ];
+    }
+    function showBox(rect) {
+      const el = $("box");
+      el.setAttribute("display", rect ? "inline" : "none");
+      if (rect)
+        ["x", "y", "width", "height"].forEach((k, i) =>
+          el.setAttribute(k, rect[i]),
+        );
+    }
+    $("file").onchange = (e) => {
+      if (e.target.files[0]) load(e.target.files[0], e.target.files[0].name);
+    };
+    $("source").onpointerdown = (e) => {
+      if (!current || !e.isPrimary) return;
+      start = point($("source"), e);
+      e.currentTarget.setPointerCapture(e.pointerId);
+    };
+    $("source").onpointermove = (e) => {
+      if (start && e.isPrimary) showBox(area(start, point($("source"), e)));
+    };
+    $("source").onpointerup = (e) => {
+      if (!start || !e.isPrimary) return;
+      const r = area(start, point($("source"), e));
+      start = null;
+      if (r[2] > 2 && r[3] > 2) {
+        crop = r;
+        dirty();
+      }
+      showBox(crop);
+      $("clear").disabled = !crop;
+      $("subject").disabled = !crop;
+      $("dims").textContent = sourceStatus();
+    };
+    $("source").onpointercancel = () => {
+      start = null;
+      showBox(crop);
+    };
+    $("clear").onclick = () => {
+      crop = null;
+      showBox(null);
+      $("clear").disabled = true;
+      $("subject").checked = false;
+      $("subject").disabled = true;
+      $("dims").textContent = sourceStatus();
+      dirty();
+    };
+    function updateOptions() {
+      $("colorsLabel").style.display =
+        $("mode").value === "color" ? "flex" : "none";
+      $("inkLabel").style.display = $("mode").value === "ink" ? "flex" : "none";
+    }
+    for (const id of ["mode", "edge", "colors", "threshold", "subject"])
+      $(id).onchange = () => {
+        updateOptions();
+        dirty();
+      };
+    function attrs(p) {
+      return {
+        id: p.id,
+        d: p.d,
+        fill: p.fill,
+        "fill-rule": p.fillRule,
+        transform: "matrix(" + p.matrix.join(" ") + ")",
+      };
+    }
+    function selection(index) {
+      selected = index;
+      $("paths").selectedIndex = index;
+      $("marks").replaceChildren();
+      const p = asset.parts[index];
+      $("name").value = p.name || "";
+      const outline = node("path", {
+        ...attrs(p),
+        id: "selection",
+        fill: "none",
+        stroke: "#cb3832",
+        "stroke-width": 1.5,
+        "vector-effect": "non-scaling-stroke",
+      });
+      const [x, y] = asset.anchor,
+        size = Math.max(asset.width, asset.height) * 0.022;
+      const mark = node("path", {
+        d:
+          "M" +
+          (x - size) +
+          " " +
+          y +
+          "h" +
+          size * 2 +
+          " M" +
+          x +
+          " " +
+          (y - size) +
+          "v" +
+          size * 2,
+        fill: "none",
+        stroke: "#126bca",
+        "stroke-width": 2,
+        "vector-effect": "non-scaling-stroke",
+      });
+      $("marks").append(outline, mark);
+    }
+    function populate() {
+      $("vector").setAttribute(
+        "viewBox",
+        "0 0 " + asset.width + " " + asset.height,
+      );
+      const paths = document.createDocumentFragment(),
+        opts = document.createDocumentFragment();
+      asset.parts.forEach((p, i) => {
+        const el = node("path", attrs(p));
+        el.dataset.idx = i;
+        paths.append(el);
+        opts.append(new Option(p.name || p.id, p.id));
+      });
+      $("parts").replaceChildren(paths);
+      $("paths").replaceChildren(opts);
+      for (const id of controls) $(id).disabled = !asset.parts.length;
+      if (asset.parts.length) selection(0);
+    }
+    $("run").onclick = async () => {
+      if (!current || busy) return;
+      resetResult();
+      const serial = revision;
+      busy = true;
+      $("run").disabled = true;
+      $("status").textContent = "正在提取…";
+      const q = new URLSearchParams({
+        mode: $("mode").value,
+        edge: $("edge").value,
+        colors: $("colors").value,
+        threshold: $("threshold").value,
+        subject: $("subject").checked ? "1" : "0",
+      });
+      if (crop) q.set("crop", crop.join(","));
+      try {
+        const resp = await fetch("/trace?" + q, {
+          method: "POST",
+          body: current.blob,
+        });
+        if (!resp.ok) throw Error(await resp.text());
+        const data = await resp.json();
+        if (serial !== revision) return;
+        asset = data;
+        populate();
+        $("status").textContent = asset.parts.length
+          ? asset.parts.length +
+            " 条可编辑路径 · 选区内坐标，蓝色十字为落脚点。"
+          : "选区没有提取到色块，可调整阈值或提取方式。";
+      } catch (e) {
+        if (serial === revision) $("status").textContent = e.message;
+      } finally {
+        busy = false;
+        $("run").disabled = !current;
+      }
+    };
+    $("paths").onchange = () => selection($("paths").selectedIndex);
+    $("name").oninput = () => {
+      const p = asset.parts[selected];
+      p.name = $("name").value;
+      $("paths").options[selected].text = p.name || p.id;
+    };
+    $("anchor").onclick = () => {
+      movingAnchor = !movingAnchor;
+      $("anchor").setAttribute("aria-pressed", movingAnchor);
+      $("status").textContent = movingAnchor
+        ? "在矢量图上点一下落脚或旋转基准位置。"
+        : "已取消设置落脚点。";
+    };
+    $("vector").onclick = (e) => {
+      if (!asset?.parts.length) return;
+      if (movingAnchor) {
+        const p = point($("vector"), e);
+        if (p.x < 0 || p.y < 0 || p.x > asset.width || p.y > asset.height)
+          return;
+        asset.anchor = [p.x, p.y].map((v) => Math.round(v * 100) / 100);
+        movingAnchor = false;
+        $("anchor").setAttribute("aria-pressed", "false");
+        selection(selected);
+        $("status").textContent = "落脚点已更新。";
+      } else if (e.target.dataset.idx !== undefined)
+        selection(Number(e.target.dataset.idx));
+    };
+    function exportPath(p) {
+      const el = node("path", attrs(p));
+      if (p.name) {
+        const t = node("title", {});
+        t.textContent = p.name;
+        el.append(t);
+      }
+      return el;
+    }
+    function save(text, type, ext) {
+      const url = URL.createObjectURL(new Blob([text], { type }));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = base + "." + ext;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    }
+    $("svgout").onclick = () => {
+      const el = node("svg", {
+        width: asset.width,
+        height: asset.height,
+        viewBox: "0 0 " + asset.width + " " + asset.height,
+      });
+      for (const p of asset.parts) el.append(exportPath(p));
+      save(new XMLSerializer().serializeToString(el), "image/svg+xml", "svg");
+    };
+    $("jsonout").onclick = () =>
+      save(JSON.stringify(asset), "application/json", "json");
+    $("copy").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(
+          new XMLSerializer().serializeToString(
+            exportPath(asset.parts[selected]),
+          ),
+        );
+        $("status").textContent = "已复制路径，包含填色、孔洞规则及坐标变换。";
+      } catch {
+        $("status").textContent = "当前浏览器未允许剪贴板，可导出 SVG。";
+      }
+    };
+    updateOptions();
+    fetch("/capabilities")
+      .then((r) => r.json())
+      .then((c) => {
+        $("subject").disabled = !c.subjectMask;
+      })
+      .catch(() => {});
+  </script>
+  <script type="module">
+    import { autoRigSvg } from "/tools/path-studio/autorig-svg.mjs";
+    const button = document.getElementById("rigout"),
+      status = document.getElementById("rigstatus");
+    button.onclick = async () => {
+      const file = document.getElementById("rigfile").files[0];
+      if (!file) {
+        status.textContent = "先选择分层 SVG";
+        return;
+      }
+      button.disabled = true;
+      try {
+        const result = await autoRigSvg(file);
+        const url = URL.createObjectURL(
+          new Blob([result.bytes], { type: "application/octet-stream" }),
+        );
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = file.name.replace(/\.svg$/i, "") + ".rigby";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+        status.textContent = "已导出，请在 Rigby 编辑器检查动作。";
+      } catch (error) {
+        status.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    };
+  </script>
+</html>

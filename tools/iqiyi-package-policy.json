@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "iqiyi-package-snapshot-20261115",
+  "source": {
+    "url": "https://pages.iqiyi.com/up/interactive-app.html#s2-3",
+    "packageUrl": "https://pages.iqiyi.com/up/interactive-app.html#s2-2",
+    "retrievedAt": "2026-11-15T14:23:03.849484+00:00",
+    "sha256": "f4168db4e34f46c7688369d568a3d91a848c98b8f9268ad13617252bf409d03a"
+  },
+  "official": {
+    "archiveExtension": ".zip",
+    "entry": "index.html",
+    "maxBytes": 20000000,
+    "allowedExtensions": [
+      ".html",
+      ".js",
+      ".css",
+      ".webp",
+      ".jpeg",
+      ".jpg",
+      ".png",
+      ".svg",
+      ".gif",
+      ".mp3",
+      ".m4a",
+      ".wav",
+      ".mp4",
+      ".woff2",
+      ".woff",
+      ".json",
+      ".txt",
+      ".xml"
+    ],
+    "maxFiles": 500
+  },
+  "project": {
+    "forbiddenWords": [],
+    "forbiddenSchemes": [
+      "javascript",
+      "vbscript"
+    ],
+    "officialIdentifiers": [],
+    "requiredLicenseNotices": [],
+    "excludedRootDirectories": []
+  },
+  "scope": "Historical platform profile, not a current platform certification. Check the linked official documentation before submission."
+}

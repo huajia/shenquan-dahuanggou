@@ -82,3 +82,18 @@ test("public engine source contains no matching credentials or private files", (
   assert.deepEqual(result.issues, []);
   assert.equal(result.passed, true);
 });
+
+test("source check catches personal interpreter paths without restricting portable drive choices", () => {
+  const source =
+    "python=" +
+    JSON.stringify(["D:", "Story-Migrated", ".venv", "python.exe"].join("/"));
+  assert.ok(
+    inspectPublicFile("tool.py", Buffer.from(source)).some(
+      (i) => i.rule === "personal-machine-path",
+    ),
+  );
+  assert.deepEqual(
+    inspectPublicFile("tool.py", Buffer.from('python="python"')),
+    [],
+  );
+});

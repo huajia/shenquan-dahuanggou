@@ -1,3 +1,4 @@
+import { IslandMusic } from "./music.mjs";
 import { FrameHost } from "../../../../src/frame-host.mjs";
 import { bindInteractionSurface } from "../../../../src/interaction-surface.mjs";
 import { installWorldUI } from "./world-ui";
@@ -50,6 +51,32 @@ import { DIET_NAMES } from "./animal-rules.mjs";
 
 const $ = (id: string) => document.getElementById(id)!;
 const canvas = $("island") as HTMLCanvasElement;
+const music = new IslandMusic({
+  changed: (state) => {
+    const status = document.getElementById("audio-status");
+    if (status)
+      status.textContent =
+        {
+          playing: "背景音乐播放中",
+          muted: "声音已关闭",
+          paused: "音乐已暂停",
+          idle: "操作后开启音乐",
+          unavailable: "音乐暂不可用",
+          disposed: "音乐已停止",
+        }[state] ?? "";
+  },
+});
+const musicSuspended = () => music.setSuspended(document.hidden || paused);
+for (const name of ["pointerdown", "keydown"])
+  window.addEventListener(
+    name,
+    (event) => {
+      if (event.isTrusted) void music.activate();
+    },
+    { capture: true, passive: true },
+  );
+window.addEventListener("pagehide", () => music.setSuspended(true));
+window.addEventListener("pageshow", () => musicSuspended());
 bindInteractionSurface($("garden"), { pauseOnRightClick: false });
 const frameHost = new FrameHost({
   draw: frame,
@@ -76,6 +103,7 @@ for (const name of [
     passive: true,
   });
 document.addEventListener("visibilitychange", () => {
+  musicSuspended();
   lastStamp = 0;
   frameHost.invalidate();
 });
@@ -1156,6 +1184,7 @@ async function start() {
     signals.settleWeather();
   }
   feedback.sound = ambience?.sound !== false;
+  music.setEnabled(feedback.sound);
   const ambienceUI = () => {
     document
       .querySelectorAll<HTMLElement>("[data-time]")
@@ -1174,7 +1203,7 @@ async function start() {
     $("sound").setAttribute("aria-pressed", String(feedback.sound));
     $("sound").setAttribute(
       "aria-label",
-      feedback.sound ? "关闭建造声音" : "开启建造声音",
+      feedback.sound ? "关闭声音与音乐" : "开启声音与音乐",
     );
     $("scene-toggle").innerHTML =
       `<span data-icon="ambience">${icon(timeMode === "night" ? "moon" : timeMode === "dusk" ? "sunset" : "sun")}</span>`;
@@ -1201,6 +1230,7 @@ async function start() {
   );
   $("sound").onclick = () => {
     feedback.sound = !feedback.sound;
+    music.setEnabled(feedback.sound);
     ambienceUI();
     scheduleSave();
   };
@@ -1243,6 +1273,7 @@ async function start() {
   $("overview").onclick = overview;
   $("pause").onclick = () => {
     paused = !paused;
+    musicSuspended();
     $("pause").setAttribute("aria-pressed", String(paused));
     $("pause").setAttribute(
       "aria-label",
@@ -1254,6 +1285,7 @@ async function start() {
   window.addEventListener("resize", resize);
   window.addEventListener("pagehide", save);
   document.addEventListener("visibilitychange", () => {
+    musicSuspended();
     if (document.hidden) {
       save();
       hiddenAt = Date.now();

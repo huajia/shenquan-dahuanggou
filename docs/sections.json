@@ -1,7 +1,223 @@
 {
   "schema": 1,
-  "catalogSha256": "0b9158336985199edfcda69c28af4e4602283615ccc2efb29664a2c8eab7f189",
+  "catalogSha256": "28464b2a2e4a87a21ec0435797950b3cf5d4b45b0e5228e8eb5e5e0183e37c52",
   "documents": [
+    {
+      "path": "docs/capabilities.md",
+      "group": "能力与边界",
+      "summary": "107 个运行时模块的源码分类、可选适配器和验证边界",
+      "keywords": [
+        "骨骼",
+        "地形",
+        "物理",
+        "Fake Worker",
+        "能力"
+      ],
+      "sections": [
+        {
+          "title": "能力地图与边界",
+          "level": 1,
+          "start": 1,
+          "end": 127
+        },
+        {
+          "title": "如何判断能力属于哪一层",
+          "level": 2,
+          "start": 5,
+          "end": 11
+        },
+        {
+          "title": "全部运行时模块",
+          "level": 2,
+          "start": 12,
+          "end": 111
+        },
+        {
+          "title": "调度、生命周期与短局状态",
+          "level": 3,
+          "start": 14,
+          "end": 21
+        },
+        {
+          "title": "资源与共享租约",
+          "level": 3,
+          "start": 22,
+          "end": 29
+        },
+        {
+          "title": "插件与外部渲染器",
+          "level": 3,
+          "start": 30,
+          "end": 37
+        },
+        {
+          "title": "绘制、贴图与画质",
+          "level": 3,
+          "start": 38,
+          "end": 45
+        },
+        {
+          "title": "空间、地形与遮挡",
+          "level": 3,
+          "start": 46,
+          "end": 53
+        },
+        {
+          "title": "骨骼、形变、动作与接触",
+          "level": 3,
+          "start": 54,
+          "end": 61
+        },
+        {
+          "title": "物理与规则原语",
+          "level": 3,
+          "start": 62,
+          "end": 69
+        },
+        {
+          "title": "输入、坐标与演示",
+          "level": 3,
+          "start": 70,
+          "end": 77
+        },
+        {
+          "title": "存档、宿主与运营接口",
+          "level": 3,
+          "start": 78,
+          "end": 85
+        },
+        {
+          "title": "页面内协作计算",
+          "level": 3,
+          "start": 86,
+          "end": 93
+        },
+        {
+          "title": "环境与视觉反馈",
+          "level": 3,
+          "start": 94,
+          "end": 101
+        },
+        {
+          "title": "玩法与生态模型",
+          "level": 3,
+          "start": 102,
+          "end": 111
+        },
+        {
+          "title": "对几个容易低估或高估的点",
+          "level": 2,
+          "start": 112,
+          "end": 121
+        },
+        {
+          "title": "工具与验证在哪里",
+          "level": 2,
+          "start": 122,
+          "end": 127
+        }
+      ],
+      "sha256": "b4f0a84992be0d3d8a68a958884fbf05c22742777e223cd7bf10cbeab21391e7",
+      "lines": 127,
+      "locations": [
+        {
+          "title": "全部运行时模块",
+          "level": 2,
+          "start": 12,
+          "end": 111
+        },
+        {
+          "title": "对几个容易低估或高估的点",
+          "level": 2,
+          "start": 112,
+          "end": 121
+        }
+      ]
+    },
+    {
+      "path": "docs/toolbox.md",
+      "group": "工具接入",
+      "summary": "路径工坊、QA、文案、音频循环、素材处理、构建审计与ZIP压缩",
+      "keywords": [
+        "QA",
+        "循环音",
+        "音频",
+        "路径工坊",
+        "压缩"
+      ],
+      "sections": [
+        {
+          "title": "开发工具箱",
+          "level": 1,
+          "start": 1,
+          "end": 145
+        },
+        {
+          "title": "安装与可选依赖",
+          "level": 2,
+          "start": 5,
+          "end": 19
+        },
+        {
+          "title": "项目工作流",
+          "level": 2,
+          "start": 20,
+          "end": 37
+        },
+        {
+          "title": "QA、自动操作与文案",
+          "level": 2,
+          "start": 38,
+          "end": 51
+        },
+        {
+          "title": "音频裁切与循环",
+          "level": 2,
+          "start": 52,
+          "end": 109
+        },
+        {
+          "title": "路径工坊与 SVG 绑骨",
+          "level": 2,
+          "start": 110,
+          "end": 119
+        },
+        {
+          "title": "素材、构建、审计与 ZIP",
+          "level": 2,
+          "start": 120,
+          "end": 131
+        },
+        {
+          "title": "验证入口",
+          "level": 2,
+          "start": 132,
+          "end": 145
+        }
+      ],
+      "sha256": "e99e15f51484a6b15f412e2e8291f89449352dc3d24d026e1c1fa0cf44c5fed8",
+      "lines": 145,
+      "locations": [
+        {
+          "title": "安装与可选依赖",
+          "level": 2,
+          "start": 5,
+          "end": 19
+        },
+        {
+          "title": "音频裁切与循环",
+          "level": 2,
+          "start": 52,
+          "end": 109
+        },
+        {
+          "title": "路径工坊与 SVG 绑骨",
+          "level": 2,
+          "start": 110,
+          "end": 119
+        }
+      ]
+    },
     {
       "path": "docs/architecture.md",
       "group": "架构与边界",
@@ -43,7 +259,7 @@
           "end": 28
         }
       ],
-      "sha256": "bdfd59ee9f35530fb4486a0dee2cae8ef85dee555c7cf11c030253a18f5df421",
+      "sha256": "26782ce8dadf5b7516a824e7df0ab93ded18f8fc43c541a5bcc62b1f36be01eb",
       "lines": 28,
       "locations": [
         {
@@ -74,7 +290,7 @@
           "title": "工具与适配器",
           "level": 1,
           "start": 1,
-          "end": 92
+          "end": 95
         },
         {
           "title": "资源与插件",
@@ -104,11 +320,11 @@
           "title": "页面内协作任务与平台限制",
           "level": 2,
           "start": 75,
-          "end": 92
+          "end": 95
         }
       ],
-      "sha256": "94c42b8fc8533730537df7704de32f0530a9d83d114645ff7f72d32f2af765b3",
-      "lines": 92,
+      "sha256": "7cae7f05a4a5a13d4751fabe0aa5e5cda066df49a8cec7b916b15d13b9ea7cf9",
+      "lines": 95,
       "locations": [
         {
           "title": "Pixi 静态实现",
@@ -138,7 +354,7 @@
           "title": "《养一个岛》完整示例",
           "level": 1,
           "start": 1,
-          "end": 30
+          "end": 42
         },
         {
           "title": "本次公开范围",
@@ -157,10 +373,22 @@
           "level": 2,
           "start": 19,
           "end": 30
+        },
+        {
+          "title": "音乐与声音",
+          "level": 2,
+          "start": 31,
+          "end": 36
+        },
+        {
+          "title": "通用工具接入",
+          "level": 2,
+          "start": 37,
+          "end": 42
         }
       ],
-      "sha256": "af8584c41d9456a164593d36e36bd01d1f02c7d40f3f2eb29d8b23ed0cda53f4",
-      "lines": 30,
+      "sha256": "1549dba7f9defdeb640acdf6e75021eae655f918b155c4172379e9a391ddac5c",
+      "lines": 42,
       "locations": [
         {
           "title": "本次公开范围",
@@ -187,8 +415,8 @@
         "授权"
       ],
       "sections": [],
-      "sha256": "6e91c582f7938797a642bce4ca6d9070b26a2895fe908ce1447a1ef0ffdecec7",
-      "lines": 799,
+      "sha256": "2e005ba617670fb268c3f06dca7665109676078ce1119e94bde4630086606dbe",
+      "lines": 831,
       "locations": []
     },
     {
@@ -250,7 +478,7 @@
           "end": 69
         }
       ],
-      "sha256": "22918468f7db1ac63f82138c1ef677b0f84eee9df992d4366320e815e92b22eb",
+      "sha256": "de5256fcef10e4cf5a67f785c7f9f34581539b7906e1c51dad7b2b2b58388c5d",
       "lines": 69,
       "locations": []
     },
@@ -268,59 +496,59 @@
           "title": "统一绘制、暂停与首屏资源",
           "level": 1,
           "start": 1,
-          "end": 92
+          "end": 86
         },
         {
           "title": "绘制由一个宿主管理",
           "level": 2,
-          "start": 9,
-          "end": 16
+          "start": 7,
+          "end": 14
         },
         {
           "title": "菜单暂停时不重画同一帧",
           "level": 2,
-          "start": 17,
-          "end": 27
+          "start": 15,
+          "end": 25
         },
         {
           "title": "有界缓存与分频",
           "level": 2,
-          "start": 28,
-          "end": 36
+          "start": 26,
+          "end": 34
         },
         {
           "title": "首屏可玩，再加载其余资源",
           "level": 2,
-          "start": 37,
-          "end": 80
+          "start": 35,
+          "end": 74
         },
         {
           "title": "加载途中刷新与启动恢复",
           "level": 3,
-          "start": 48,
-          "end": 57
+          "start": 44,
+          "end": 51
         },
         {
           "title": "玩当前段时准备下一段",
           "level": 3,
-          "start": 58,
-          "end": 80
+          "start": 52,
+          "end": 74
         },
         {
           "title": "点击与原画菜单",
           "level": 2,
-          "start": 81,
-          "end": 88
+          "start": 75,
+          "end": 82
         },
         {
           "title": "交付边界",
           "level": 2,
-          "start": 89,
-          "end": 92
+          "start": 83,
+          "end": 86
         }
       ],
-      "sha256": "d85c063da2afa8450ac9ae656f3d623c3c1b0b6616086244933fe9c6e8d5fe8b",
-      "lines": 92,
+      "sha256": "65e1c6885fe13b3dec8dd83d284bfa9b368eacc7f19b6ad7aa7d24103b177b8f",
+      "lines": 86,
       "locations": []
     },
     {
@@ -364,7 +592,7 @@
           "end": 94
         }
       ],
-      "sha256": "e4a7607384105739a0660873d6438fc2417b1f9f9006233692ece5aa2d07f714",
+      "sha256": "322eec6d9bd7b7fd8fac7b85aaa87d36c10729e534971c6d1d6b29321f947c1c",
       "lines": 94,
       "locations": []
     },
@@ -382,7 +610,7 @@
           "title": "内置输入法与横屏接入",
           "level": 1,
           "start": 1,
-          "end": 34
+          "end": 35
         },
         {
           "title": "输入窗口默认规则",
@@ -403,14 +631,14 @@
           "end": 25
         },
         {
-          "title": "两个项目的回流与核验",
+          "title": "如何接入和验证",
           "level": 2,
           "start": 26,
-          "end": 34
+          "end": 35
         }
       ],
-      "sha256": "82ab3c53281fe3cc6713972cbf9043b95c79376c55da76c32d8b621096904f8c",
-      "lines": 34,
+      "sha256": "43a2a095ea6114053b2806743ab8c157ab01655983841a63b80fa003cdeb296b",
+      "lines": 35,
       "locations": []
     },
     {
@@ -427,7 +655,7 @@
           "title": "图集与自适应画质",
           "level": 1,
           "start": 1,
-          "end": 92
+          "end": 88
         },
         {
           "title": "无损图集构建",
@@ -448,14 +676,14 @@
           "end": 80
         },
         {
-          "title": "验证与边界",
+          "title": "如何验证",
           "level": 2,
           "start": 81,
-          "end": 92
+          "end": 88
         }
       ],
-      "sha256": "51163ab03e9aad86debbc3e61c15925cc20b35b5ac163675e7b14146f30e318f",
-      "lines": 92,
+      "sha256": "708607a6b32ca0ad4ba335de9bfd63c698e58cca3623a343b9b5d02f36ee0ebe",
+      "lines": 88,
       "locations": []
     },
     {
@@ -493,13 +721,13 @@
           "end": 29
         },
         {
-          "title": "当前证据及边界",
+          "title": "如何验证与边界",
           "level": 2,
           "start": 30,
           "end": 37
         }
       ],
-      "sha256": "233cfbbbe18a50a3ce65da8be92be89e494d5d7b61f033b7b9d9f2b00359b227",
+      "sha256": "8fc65a695e5ea75aab30d69643bbd21f49edbd9419cca827e3be2ab51d42bd88",
       "lines": 37,
       "locations": []
     },
@@ -514,37 +742,37 @@
       ],
       "sections": [
         {
-          "title": "加密与压缩边界",
+          "title": "加密、压缩与发布边界",
           "level": 1,
           "start": 1,
           "end": 53
         },
         {
-          "title": "三种用途分开",
+          "title": "三种用途",
           "level": 2,
           "start": 5,
           "end": 14
         },
         {
-          "title": "运营报告复用",
+          "title": "报告封装",
           "level": 2,
           "start": 15,
-          "end": 32
+          "end": 30
         },
         {
-          "title": "私有归档命令",
+          "title": "私有归档",
           "level": 2,
-          "start": 33,
-          "end": 47
+          "start": 31,
+          "end": 45
         },
         {
-          "title": "审计不能被加密取代",
+          "title": "发布审计",
           "level": 2,
-          "start": 48,
+          "start": 46,
           "end": 53
         }
       ],
-      "sha256": "fbf7c87f7fd69bf091d99090bcb39b20b010833b489ccae2f2cf25c7a39c088d",
+      "sha256": "d079127577d5a18a3593ce63cabae254d3066dd1f517959d61acab0fdaeb7512",
       "lines": 53,
       "locations": []
     }

@@ -18,6 +18,10 @@ const localRoots = new Set([
 ]);
 const localDirs = new Set(["node_modules", "__pycache__"]);
 const rules = [
+  [
+    "personal-machine-path",
+    /\b[A-Z]:[/\\](?:Users[/\\]|Story-Migrated[/\\]|CodexTools[/\\]|CodexProjects[/\\]|InteractiveApp(?:Engine|Private)[/\\])/gi,
+  ],
   ["api-key", /\bsk-[A-Za-z0-9_-]{20,}/g],
   [
     "github-token",

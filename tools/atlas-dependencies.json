@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "optional": true,
+  "pythonEnvironment": "QA_PYTHON or python on PATH",
+  "pillow": "13.0.0",
+  "runtimeDependencies": [],
+  "scope": "Existing authoring environment; version checked by the atlas builder. Pillow is never shipped to the player."
+}

@@ -3,22 +3,6 @@
   "scope": "npm lock inventory; installed dependencies retain their own licenses",
   "packages": [
     {
-      "name": "@emnapi/core",
-      "version": "2.0.0-beta.2",
-      "license": "MIT",
-      "development": true,
-      "optional": true,
-      "source": "https://registry.npmjs.org/@emnapi/core/-/core-2.0.0-beta.2.tgz"
-    },
-    {
-      "name": "@emnapi/runtime",
-      "version": "2.0.0-beta.2",
-      "license": "MIT",
-      "development": true,
-      "optional": true,
-      "source": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-2.0.0-beta.2.tgz"
-    },
-    {
       "name": "@emnapi/wasi-threads",
       "version": "2.2.0",
       "license": "MIT",
@@ -467,6 +451,14 @@
       "source": "https://registry.npmjs.org/acorn/-/acorn-8.19.0.tgz"
     },
     {
+      "name": "axe-core",
+      "version": "4.14.1",
+      "license": "MPL-2.0",
+      "development": true,
+      "optional": false,
+      "source": "https://registry.npmjs.org/axe-core/-/axe-core-4.14.1.tgz"
+    },
+    {
       "name": "buffer-from",
       "version": "1.1.2",
       "license": "MIT",
@@ -521,6 +513,14 @@
       "development": true,
       "optional": false,
       "source": "https://registry.npmjs.org/eventemitter3/-/eventemitter3-5.0.4.tgz"
+    },
+    {
+      "name": "fast-check",
+      "version": "4.10.3",
+      "license": "MIT",
+      "development": true,
+      "optional": false,
+      "source": "https://registry.npmjs.org/fast-check/-/fast-check-4.10.3.tgz"
     },
     {
       "name": "fdir",
@@ -699,6 +699,30 @@
       "source": "https://registry.npmjs.org/pixi.js/-/pixi.js-8.23.0.tgz"
     },
     {
+      "name": "playwright",
+      "version": "1.62.1",
+      "license": "Apache-2.0",
+      "development": true,
+      "optional": false,
+      "source": "https://registry.npmjs.org/playwright/-/playwright-1.62.1.tgz"
+    },
+    {
+      "name": "playwright-core",
+      "version": "1.62.1",
+      "license": "Apache-2.0",
+      "development": true,
+      "optional": false,
+      "source": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.62.1.tgz"
+    },
+    {
+      "name": "fsevents",
+      "version": "2.3.2",
+      "license": "MIT",
+      "development": true,
+      "optional": true,
+      "source": "https://registry.npmjs.org/fsevents/-/fsevents-2.3.2.tgz"
+    },
+    {
       "name": "postcss",
       "version": "8.5.34",
       "license": "MIT",
@@ -713,6 +737,14 @@
       "development": true,
       "optional": false,
       "source": "https://registry.npmjs.org/prettier/-/prettier-3.6.2.tgz"
+    },
+    {
+      "name": "pure-rand",
+      "version": "8.4.2",
+      "license": "MIT",
+      "development": true,
+      "optional": false,
+      "source": "https://registry.npmjs.org/pure-rand/-/pure-rand-8.4.2.tgz"
     },
     {
       "name": "rolldown",

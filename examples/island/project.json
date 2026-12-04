@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "root": "../..",
+  "target": "browser",
+  "runtime": "dist/island",
+  "reports": "work/workflow",
+  "delivery": "delivery",
+  "versionFile": "package.json",
+  "build": {
+    "script": "node_modules/vite/bin/vite.js",
+    "args": [
+      "build",
+      "--config",
+      "examples/island/vite.config.mjs"
+    ]
+  },
+  "pack": {
+    "script": "tools/pack.mjs",
+    "args": [
+      "dist/island",
+      "delivery/island.zip",
+      "--profile",
+      "browser"
+    ]
+  },
+  "testArgs": [
+    "--test",
+    "tests/*.test.mjs",
+    "examples/island/tests/*.mjs"
+  ],
+  "qa": {
+    "config": "examples/island/qa.json"
+  }
+}

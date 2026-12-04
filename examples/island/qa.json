@@ -1,0 +1,22 @@
+{
+  "output": "work/island-qa",
+  "textSources": [
+    "examples/island/src",
+    "examples/island/index.html"
+  ],
+  "browserAdapter": "examples/island/qa-browser.mjs",
+  "browsers": {
+    "chromium": {}
+  },
+  "viewports": [
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 1280,
+      "height": 900
+    }
+  ],
+  "trace": true
+}

@@ -89,3 +89,6 @@ task.postMessage({ type: "prepare" });
 控制器提供 `start({setMessageHandler,postMessage,setTimeout,clearTimeout,cooperative})`，登记处理器并可返回清理函数。输入与输出遵守结构化克隆；调用方仍需控制任务预算与消息量。
 
 构建完成后运行 `npm run platform:check`：最终 JS、HTML/SVG/XML 内的 Worker / SharedWorker 创建和 Service Worker 注册都会报“目标平台不支持 Worker”，动态函数也会报错；包括可静态追踪的别名和未执行分支。页面内协作任务、普通回调、注释与字符串不会因出现 Worker 字样而误报。
+
+
+完整开发流程与新增工具见[开发工具箱](toolbox.md)，包括路径工坊、QA、文案、音频裁切/循环及 ZIP 强压缩。全部运行时模块见[能力地图](capabilities.md)。

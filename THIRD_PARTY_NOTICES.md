@@ -13,6 +13,9 @@ Installed build dependencies are pinned by package-lock.json. Their license text
 
 The optional font tool imports FontTools (MIT) and Brotli support (MIT). No font binary is bundled. A font's own license still applies to any subset; provide its notice and check any reserved-name requirements. Do not assume that possessing a font file grants redistribution rights.
 
-No native host SDK, private API manual, generation-service integration, credential, actor image or commercial music is included. The island's small feedback sounds are synthesized by its code; text uses system fonts.
+No native host SDK, private API manual, generation-service integration, credential, actor image or commercial music is included. The island feedback sounds are synthesized by code; its included full-length background music belongs to the maintainer and is released under the root MIT license. Text uses system fonts.
 
 Vite also installs Lightning CSS and its platform bindings under MPL-2.0. They are unmodified development dependencies obtained through npm; their source package and notices remain available through the package lock. They are not included in this repository under MIT. Additional transitive packages use MIT, ISC, BSD, Apache-2.0 or 0BSD; see docs/dependency-licenses.json for the pinned package inventory.
+
+
+Additional development tools install axe-core (MPL-2.0), fast-check (MIT) and Playwright (Apache-2.0) through npm; they retain their package notices. The optional Python tools use Pillow (HPND), NumPy (BSD-3-Clause), FontTools (MIT), vtracer (MIT), Zopfli (Apache-2.0) and their dependencies under their respective licenses. Python/FFmpeg/browser distributions and MobileSAM/PyTorch/model weights are not bundled or relicensed. Choose authorized versions and observe their own distribution requirements if redistributing them.
