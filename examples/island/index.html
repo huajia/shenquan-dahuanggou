@@ -15,7 +15,7 @@
     <main id="garden" aria-label="生境小岛" data-mode="view">
       <canvas
         id="island"
-        aria-label="动物园小岛。拖动游览，双指缩放和旋转；建造时拖动涂画。"
+        aria-label="动物园小岛。鼠标左键拖动平移，右键拖动旋转，滚轮缩放；触屏单指游览、双指缩放和旋转，建造时拖动涂画。"
         tabindex="0"
       ></canvas
       ><canvas id="brush-preview" aria-hidden="true"></canvas>
@@ -455,6 +455,28 @@
         <button onclick="location.reload()">重新打开</button>
       </div>
     </main>
+    <dialog
+      id="controls-intro"
+      class="controls-intro paper"
+      aria-labelledby="controls-title"
+    >
+      <span class="eyebrow">先认识一下这座小岛</span>
+      <h2 id="controls-title">这样逛小岛</h2>
+      <div class="desktop-controls">
+        <p><strong>鼠标左键拖动</strong><span>平移地图，看看邻居</span></p>
+        <p><strong>鼠标右键拖动</strong><span>旋转地图，换个角度</span></p>
+        <p><strong>滚轮</strong><span>放大、缩小</span></p>
+        <p><strong>Q / E</strong><span>也可以左右转动地图</span></p>
+      </div>
+      <div class="touch-controls">
+        <p><strong>单指拖动</strong><span>平移地图，看看邻居</span></p>
+        <p><strong>双指捏合、转动</strong><span>缩放和旋转地图</span></p>
+      </div>
+      <p class="controls-build-note">
+        点“建造”后可拖动涂画，右键或双指仍可调整视角。
+      </p>
+      <button id="controls-start" autofocus>知道了，开始游览</button>
+    </dialog>
     <script type="module" src="./src/habitat/main.ts"></script>
   </body>
 </html>

@@ -52,3 +52,5 @@ jobs:
         env:
           QA_PYTHON: python
       - run: npm run test:browser
+      - run: npm run build
+      - run: node --test tests/island-controls.optional.mjs

@@ -51,6 +51,13 @@ import { DIET_NAMES } from "./animal-rules.mjs";
 
 const $ = (id: string) => document.getElementById(id)!;
 const canvas = $("island") as HTMLCanvasElement;
+const controlsIntro = $("controls-intro") as HTMLDialogElement;
+controlsIntro.addEventListener("cancel", (event) => event.preventDefault());
+$("controls-start").onclick = () => {
+  controlsIntro.close();
+  canvas.focus({ preventScroll: true });
+  frameHost.invalidate();
+};
 const music = new IslandMusic({
   changed: (state) => {
     const status = document.getElementById("audio-status");
@@ -933,6 +940,12 @@ function installInput() {
     { passive: false },
   );
   window.addEventListener("keydown", (event) => {
+    if (controlsIntro.open) return;
+    if (
+      event.target instanceof Element &&
+      event.target.closest('input, textarea, [contenteditable="true"]')
+    )
+      return;
     if (event.ctrlKey || event.metaKey) {
       if (event.key.toLowerCase() === "z") {
         event.preventDefault();
@@ -1384,6 +1397,7 @@ function frame(stamp: number) {
     ready = true;
     $("loading").hidden = true;
     $("garden").dataset.ready = "true";
+    controlsIntro.showModal();
   }
   if (toastUntil && stamp > toastUntil) {
     $("toast").hidden = true;

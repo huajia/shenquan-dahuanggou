@@ -150,7 +150,7 @@
           "title": "开发工具箱",
           "level": 1,
           "start": 1,
-          "end": 145
+          "end": 147
         },
         {
           "title": "安装与可选依赖",
@@ -192,11 +192,11 @@
           "title": "验证入口",
           "level": 2,
           "start": 132,
-          "end": 145
+          "end": 147
         }
       ],
-      "sha256": "e99e15f51484a6b15f412e2e8291f89449352dc3d24d026e1c1fa0cf44c5fed8",
-      "lines": 145,
+      "sha256": "b69e2370414f8f5f47f04b9b987dfb143da29c64fcc8234b2dd76d3187cfdea9",
+      "lines": 147,
       "locations": [
         {
           "title": "安装与可选依赖",
@@ -399,7 +399,7 @@
           "end": 51
         }
       ],
-      "sha256": "3a75fbabaf02bec2dc6cd98be2c4d05a12f42ebf4beeb6eb7e0cc2a8b9bb125a",
+      "sha256": "2d98b8d32be8648cecf60c8336c8f60f88644df4a6f07a1b57aea93dc94e9b95",
       "lines": 51,
       "locations": [
         {

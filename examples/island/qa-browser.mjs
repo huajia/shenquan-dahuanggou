@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 export async function ready(page) {
   await page.locator('#garden[data-ready="true"]').waitFor({ timeout: 30000 });
+  await page.locator("#controls-start").click();
 }
 export async function profile(page) {
   await page.waitForTimeout(1000);

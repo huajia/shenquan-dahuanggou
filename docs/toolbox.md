@@ -137,6 +137,8 @@ npm run build
 npm run platform:check
 npm run test:tools
 npm run test:browser
+npm run build
+node --test tests/island-controls.optional.mjs
 npm run docs:check
 npm run source:check
 ```

@@ -9,6 +9,56 @@
   --paper: #fcf7e8;
   --shadow: 0 2px 0 #a99c7940, 0 8px 24px #4e573519;
 }
+.controls-intro {
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 26px;
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  color: #4b5140;
+  background: var(--paper);
+  box-shadow: 0 16px 70px #29392533;
+}
+.controls-intro::backdrop {
+  background: #2732225c;
+}
+.controls-intro h2 {
+  margin: 8px 0 18px;
+}
+.controls-intro p {
+  display: grid;
+  gap: 4px;
+  margin: 14px 0;
+}
+.controls-intro p span {
+  color: #62694f;
+  font-size: 14px;
+}
+.controls-intro .controls-build-note {
+  font-size: 13px;
+  line-height: 1.7;
+}
+.controls-intro button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 6px;
+  border-radius: 10px;
+  background: #637c4e;
+  color: #fffdf4;
+  font-weight: 600;
+}
+.touch-controls {
+  display: none;
+}
+@media (pointer: coarse) {
+  .desktop-controls {
+    display: none;
+  }
+  .touch-controls {
+    display: block;
+  }
+}
 * {
   box-sizing: border-box;
 }
