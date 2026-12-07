@@ -46,7 +46,7 @@ function setup(options = {}) {
     buildId: "release-1",
     baseURL: "https://example.test/work/index.html?qa=1#scene",
     intervalMs: 100000,
-    timeoutMs: 200,
+    timeoutMs: 5000,
     environment: env,
     fetcher: async (url, init) => {
       calls.push({ url, init });
