@@ -5,6 +5,9 @@ import {
 } from "./dynamic-execution-check.mjs";
 import { isExternalAuthorizationDirectory } from "./runtime-files.mjs";
 import { findProjectWords } from "./project-word-check.mjs";
+import { inspectProtectedText } from "./protected-text.mjs";
+import { inspectProtectedAudio } from "./protected-audio.mjs";
+import { auditReleaseUpdate } from "./release-update.mjs";
 import fs from "node:fs";
 import { encodeZipEntry } from "./zip-entry.mjs";
 import crypto from "node:crypto";
@@ -42,6 +45,8 @@ export function auditRelease(
   const root = path.resolve(input),
     issues = [],
     wordFindings = [],
+    protectedTextPackets = [],
+    protectedAudioPackets = [],
     files = [],
     add = (code, file, detail, extra = {}) =>
       issues.push({ code, file, detail, ...extra }),
@@ -97,6 +102,23 @@ export function auditRelease(
       files.length + " files > " + policy.official.maxFiles,
     );
   // Match the ZIP writer: one end record, two headers and two UTF-8 names per file.
+  const updateIssues =
+    fs.existsSync(root) && fs.statSync(root).isDirectory()
+      ? auditReleaseUpdate(root)
+      : [];
+  const releaseEntry =
+    !updateIssues.length && fs.existsSync(path.join(root, "release.json"))
+      ? JSON.parse(fs.readFileSync(path.join(root, "release.json"), "utf8"))
+      : null;
+  const officialIdentifiers = policy.project.officialIdentifiers.map(
+    (item) => ({
+      ...item,
+      files:
+        releaseEntry && item.files.includes("app.js")
+          ? [...item.files, releaseEntry.entry]
+          : item.files,
+    }),
+  );
   let unpackedBytes = 0,
     zipBytes = 22;
   const fileHashes = [],
@@ -158,10 +180,25 @@ export function auditRelease(
       } catch {
         continue;
       }
+      const protectedText = inspectProtectedText(text, {
+          file: rel,
+          enforceWords: policy.project.forbiddenWords.length > 0,
+        }),
+        protectedAudio = inspectProtectedAudio(text, { file: rel });
+      protectedTextPackets.push(...protectedText.packets);
+      protectedAudioPackets.push(...protectedAudio.spans);
+      for (const hit of [...protectedText.issues, ...protectedAudio.issues])
+        add(
+          hit.code,
+          rel,
+          hit.detail ?? "Protected original content failed review",
+          hit,
+        );
       for (const hit of findProjectWords(text, {
         file: rel,
-        officialIdentifiers: policy.project.officialIdentifiers,
+        officialIdentifiers,
         words: policy.project.forbiddenWords,
+        protectedAudio: protectedAudio.spans,
       })) {
         wordFindings.push({
           file: rel,
@@ -169,7 +206,11 @@ export function auditRelease(
           requiredLicenseNotice: requiredNotice?.id ?? null,
           noticeSha256: requiredNotice?.sha256 ?? null,
         });
-        if (!hit.officialIdentifier && !requiredNotice)
+        if (
+          !hit.officialIdentifier &&
+          !requiredNotice &&
+          !hit.protectedAudioData
+        )
           add(
             "FORBIDDEN_WORD",
             rel,
@@ -194,6 +235,7 @@ export function auditRelease(
         add(hit.code, rel, hit.detail, hit);
     }
   }
+  issues.push(...updateIssues);
   if (zipBytes > policy.official.maxBytes)
     add(
       "SIZE_LIMIT",
@@ -216,6 +258,15 @@ export function auditRelease(
     formats,
     forbiddenPattern: forbiddenWord.source,
     wordFindings,
+    protectedTextPackets,
+    protectedAudioPackets,
+    reviewedRuntimeEntry: releaseEntry
+      ? {
+          file: releaseEntry.entry,
+          sha256: releaseEntry.entrySha256,
+          source: "verified-release-descriptor",
+        }
+      : null,
     formatCheckScope:
       "UTF-8/JSON/XML plus binary signature/container structure; not full codec decoding",
     dynamicExecutionScope:

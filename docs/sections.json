@@ -1,11 +1,67 @@
 {
   "schema": 1,
-  "catalogSha256": "3523d70ddfcdf40edef6099a944036eaf37f5885299025560b8dbe9bc44c8f35",
+  "catalogSha256": "2fa2046ece8a1d36d04864b15904d785009b0f45a12e5d6fb73b0f126ab05659",
   "documents": [
+    {
+      "path": "docs/content-data-and-updates.md",
+      "group": "工具接入",
+      "summary": "可选的文字与声音AES数据封装、按需加载、内容地址与安全节点更新检测。",
+      "keywords": [
+        "AES",
+        "Base64",
+        "版本",
+        "缓存",
+        "声音",
+        "台词",
+        "release.json"
+      ],
+      "sections": [
+        {
+          "title": "文本、声音数据与版本更新",
+          "level": 1,
+          "start": 1,
+          "end": 62
+        },
+        {
+          "title": "文字与声音数据",
+          "level": 2,
+          "start": 3,
+          "end": 30
+        },
+        {
+          "title": "内容地址与更新检测",
+          "level": 2,
+          "start": 31,
+          "end": 56
+        },
+        {
+          "title": "验证与公开边界",
+          "level": 2,
+          "start": 57,
+          "end": 62
+        }
+      ],
+      "sha256": "c837b651e4dc5ec460cd77d7cc21ba4ac01332a850f9888559d2125eedd294fc",
+      "lines": 62,
+      "locations": [
+        {
+          "title": "文字与声音数据",
+          "level": 2,
+          "start": 3,
+          "end": 30
+        },
+        {
+          "title": "内容地址与更新检测",
+          "level": 2,
+          "start": 31,
+          "end": 56
+        }
+      ]
+    },
     {
       "path": "docs/capabilities.md",
       "group": "能力与边界",
-      "summary": "107 个运行时模块的源码分类、可选适配器和验证边界",
+      "summary": "111 个运行时模块的源码分类、可选适配器和验证边界",
       "keywords": [
         "骨骼",
         "地形",
@@ -18,7 +74,7 @@
           "title": "能力地图与边界",
           "level": 1,
           "start": 1,
-          "end": 127
+          "end": 131
         },
         {
           "title": "如何判断能力属于哪一层",
@@ -30,7 +86,7 @@
           "title": "全部运行时模块",
           "level": 2,
           "start": 12,
-          "end": 111
+          "end": 115
         },
         {
           "title": "调度、生命周期与短局状态",
@@ -102,35 +158,41 @@
           "title": "玩法与生态模型",
           "level": 3,
           "start": 102,
-          "end": 111
+          "end": 109
+        },
+        {
+          "title": "内容数据与更新",
+          "level": 3,
+          "start": 110,
+          "end": 115
         },
         {
           "title": "对几个容易低估或高估的点",
           "level": 2,
-          "start": 112,
-          "end": 121
+          "start": 116,
+          "end": 125
         },
         {
           "title": "工具与验证在哪里",
           "level": 2,
-          "start": 122,
-          "end": 127
+          "start": 126,
+          "end": 131
         }
       ],
-      "sha256": "b4f0a84992be0d3d8a68a958884fbf05c22742777e223cd7bf10cbeab21391e7",
-      "lines": 127,
+      "sha256": "09553cd6d179b2fc85edb6d5edfd37f44d1202d50547e1dfba86f6fe22f65875",
+      "lines": 131,
       "locations": [
         {
           "title": "全部运行时模块",
           "level": 2,
           "start": 12,
-          "end": 111
+          "end": 115
         },
         {
           "title": "对几个容易低估或高估的点",
           "level": 2,
-          "start": 112,
-          "end": 121
+          "start": 116,
+          "end": 125
         }
       ]
     },
@@ -427,8 +489,8 @@
         "授权"
       ],
       "sections": [],
-      "sha256": "44d7ebca27263493988c3a213b74605e426c8f8d7529539fb83fa9e983838808",
-      "lines": 847,
+      "sha256": "4a038a794014c67946743bb9451f0a343e092d17a5534ce674c5a774a252ac8c",
+      "lines": 855,
       "locations": []
     },
     {

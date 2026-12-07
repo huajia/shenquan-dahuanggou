@@ -1,6 +1,11 @@
 export function findProjectWords(
   source,
-  { file, officialIdentifiers = [], words = ["games", "game", "游戏"] } = {},
+  {
+    file,
+    officialIdentifiers = [],
+    words = ["games", "game", "游戏"],
+    protectedAudio = [],
+  } = {},
 ) {
   let text = source,
     map = Array.from({ length: source.length }, (_, i) => i);
@@ -66,6 +71,11 @@ export function findProjectWords(
         .replace(/[\r\n\t]/g, " "),
       officialIdentifier: approved?.value ?? null,
       source: approved?.source ?? null,
+      ...(protectedAudio.some(
+        (span) => span.start <= index && index + m[0].length <= span.end,
+      )
+        ? { protectedAudioData: true }
+        : {}),
     });
   }
   return hits;

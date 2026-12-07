@@ -1,4 +1,5 @@
 import { contentHash } from "./content-hash.mjs";
+import { resolveAssetURL } from "./asset-revisions.mjs";
 
 const mediaTypes = {
   mp4: "video/mp4",
@@ -81,7 +82,7 @@ export async function readMediaFile(
   try {
     checkSize(bytes ?? 0);
     reset();
-    const response = await fetcher(url, {
+    const response = await fetcher(resolveAssetURL(url), {
       signal: controller.signal,
       cache,
       credentials: "same-origin",

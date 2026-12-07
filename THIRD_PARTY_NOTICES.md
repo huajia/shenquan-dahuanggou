@@ -19,3 +19,5 @@ Vite also installs Lightning CSS and its platform bindings under MPL-2.0. They a
 
 
 Additional development tools install axe-core (MPL-2.0), fast-check (MIT) and Playwright (Apache-2.0) through npm; they retain their package notices. The optional Python tools use Pillow (HPND), NumPy (BSD-3-Clause), FontTools (MIT), vtracer (MIT), Zopfli (Apache-2.0) and their dependencies under their respective licenses. Python/FFmpeg/browser distributions and MobileSAM/PyTorch/model weights are not bundled or relicensed. Choose authorized versions and observe their own distribution requirements if redistributing them.
+
+Optional content-data encryption uses @noble/ciphers 2.4.0 under MIT, installed through npm and pinned in package-lock.json. Bundled decryptors retain its complete MIT notice; no credential or private key is provided by this dependency.

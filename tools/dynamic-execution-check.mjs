@@ -489,3 +489,73 @@ function decodeAttribute(source) {
   for (let i = last; i < source.length; i++) map.push(i);
   return { text, map };
 }
+
+export function visitExecutableScripts(
+  source,
+  { file = "runtime.js" } = {},
+  inspect,
+) {
+  const ext = path.extname(file).toLowerCase();
+  if ([".js", ".mjs", ".cjs"].includes(ext)) inspect(source);
+  else if ([".html", ".svg", ".xml"].includes(ext)) {
+    const tags =
+      /<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<([A-Za-z][\w:.-]*)\b(?:[^>"']|"[^"]*"|'[^']*')*>/g;
+    let match;
+    while ((match = tags.exec(source))) {
+      if (!match[1]) continue;
+      const fullTag = match[1].toLowerCase(),
+        tag = fullTag.split(":").at(-1),
+        attrs = [];
+      const attr = /([^\s=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g;
+      attr.lastIndex = match[0].indexOf(match[1]) + match[1].length;
+      let a;
+      while ((a = attr.exec(match[0]))) {
+        const raw = a[2] ?? a[3] ?? a[4] ?? "",
+          local = raw ? a.index + a[0].lastIndexOf(raw) : a.index;
+        attrs.push({
+          name: a[1].toLowerCase(),
+          value: raw,
+          index: match.index + local,
+        });
+      }
+      for (const a of attrs)
+        if (/^on[a-z]/.test(a.name) && a.value) {
+          const decoded = decodeAttribute(a.value);
+          inspect(decoded.text, a.index, decoded.map, "script");
+        }
+      if (tag === "script") {
+        const close = new RegExp("</" + fullTag + "\\s*>", "gi");
+        close.lastIndex = tags.lastIndex;
+        const end = close.exec(source),
+          bodyEnd = end?.index ?? source.length,
+          start = tags.lastIndex;
+        const type =
+          attrs
+            .find((a) => a.name === "type")
+            ?.value.trim()
+            .toLowerCase() ?? "";
+        if (
+          !type ||
+          type === "module" ||
+          /^(?:(?:text|application)\/(?:x-)?(?:java|ecma)script(?:1\.[0-5])?|text\/(?:jscript|livescript))(?:\s*;|$)/.test(
+            type,
+          )
+        ) {
+          let body = source.slice(start, bodyEnd);
+          if (ext !== ".html")
+            body = body.replace(/<!\[CDATA\[|\]\]>/g, (m) =>
+              " ".repeat(m.length),
+            );
+          if (body.trim())
+            inspect(body, start, null, type === "module" ? "module" : "script");
+        }
+        tags.lastIndex = end ? close.lastIndex : source.length;
+      } else if (["style", "textarea", "title"].includes(tag)) {
+        const close = new RegExp("</" + tag + "\\s*>", "gi");
+        close.lastIndex = tags.lastIndex;
+        const end = close.exec(source);
+        tags.lastIndex = end ? close.lastIndex : source.length;
+      }
+    }
+  }
+}

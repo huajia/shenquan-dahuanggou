@@ -1,3 +1,4 @@
+import { resolveAssetURL } from "./asset-revisions.mjs";
 export class AssetLoadError extends Error {
   constructor(message, { url, attempts, cause } = {}) {
     super(message, { cause });
@@ -199,7 +200,7 @@ export class AssetLoader {
         this.timeoutMs,
       );
       try {
-        image.src = retryUrl(url, requestId);
+        image.src = retryUrl(resolveAssetURL(url), requestId);
       } catch (error) {
         finish(error);
       }

@@ -283,6 +283,14 @@
       "source": "https://registry.npmjs.org/@napi-rs/wasm-runtime/-/wasm-runtime-1.2.6.tgz"
     },
     {
+      "name": "@noble/ciphers",
+      "version": "2.4.0",
+      "license": "MIT",
+      "development": true,
+      "optional": false,
+      "source": "https://registry.npmjs.org/@noble/ciphers/-/ciphers-2.4.0.tgz"
+    },
+    {
       "name": "@oxc-project/types",
       "version": "0.156.0",
       "license": "MIT",

@@ -1,6 +1,6 @@
 # 能力地图与边界
 
-核心源码 src/ 共 107 个运行时 .mjs 模块，另有类型入口 index.d.ts。本页按源码归类，每个模块都能直接打开；数量不是成熟度评分，也不把未提取的项目方案算成已经具备的通用能力。
+核心源码 src/ 共 111 个运行时 .mjs 模块，另有类型入口 index.d.ts。本页按源码归类，每个模块都能直接打开；数量不是成熟度评分，也不把未提取的项目方案算成已经具备的通用能力。
 
 ## 如何判断能力属于哪一层
 
@@ -106,6 +106,10 @@ H2D 投影、深度排序、连续高度场、地形网格、可见段和空间�
 [habitat-world](../src/habitat-world.mjs)、[merge-world](../src/merge-world.mjs)、[silhouette-fit](../src/silhouette-fit.mjs)、[order-strip](../src/order-strip.mjs)、[card-track](../src/card-track.mjs)、[boat-race](../src/boat-race.mjs)、[pin-drop-world](../src/pin-drop-world.mjs)、[stack-cleaver](../src/stack-cleaver.mjs)、[paw-watch](../src/paw-watch.mjs)、[drag-placement](../src/drag-placement.mjs)、[energy-ribbon](../src/energy-ribbon.mjs)、[tail-energy](../src/tail-energy.mjs)、[tail-ledger](../src/tail-ledger.mjs)、[jumping-crowd](../src/jumping-crowd.mjs)、[menu-state](../src/menu-state.mjs)、[definition-variants](../src/definition-variants.mjs)。
 
 边界：是可读、可改、可组合的专用模型，不代表每个模型都附完整成品游戏或通用适配。
+
+### 内容数据与更新
+
+[asset-revisions](../src/asset-revisions.mjs)、[release-monitor](../src/release-monitor.mjs)、[protected-audio](../src/protected-audio.mjs)、[text-table](../src/text-table.mjs) 提供资源内容地址、已校验更新提示和可选的数据还原；接法与边界见[文本、声音数据与版本更新](content-data-and-updates.md)。前端密钥不是保密凭据，平台发现更新仍需要可访问最新版本清单的地址。
 
 [index.mjs](../src/index.mjs) 是聚合入口；也可直接导入单个模块。类型声明覆盖程度以 [index.d.ts](../src/index.d.ts) 为准，不声称已有完整统一声明。
 

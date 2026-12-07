@@ -6,9 +6,12 @@ import crypto from "node:crypto";
 import { encodeZipEntry } from "./zip-entry.mjs";
 import { fileURLToPath } from "node:url";
 import { projectVariant } from "./project-variant.mjs";
+import fs from "node:fs";
+import { protectRuntimeText } from "./protected-text.mjs";
+import { protectedAudioPlugin } from "./protected-audio.mjs";
 
 // Borrow the readable-source -> esbuild -> safe Terser -> size selection pipeline.
-// Bundled code remains executable JS; no eval, program packet or runtime decoder.
+// Bundled code remains executable JS; no eval or program decoder; optional packets contain data only.
 export async function compactRuntime({
   esbuild,
   terser,
@@ -20,6 +23,7 @@ export async function compactRuntime({
   keepDebugger,
 }) {
   const variant = projectVariant(profile, root);
+  const audio = protectedAudioPlugin({ root, option: profile.audioProtection });
   const fileImports = {
     name: "local-module-urls",
     setup(build) {
@@ -41,14 +45,41 @@ export async function compactRuntime({
     write: false,
     format: "iife",
     target: targets,
+    supported: { "template-literal": false },
     legalComments: "inline",
     metafile: true,
-    plugins: [fileImports, ...plugins],
+    plugins: [fileImports, audio.plugin, ...plugins],
   });
-  const source = bundled.outputFiles[0].text;
+  const original = bundled.outputFiles[0].text;
+  const originalIssues = [
+    ...findDynamicExecution(original, { file: "bundle.js" }),
+    ...findUnsupportedWorkers(original, { file: "bundle.js" }),
+  ];
+  if (originalIssues.length)
+    throw Error(
+      "Original runtime inspection failed: " + JSON.stringify(originalIssues),
+    );
+  const protectedText = await protectRuntimeText(original, {
+    esbuild,
+    root,
+    targets,
+    option: profile.textProtection ?? false,
+    enforceWords: profile.target === "iqiyi",
+  });
+  const license =
+    audio.records.length && !protectedText.report.entries
+      ? "/*! @license @noble/ciphers 2.4.0\n" +
+        fs.readFileSync(
+          new URL("../node_modules/@noble/ciphers/LICENSE", import.meta.url),
+          "utf8",
+        ) +
+        "\n*/\n"
+      : "";
+  const source = license + protectedText.code;
   const es = await esbuild.transform(source, {
     loader: "js",
     target: targets,
+    supported: { "template-literal": false },
     minify: true,
     legalComments: "inline",
   });
@@ -103,8 +134,22 @@ export async function compactRuntime({
   );
   return {
     code: selected.code,
+    files: audio.outputs,
     report: {
-      variant: { mode: variant.mode, project: variant.id, reproducible: true },
+      textProtection: protectedText.report,
+      audioProtection: {
+        enabled: audio.records.length > 0,
+        algorithm: "AES-256-GCM",
+        encoding: "Base64",
+        sources: audio.records,
+        videoProtected: false,
+        keyIsPublic: true,
+      },
+      variant: {
+        mode: variant.mode,
+        project: variant.id,
+        reproducible: !protectedText.report.entries && !audio.records.length,
+      },
       esbuild: esbuild.version,
       terserPasses: 4,
       unsafe: false,

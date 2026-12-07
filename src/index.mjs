@@ -18,3 +18,11 @@ export { pixiRendererPlugin } from "./pixi-adapter.mjs";
 export { createRenderSurface } from "./render-surface.mjs";
 export { bindBuiltInInput, bindTopInputWindow } from "./built-in-input.mjs";
 export { CooperativeTask } from "./cooperative-task.mjs";
+
+export {
+  configureAssetRevisions,
+  resolveAssetURL,
+} from "./asset-revisions.mjs";
+export { createReleaseMonitor, validRelease } from "./release-monitor.mjs";
+export { createProtectedAudio, openAudioPacket } from "./protected-audio.mjs";
+export { openTextTable } from "./text-table.mjs";

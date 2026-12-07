@@ -245,3 +245,78 @@ export function bindTopInputWindow(
   element: HTMLElement,
   options?: Record<string, unknown>,
 ): { dispose(): void; [key: string]: unknown };
+
+export interface ReleaseDescriptor {
+  schema: 1;
+  project: string;
+  buildId: string;
+  version: string;
+  entry: string;
+  entryBytes: number;
+  entrySha256: string;
+  stylesheet?: string;
+  stylesheetBytes?: number;
+  stylesheetSha256?: string;
+}
+export interface ReleaseState {
+  status: "current" | "available" | "waiting" | "reloading" | "disposed";
+  current: string;
+  available: ReleaseDescriptor | null;
+  requested: boolean;
+  error: string | null;
+}
+export function validRelease(value: unknown, project: string): boolean;
+export function createReleaseMonitor(options: {
+  project: string;
+  buildId: string;
+  url?: string;
+  baseURL?: string;
+  fetcher?: typeof fetch;
+  environment?: unknown;
+  intervalMs?: number;
+  timeoutMs?: number;
+  canReload?: () => boolean;
+  beforeReload?: (next: ReleaseDescriptor) => unknown | Promise<unknown>;
+  reload?: (url: string) => void;
+  onChange?: (state: ReleaseState) => void;
+}): {
+  start(): void;
+  check(): Promise<ReleaseState>;
+  requestReload(): Promise<boolean>;
+  safePoint(): Promise<boolean>;
+  snapshot(): ReleaseState;
+  dispose(): void;
+};
+export function configureAssetRevisions(
+  files: Record<string, string>,
+  options: { baseURL?: string; revision: string },
+): () => void;
+export function resolveAssetURL(value: string): string;
+export type DataDecryptor = (
+  key: Uint8Array,
+  nonce: Uint8Array,
+  ciphertext: Uint8Array,
+  additionalData: Uint8Array,
+) => Uint8Array;
+export function openTextTable(
+  packet: string,
+  decrypt: DataDecryptor,
+): readonly string[];
+export function openAudioPacket(
+  packet: string,
+  decrypt: DataDecryptor,
+): Uint8Array;
+export function createProtectedAudio(
+  source: string | { url: string },
+  decrypt: DataDecryptor,
+  metadata: { format: "mp3" | "m4a" | "wav"; bytes: number },
+): {
+  readonly format: "mp3" | "m4a" | "wav";
+  readonly bytes: number;
+  readonly protectedAudio: true;
+  loadBytes(options?: {
+    fetcher?: typeof fetch;
+    signal?: AbortSignal;
+    cache?: RequestCache;
+  }): Promise<ArrayBuffer>;
+};

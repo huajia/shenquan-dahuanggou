@@ -1,3 +1,4 @@
+import { resolveAssetURL } from "./asset-revisions.mjs";
 // Sample-only sound output. A result interrupts action sounds and is never queued
 // to play late after resume, a new round, a background transition or a mute.
 export class SampleAudio {
@@ -63,12 +64,24 @@ export class SampleAudio {
           this.controllers.add(controller);
           const timer = setTimeout(() => controller.abort(), this.timeoutMs);
           try {
-            const response = await this.fetcher.call(globalThis, url, {
-              signal: controller.signal,
-              ...(n ? { cache: "reload" } : {}),
-            });
-            if (!response.ok) throw Error("sample-load");
-            bytes = await response.arrayBuffer();
+            if (url?.protectedAudio && typeof url.loadBytes === "function")
+              bytes = await url.loadBytes({
+                fetcher: this.fetcher,
+                signal: controller.signal,
+                cache: n ? "reload" : "default",
+              });
+            else {
+              const response = await this.fetcher.call(
+                globalThis,
+                resolveAssetURL(url),
+                {
+                  signal: controller.signal,
+                  ...(n ? { cache: "reload" } : {}),
+                },
+              );
+              if (!response.ok) throw Error("sample-load");
+              bytes = await response.arrayBuffer();
+            }
             if (controller.signal.aborted) throw Error("sample-timeout");
             break;
           } catch (e) {
@@ -91,13 +104,17 @@ export class SampleAudio {
         ]).finally(() => clearTimeout(decodeTimer));
         if (this.closed) return false;
         this.buffers.set(name, buffer);
-        (this.formats ??= {})[name] = url.endsWith(".m4a")
-          ? "AAC"
-          : url.endsWith(".mp3")
-            ? "MP3"
-            : url.endsWith(".wav")
-              ? "PCM"
-              : "sample";
+        (this.formats ??= {})[name] =
+          url?.format === "m4a" ||
+          (typeof url === "string" && url.endsWith(".m4a"))
+            ? "AAC"
+            : url?.format === "mp3" ||
+                (typeof url === "string" && url.endsWith(".mp3"))
+              ? "MP3"
+              : url?.format === "wav" ||
+                  (typeof url === "string" && url.endsWith(".wav"))
+                ? "PCM"
+                : "sample";
         this.errors = this.errors.filter(
           (e) => e !== name && e !== "audio-unavailable",
         );

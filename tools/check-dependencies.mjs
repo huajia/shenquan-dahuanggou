@@ -168,7 +168,15 @@ function checkNpmDependencies(root, groups) {
   const names = new Set(
     groups.flatMap((g) => {
       if (g === "build")
-        return ["esbuild", "terser", "acorn", "vite", "three", "pixi.js"];
+        return [
+          "esbuild",
+          "terser",
+          "acorn",
+          "vite",
+          "three",
+          "pixi.js",
+          "@noble/ciphers",
+        ];
       if (g === "qa") return ["axe-core", "fast-check", "playwright"];
       throw Error("Unknown dependency group: " + g);
     }),
