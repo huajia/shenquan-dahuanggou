@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "catalogSha256": "2fa2046ece8a1d36d04864b15904d785009b0f45a12e5d6fb73b0f126ab05659",
+  "catalogSha256": "8cc086b8e698f575d3520d58bc49f651147acb30f2c4f21198bd863b450b5282",
   "documents": [
     {
       "path": "docs/content-data-and-updates.md",
       "group": "工具接入",
-      "summary": "可选的文字与声音AES数据封装、按需加载、内容地址与安全节点更新检测。",
+      "summary": "文字与声音AES封装、Vite资源版本清单、安全更新提示与小岛真实接入。",
       "keywords": [
         "AES",
         "Base64",
@@ -13,14 +13,16 @@
         "缓存",
         "声音",
         "台词",
-        "release.json"
+        "release.json",
+        "Vite",
+        "资源更新"
       ],
       "sections": [
         {
           "title": "文本、声音数据与版本更新",
           "level": 1,
           "start": 1,
-          "end": 62
+          "end": 72
         },
         {
           "title": "文字与声音数据",
@@ -35,14 +37,20 @@
           "end": 56
         },
         {
-          "title": "验证与公开边界",
+          "title": "Vite 示例的资源版本发布",
           "level": 2,
           "start": 57,
-          "end": 62
+          "end": 66
+        },
+        {
+          "title": "验证与公开边界",
+          "level": 2,
+          "start": 67,
+          "end": 72
         }
       ],
-      "sha256": "c837b651e4dc5ec460cd77d7cc21ba4ac01332a850f9888559d2125eedd294fc",
-      "lines": 62,
+      "sha256": "24d2647d8370e6cfb2e7bce1f1885bab9daa593f8f9fc07cfb068591b4cbc55e",
+      "lines": 72,
       "locations": [
         {
           "title": "文字与声音数据",
@@ -416,7 +424,7 @@
           "title": "《养一个岛》完整示例",
           "level": 1,
           "start": 1,
-          "end": 54
+          "end": 56
         },
         {
           "title": "本次公开范围",
@@ -452,17 +460,23 @@
           "title": "通用工具接入",
           "level": 2,
           "start": 41,
-          "end": 47
+          "end": 46
         },
         {
           "title": "在线示例如何更新",
           "level": 2,
-          "start": 48,
-          "end": 54
+          "start": 47,
+          "end": 52
+        },
+        {
+          "title": "玩家端版本与资源更新",
+          "level": 2,
+          "start": 53,
+          "end": 56
         }
       ],
-      "sha256": "81b6a5df604a93aa2ed3138625f67d049ccacf78374b170ea5011cf12de00975",
-      "lines": 54,
+      "sha256": "512583bd7f8535914eab1511a71e48da113e18c50d91f7027c628deefc61ecae",
+      "lines": 56,
       "locations": [
         {
           "title": "本次公开范围",

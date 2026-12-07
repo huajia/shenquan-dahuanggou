@@ -1,5 +1,16 @@
 import { readMediaFile } from "./media-file.mjs";
 
+export function validReleasePath(value, extension) {
+  return (
+    typeof value === "string" &&
+    value.length <= 300 &&
+    value
+      .split("/")
+      .every((part) => /^[A-Za-z0-9_-][A-Za-z0-9_.-]*$/.test(part)) &&
+    (!extension || value.endsWith("." + extension))
+  );
+}
+
 export function validRelease(value, project) {
   return (
     value?.schema === 1 &&
@@ -8,19 +19,28 @@ export function validRelease(value, project) {
     /^[A-Za-z0-9_.-]{1,128}$/.test(value.buildId) &&
     typeof value.version === "string" &&
     value.version.length <= 40 &&
-    typeof value.entry === "string" &&
-    /^(?:app|[A-Za-z0-9_-]+\.[a-f0-9]{16})\.js$/.test(value.entry) &&
+    validReleasePath(value.entry, "js") &&
     /^[a-f0-9]{64}$/.test(value.entrySha256) &&
     Number.isSafeInteger(value.entryBytes) &&
     value.entryBytes > 0 &&
     value.entryBytes <= 20_000_000 &&
     (value.stylesheet === undefined ||
-      (typeof value.stylesheet === "string" &&
-        /^[A-Za-z0-9_-]+\.[a-f0-9]{16}\.css$/.test(value.stylesheet) &&
+      (validReleasePath(value.stylesheet, "css") &&
         /^[a-f0-9]{64}$/.test(value.stylesheetSha256) &&
         Number.isSafeInteger(value.stylesheetBytes) &&
         value.stylesheetBytes > 0 &&
-        value.stylesheetBytes <= 20_000_000))
+        value.stylesheetBytes <= 20_000_000)) &&
+    (value.resources === undefined ||
+      (Array.isArray(value.resources) &&
+        value.resources.length <= 1000 &&
+        value.resources.every(
+          (item) =>
+            validReleasePath(item?.file) &&
+            Number.isSafeInteger(item.bytes) &&
+            item.bytes >= 0 &&
+            item.bytes <= 20_000_000 &&
+            /^[a-f0-9]{64}$/.test(item.sha256),
+        )))
   );
 }
 // Checks are repeatable reads. Reload requires the user's request and a safe point.
@@ -129,7 +149,8 @@ export function createReleaseMonitor({
         throw Error("Release descriptor unavailable");
       const text = await response.text();
       if (own.signal.aborted) throw own.signal.reason;
-      if (text.length > 16384) throw Error("Release descriptor exceeds limit");
+      if (text.length > 256 * 1024)
+        throw Error("Release descriptor exceeds limit");
       const next = JSON.parse(text);
       if (!validRelease(next, project))
         throw Error("Invalid or unrelated release descriptor");

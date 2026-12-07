@@ -257,6 +257,7 @@ export interface ReleaseDescriptor {
   stylesheet?: string;
   stylesheetBytes?: number;
   stylesheetSha256?: string;
+  resources?: { file: string; bytes: number; sha256: string }[];
 }
 export interface ReleaseState {
   status: "current" | "available" | "waiting" | "reloading" | "disposed";

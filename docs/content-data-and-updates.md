@@ -50,12 +50,22 @@ monitor.start();
 
 模块不提供固定皮肤。启动、恢复联网、回到前台和前台每分钟检查 release.json；请求不复用 HTTP 缓存。只有新版脚本及样式的完整长度和 SHA 校验通过，才发出 available。缺文件、损坏、超时、无关作品或半发布不打断当前游玩。播放器可以选择“本轮结束后更新”；导航等待安全节点和保存钩子。保存钩子拒绝则保留当前页。卸载后不再提交晚到结果。
 
-`buildBootReleaseGuard` 可生成内联启动检查，兼顾旧 HTML 引用已经撤下的旧脚本；主入口发出 startup-initialized 后由正式 monitor 接管。宿主需要有 update-notice、update-copy、update-reload 元素，外观仍由作品定义。这是可选构建接法，现有 Vite 小岛示例不因库更新而被强制插入新的公共皮肤或更新弹窗。
+`buildBootReleaseGuard` 可生成内联启动检查，兼顾旧 HTML 引用已经撤下的旧脚本；主入口发出 startup-initialized 后由正式 monitor 接管。宿主需要有 update-notice、update-copy、update-reload 元素，外观仍由作品定义。共享模块仍是可选接法；公开小岛示例现已按用户要求接入作品自己的“保存并更新／稍后”提示，不提供跨作品的固定皮肤。
 
 跨版本发现需要能够访问最新 release.json 的稳定地址。平台若把所有请求锁在旧的离线包里，页面就无法推断外面的新版。首次接入前已打开的页面也没有这段检查代码，需要重新进入一次。部署应先上传资源、最后切换清单和 HTML，并保留迁移期间仍在使用的旧资源；客户端不能补回已被服务器删除的资源。
 
+## Vite 示例的资源版本发布
+
+`tools/vite-release.mjs` 的 `versionedReleasePlugin` 为 Vite 提供接入：生成 virtual:release-info，按源码与资源字节计算构建 ID，构建完成后写 release.json。清单包含最终入口、样式及所有输出资源的完整 SHA256 和长度；嵌套的 Vite 内容地址可直接验证，不再假设脚本只能位于根目录。当前适配器要求一个入口和一张输出样式表，多入口或多样式需显式扩展适配器。开发服务器关闭线上更新检测。
+
+图片、声音和脚本继续沿用 Vite 的内容地址和原有加载方式，浏览器更新时请求新地址；不会为了检测新版预先下载全站美术，也不在游玩中强行替换正在使用的资源。最终构建审计回读完整清单，更新提示先验证新版入口和样式。当前小岛生成 33 项资源记录，后续数量以实际构建为准。
+
+小岛示例中的更新按钮等待拖动／涂画／拍照等操作结束，使用原存档键保存当前模型与镜头，保存成功后重新进入新版；写入失败则继续当前页面并提示稍后更新。操作说明对话框打开时，更新提示不抢占它；玩家可选稍后。入口初始化前还有内联检查器，在旧 HTML 的脚本已经撤下时提供更新路径。
+
+本功能不等于发布动作：推送 main 更新源码及 Pages；GitHub Release 需要对应版本标签和发布记录。首次使用本功能之前已打开的旧版仍需手动重新进入一次，此后的版本可由已接入的检测器发现。
+
 ## 验证与公开边界
 
-`tests/release-update.test.mjs` 覆盖内容地址、完整摘要、半发布、超时、并发、安全节点与取消；`tests/protected-content.test.mjs` 覆盖认证、Unicode、模板语义、同步启动、原文检查和声音生命周期。`tests/protected-audio.optional.mjs` 需要 FFmpeg/FFprobe，验证三种声音字节回读、sidecar、内嵌和最终审计，纳入 test:tools。
+`tests/release-update.test.mjs` 覆盖内容地址、完整摘要、半发布、超时、并发、安全节点与取消；`tests/protected-content.test.mjs` 覆盖认证、Unicode、模板语义、同步启动、原文检查和声音生命周期。`tests/protected-audio.optional.mjs` 需要 FFmpeg/FFprobe，验证三种声音字节回读、sidecar、内嵌和最终审计，纳入 test:tools。`tests/vite-release.test.mjs` 验证完整资源清单、同版本资源变更和路径边界；`tests/island-release.optional.mjs` 从实际小岛构建验证发现新版、保存失败阻止导航及更新后存档镜头保留，纳入 test:browser。
 
 AES 实现通过 npm 安装固定的 `@noble/ciphers 2.4.0`（MIT），构建保留完整许可证。仓库不包含密码、Key、账号、会话、生成服务或本机缓存；作品自己也不能把服务端凭据放进这种前端数据封装。桌面浏览器和工具测试不等于任何原生平台认证。

@@ -1898,3 +1898,38 @@ footer a {
     max-width: calc(100vw - 20px);
   }
 }
+.island-update {
+  position: fixed;
+  z-index: 40;
+  top: max(78px, calc(env(safe-area-inset-top) + 74px));
+  right: 16px;
+  max-width: min(360px, calc(100vw - 32px));
+  padding: 13px 16px;
+  color: #584a32;
+  font: 600 14px/1.45 sans-serif;
+  box-shadow: 0 6px 22px #594a3226;
+}
+.island-update[hidden] {
+  display: none;
+}
+.island-update > div {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+.island-update button {
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid #c4b38a;
+  border-radius: 8px;
+  background: #f8efdc;
+  color: inherit;
+  font: inherit;
+}
+.island-update button:first-child {
+  background: #586a41;
+  color: #fff;
+}
+.island-update button:disabled {
+  opacity: 0.6;
+}

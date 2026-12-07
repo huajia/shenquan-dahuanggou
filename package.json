@@ -1,6 +1,6 @@
 {
   "name": "shenquan-dahuanggou",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "神犬大黄狗：从小游戏开发实践整理的模块、工具与经验，附完整小岛示例",
   "type": "module",
@@ -37,7 +37,7 @@
     "workflow": "node tools/engine.mjs",
     "qa": "node tools/qa/cli.mjs run --project examples/island/project.json",
     "test:tools": "node --test tests/qa-audio.optional.mjs tests/qa-media-loop.optional.mjs tests/menu-art-tool.optional.mjs tests/strong-zip.optional.mjs tests/package-roundtrip.optional.mjs tests/protected-audio.optional.mjs",
-    "test:browser": "node --test tests/qa-browser.optional.mjs tests/release-update-browser.optional.mjs",
+    "test:browser": "node --test tests/qa-browser.optional.mjs tests/release-update-browser.optional.mjs tests/island-release.optional.mjs",
     "deps:check": "node tools/check-dependencies.mjs",
     "path-studio": "python tools/path-studio/server.py",
     "pretest:tools": "node tools/prepare-work.mjs",

@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { createRequire } from "node:module";
 import { projectVariant } from "./project-variant.mjs";
+import { validRelease } from "../src/release-monitor.mjs";
 const require = createRequire(import.meta.url);
 const sha = (bytes) => crypto.createHash("sha256").update(bytes).digest("hex");
 function inside(root, relative) {
@@ -141,13 +142,7 @@ export function auditReleaseUpdate(root) {
   if (!fs.existsSync(file)) return [];
   try {
     const info = JSON.parse(fs.readFileSync(file, "utf8"));
-    if (
-      info.schema !== 1 ||
-      typeof info.project !== "string" ||
-      typeof info.buildId !== "string" ||
-      !/^(?:app|[A-Za-z0-9_-]+\.[a-f0-9]{16})\.js$/.test(info.entry) ||
-      !/^(?:styles|[A-Za-z0-9_-]+\.[a-f0-9]{16})\.css$/.test(info.stylesheet)
-    )
+    if (!validRelease(info, info.project) || !info.stylesheet)
       throw Error("Invalid release descriptor");
     const entry = fs.readFileSync(inside(root, info.entry)),
       style = fs.readFileSync(inside(root, info.stylesheet)),
@@ -160,6 +155,13 @@ export function auditReleaseUpdate(root) {
       !html.includes(info.stylesheet)
     )
       throw Error("Release descriptor does not match current runtime");
+    for (const resource of info.resources ?? []) {
+      const bytes = fs.readFileSync(inside(root, resource.file));
+      if (bytes.length !== resource.bytes || sha(bytes) !== resource.sha256)
+        throw Error(
+          "Release resource does not match its descriptor: " + resource.file,
+        );
+    }
     return [];
   } catch (error) {
     return [

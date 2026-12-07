@@ -12,6 +12,19 @@
     <link rel="stylesheet" href="./src/habitat/style.css" />
   </head>
   <body>
+    <aside
+      id="update-notice"
+      class="island-update paper"
+      role="status"
+      aria-live="polite"
+      hidden
+    >
+      <span id="update-copy"></span>
+      <div>
+        <button id="update-reload" type="button">保存并更新</button
+        ><button id="update-later" type="button">稍后</button>
+      </div>
+    </aside>
     <main id="garden" aria-label="生境小岛" data-mode="view">
       <canvas
         id="island"

@@ -1,4 +1,6 @@
 import { IslandMusic } from "./music.mjs";
+import releaseInfo from "virtual:release-info";
+import { bindIslandUpdates } from "./version-updates.mjs";
 import { FrameHost } from "../../../../src/frame-host.mjs";
 import { bindInteractionSurface } from "../../../../src/interaction-surface.mjs";
 import { installWorldUI } from "./world-ui";
@@ -58,6 +60,8 @@ $("controls-start").onclick = () => {
   lastStamp = 0;
   canvas.focus({ preventScroll: true });
   frameHost.invalidate();
+  updates.refresh();
+  updates.safePoint();
 };
 const music = new IslandMusic({
   changed: (state) => {
@@ -208,6 +212,18 @@ let climateView: ClimateView,
 let plants: ClimatePlants;
 let worldUI: any,
   hiddenAt = 0;
+const updates = bindIslandUpdates({
+  buildInfo: releaseInfo,
+  canReload: () =>
+    !stroke && pointers.size === 0 && !captureQueued && !controlsIntro.open,
+  save: () => (ready ? save() : true),
+  beforeReload: () => {
+    paused = true;
+    musicSuspended();
+    frameHost.stop();
+  },
+  blocked: () => controlsIntro.open,
+});
 const paletteTools = {
   habitat: "grass",
   landform: "mountain",
@@ -360,9 +376,11 @@ function save() {
     $("save-state").removeAttribute("data-failed");
     saveDirty = false;
     lastSave = model.time;
+    return true;
   } catch {
     $("save-state").textContent = "本机存储不可用，本次仍可游玩";
     $("save-state").dataset.failed = "true";
+    return false;
   }
 }
 function scheduleSave() {
@@ -915,6 +933,8 @@ function installInput() {
     canvas.classList.remove("dragging");
     gesture = pointers.size ? { spent: true } : null;
     if (!pointers.size) scheduleSave();
+    updates.refresh();
+    updates.safePoint();
   };
   canvas.addEventListener("pointerup", (event) => release(event));
   canvas.addEventListener("pointercancel", (event) => release(event, true));
@@ -1334,6 +1354,7 @@ async function start() {
       fps,
       frames: frameCount,
       frameHost: frameHost.snapshot(),
+      release: updates.snapshot(),
       execution: "main",
       loading: animals.pending.size,
       failed: [...animals.failed],
@@ -1420,6 +1441,7 @@ function frame(stamp: number) {
   feedback.draw(brush, model, stamp, signals);
   climateView.draw(brush, model, stamp, !photoMode);
   if (captureQueued) capturePhoto();
+  updates.safePoint();
 }
 start().catch((error) => {
   console.error(error);

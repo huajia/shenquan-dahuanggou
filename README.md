@@ -35,6 +35,7 @@ npm run preview
 - 一个场景释放了另一个场景还在用的图片或纹理：显式资源租约与引用计数。
 - 存储失败却显示成功、卸载后留下事件：可观察的保存状态与生命周期。
 - 需要骨骼、Pixi 或字体处理时整份复制专用脚本：可选适配器、静态 Pixi 构建、字体子集和缺字检查。
+- 新旧资源缓存混用、打开旧页面后不知道更新：内容地址、资源清单与保存后重新载入。
 - 把本机账号、制作资料和缓存一起发布：源码检查与明确的公开边界。
 
 它不承诺快速开发，也不承诺降低所有开发门槛。玩法、故事、美术、操控、设备性能和真人难度都需要你自己判断。轻量绘制入口不等于完整通用渲染引擎；需要场景图、滤镜等功能时，可接入 Pixi 等已有实现。
@@ -72,7 +73,7 @@ import {FrameHost, SceneScope, ResourcePool, PluginRegistry} from './src/index.m
 
 | 文档与路径 | 摘要：何时看 | 快速定位 | 检索词 |
 |---|---|---|---|
-| [content-data-and-updates.md](docs/content-data-and-updates.md) | 可选的文字与声音AES数据封装、按需加载、内容地址与安全节点更新检测。 | `文字与声音数据` L3–30；`内容地址与更新检测` L31–56 | AES、Base64、版本、缓存、声音、台词、release.json |
+| [content-data-and-updates.md](docs/content-data-and-updates.md) | 文字与声音AES封装、Vite资源版本清单、安全更新提示与小岛真实接入。 | `文字与声音数据` L3–30；`内容地址与更新检测` L31–56 | AES、Base64、版本、缓存、声音、台词、release.json、Vite、资源更新 |
 | [toolbox.md](docs/toolbox.md) | 路径工坊、QA、文案、音频循环、素材处理、构建审计与ZIP压缩 | `安装与可选依赖` L5–19；`音频裁切与循环` L52–109；`路径工坊与 SVG 绑骨` L110–119 | QA、循环音、音频、路径工坊、压缩 |
 | [tools.md](docs/tools.md) | 资源租约、静态 Pixi、字体子集与开发检查 | `Pixi 静态实现` L24–47；`字体子集与缺字` L48–68 | Pixi、字体、插件 |
 
