@@ -1,6 +1,6 @@
 # 能力地图与边界
 
-核心源码 src/ 共 111 个运行时 .mjs 模块，另有类型入口 index.d.ts。本页按源码归类，每个模块都能直接打开；数量不是成熟度评分，也不把未提取的项目方案算成已经具备的通用能力。
+核心源码 src/ 共 115 个运行时 .mjs 模块，另有类型入口 index.d.ts。本页按源码归类，每个模块都能直接打开；数量不是成熟度评分，也不把未提取的项目方案算成已经具备的通用能力。
 
 ## 如何判断能力属于哪一层
 
@@ -19,11 +19,15 @@
 
 边界：宿主和项目仍需成对注册清理；不是完整通用场景编辑器。
 
+可选分批准备：[cooperative-steps](../src/cooperative-steps.mjs)，不新增动画循环。
+
 ### 资源与共享租约
 
 优先级加载、取消与重试、首屏/下一段就绪、内容哈希、资源租约与引用计数。
 
 [asset-loader](../src/asset-loader.mjs)、[resource-pipeline](../src/resource-pipeline.mjs)、[resource-pool](../src/resource-pool.mjs)、[stage-loader](../src/stage-loader.mjs)、[loading-state](../src/loading-state.mjs)、[loading-indicator](../src/loading-indicator.mjs)、[content-hash](../src/content-hash.mjs)、[media-file](../src/media-file.mjs)。
+
+可选资源准备：[classic-module](../src/classic-module.mjs)、[resource-recovery](../src/resource-recovery.mjs)，接入和失败契约见[启动与按需准备](startup-performance.md)。
 
 边界：引用计数由取得/释放租约控制，不会自动识别项目里任意变量的使用。
 
@@ -40,6 +44,8 @@
 Canvas/WebGL 绘制入口、图集、九宫格、贴面与离屏缓存、自适应画质和透视表面。
 
 [render-surface](../src/render-surface.mjs)、[sprite-atlas](../src/sprite-atlas.mjs)、[adaptive-quality](../src/adaptive-quality.mjs)、[canvas-compat](../src/canvas-compat.mjs)、[nine-slice](../src/nine-slice.mjs)、[art-panel](../src/art-panel.mjs)、[scene-materials](../src/scene-materials.mjs)、[view-policy](../src/view-policy.mjs)、[surface-raster](../src/surface-raster.mjs)、[surface-patch](../src/surface-patch.mjs)、[surface-projection](../src/surface-projection.mjs)、[deform-patch](../src/deform-patch.mjs)、[book-patch](../src/book-patch.mjs)。
+
+位图缓存：[raster-image](../src/raster-image.mjs)，准备期间保留原画布，显式释放快照。
 
 边界：轻量精灵入口不是完整 WebGL 场景图；Canvas 回退不提供完整纹理 RGB 染色。
 

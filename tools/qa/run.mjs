@@ -43,7 +43,7 @@ export function renderQualityHtml(report) {
         "</pre></td></tr>",
     )
     .join("");
-  return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>开发验收报告</title><style>body{font:15px system-ui;margin:24px;color:#24303a}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd4d9;padding:8px;text-align:left;vertical-align:top}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:65vw}img{max-height:420px;max-width:45vw}h2{margin-top:36px}</style><h1>开发验收报告：${report.passed ? "机械门禁通过" : "发现需处理的问题"}</h1><p>${escape(report.scope)}</p><p>机械错误 ${report.findings.filter((f) => f.severity === "error").length}；审阅项 ${report.findings.filter((f) => f.severity === "review").length}。未经覆盖的项目列为缺口，不计通过。</p><p><a href="report.json">完整数据与覆盖范围</a> · <a href="media-encoding.json">逐文件实际编码</a></p><table><tr><th>级别</th><th>规则</th><th>说明</th><th>证据</th></tr>${rows}</table>${(report.browser?.runs ?? []).map((run) => "<h2>" + escape(run.viewport.width + "×" + run.viewport.height) + "</h2><p>CPU热点是采样自耗时，包含检测开销，不等于GPU耗时。</p><pre>" + escape(JSON.stringify(run.hotspots ?? [], null, 2)) + "</pre>" + (run.checkpoints ?? []).map((c) => "<figure><figcaption>" + escape(c.name) + '</figcaption><a href="' + escape(c.screenshot) + '"><img src="' + escape(c.screenshot) + '"></a></figure>').join("")).join("")}<h2>覆盖缺口</h2><pre>${escape(JSON.stringify(report.gaps, null, 2))}</pre></html>`;
+  return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>开发验收报告</title><style>body{font:15px system-ui;margin:24px;color:#24303a}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd4d9;padding:8px;text-align:left;vertical-align:top}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:65vw}img{max-height:420px;max-width:45vw}h2{margin-top:36px}</style><h1>开发验收报告：${report.passed ? "机械门禁通过" : "发现需处理的问题"}</h1><p>${escape(report.scope)}</p><p>机械错误 ${report.findings.filter((f) => f.severity === "error").length}；审阅项 ${report.findings.filter((f) => f.severity === "review").length}。未经覆盖的项目列为缺口，不计通过。</p><p><a href="report.json">完整数据与覆盖范围</a> · <a href="media-encoding.json">逐文件实际编码</a></p><table><tr><th>级别</th><th>规则</th><th>说明</th><th>证据</th></tr>${rows}</table>${(report.browser?.runs ?? []).map((run) => "<h2>" + escape(run.viewport.width + "×" + run.viewport.height) + "</h2><p>CPU热点是采样自耗时，包含检测开销，不等于GPU耗时。</p><pre>" + escape(JSON.stringify({ startup: run.startup ?? null, hotspots: run.hotspots ?? [] }, null, 2)) + "</pre>" + (run.checkpoints ?? []).map((c) => "<figure><figcaption>" + escape(c.name) + '</figcaption><a href="' + escape(c.screenshot) + '"><img src="' + escape(c.screenshot) + '"></a></figure>').join("")).join("")}<h2>覆盖缺口</h2><pre>${escape(JSON.stringify(report.gaps, null, 2))}</pre></html>`;
 }
 export async function runQuality(
   projectFile,
@@ -186,6 +186,19 @@ export async function runQuality(
       }
     }
   } else report.gaps.push("No runtime browser routes are declared");
+  for (const run of report.browser?.runs ?? []) {
+    if (!run.startup) report.gaps.push("Startup timing unavailable");
+    else
+      for (const name of run.startup.missing)
+        report.gaps.push(
+          "Startup not measured: " +
+            name +
+            " at " +
+            run.viewport.width +
+            "x" +
+            run.viewport.height,
+        );
+  }
   if (assets.unresolved.length)
     report.gaps.push(
       "Dynamic asset paths need explicit enumeration or route coverage",

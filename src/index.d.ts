@@ -321,3 +321,90 @@ export function createProtectedAudio(
     cache?: RequestCache;
   }): Promise<ArrayBuffer>;
 };
+
+export function runCooperativeSteps(
+  iterator: Iterator<unknown>,
+  options?: {
+    signal?: AbortSignal;
+    budgetMs?: number;
+    maxSteps?: number;
+    document?: Document;
+    now?: () => number;
+  },
+): Promise<void>;
+export function createRasterImage(
+  canvas: HTMLCanvasElement,
+  options?: { changed?: () => void; createBitmap?: typeof createImageBitmap },
+): {
+  image: HTMLCanvasElement | ImageBitmap;
+  pending: boolean;
+  native: boolean;
+  disposed: boolean;
+  dispose(): void;
+};
+export function createClassicModule<T extends object>(options: {
+  url: string;
+  document?: Document;
+  timeoutMs?: number;
+  autoRetry?: boolean;
+  retryDelays?: number[];
+}): {
+  load(options?: { signal?: AbortSignal; priority?: number }): Promise<T>;
+  snapshot(): unknown;
+  dispose(): void;
+};
+export function publishClassicModule(
+  value: object,
+  document?: Document,
+): boolean;
+
+export class AdaptiveQuality {
+  constructor(options?: {
+    levels?: { id: string; detail: number }[];
+    initialLevel?: string;
+    windowMs?: number;
+    minSamples?: number;
+    downCooldownMs?: number;
+    upCooldownMs?: number;
+    recoveryWindows?: number;
+    smoothingMs?: number;
+    maxGapMs?: number;
+  });
+  resetSampling(): void;
+  setMode(mode: string): ReturnType<AdaptiveQuality["snapshot"]>;
+  observe(frame: {
+    now: number;
+    cpuMs: number;
+    active?: boolean;
+    targetFps?: number;
+  }): ReturnType<AdaptiveQuality["snapshot"]>;
+  snapshot(): {
+    mode: string;
+    level: number;
+    id: string;
+    detail: number;
+    targetDetail: number;
+    changes: number;
+    reason: string;
+    lastWindow: unknown;
+  };
+}
+export const resourceRetryDelays: readonly number[];
+export function waitForResourceRetry(
+  ms: number,
+  options?: {
+    signal?: AbortSignal;
+    environment?: typeof globalThis;
+    document?: Document;
+  },
+): Promise<void>;
+export function retryResource<T>(
+  read: (options: { signal?: AbortSignal; attempt: number }) => Promise<T>,
+  options?: {
+    signal?: AbortSignal;
+    delays?: readonly number[];
+    onFailure?: (error: unknown, attempt: number) => void;
+    environment?: typeof globalThis;
+    document?: Document;
+  },
+): Promise<T>;

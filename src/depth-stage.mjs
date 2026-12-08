@@ -1,4 +1,8 @@
-import { ensureCanvasPaths, canvasResolution } from "./canvas-compat.mjs";
+import {
+  ensureCanvasPaths,
+  canvasResolution,
+  resizeCanvasBuffer,
+} from "./canvas-compat.mjs";
 import { drawPatch } from "./deform-patch.mjs";
 import { clientToLogical } from "./coordinate-space.mjs";
 // Bounds include rotated corners and the ground shadow; edge overlap stays visible.
@@ -39,7 +43,7 @@ export class DepthStage {
   constructor(canvas) {
     this.canvas = canvas;
     this.ctx = canvas.getContext("2d", { alpha: false });
-    if (!this.ctx) throw Error("画面初始化失败，请重新打开");
+    if (!this.ctx) throw Error("画面初始化失败");
     this.compat = ensureCanvasPaths(this.ctx);
     this.width = 390;
     this.height = 640;
@@ -58,10 +62,7 @@ export class DepthStage {
     this.camera.cx = 195;
     this.camera.cy = this.height * 0.41;
     const { width: w, height: h } = resolution;
-    if (this.canvas.width !== w || this.canvas.height !== h) {
-      this.canvas.width = w;
-      this.canvas.height = h;
-    }
+    resizeCanvasBuffer(this.canvas, resolution);
     this.ratio = (w / r.width) * scale;
     this.ratioY = (h / r.height) * scale;
     this.offsetX = this.paddingX * this.ratio;

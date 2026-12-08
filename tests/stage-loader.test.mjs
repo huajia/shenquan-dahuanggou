@@ -144,27 +144,28 @@ test("branch changes cancel stale queued work and abort an old probe while the n
   }
 });
 
-test("a failed next image is retried explicitly without reloading a playable current image", async () => {
+test("a failed next image recovers automatically without reloading a playable current image", async () => {
   const requests = [];
-  let recovered = false;
   const loader = createStageLoader({
     retryDelays: [],
     makeImage,
     fetcher: async (url) => {
       requests.push(url);
       return new Response("bytes", {
-        status: url === "next.webp" && !recovered ? 503 : 200,
+        status:
+          url === "next.webp" &&
+          requests.filter((value) => value === url).length === 1
+            ? 503
+            : 200,
       });
     },
   });
   try {
     const first = loader.stage({ current: ["now.webp"], next: ["next.webp"] });
     await first.currentReady;
-    assert.equal((await first.nextReady)[0].reason.status, 503);
-    recovered = true;
-    const retry = loader.retry();
-    await retry.currentReady;
-    assert.equal((await retry.nextReady)[0].status, "fulfilled");
+    const current = loader.get("now.webp");
+    assert.equal((await first.nextReady)[0].status, "fulfilled");
+    assert.equal(loader.get("now.webp"), current);
     assert.deepEqual(requests, ["now.webp", "next.webp", "next.webp"]);
   } finally {
     loader.dispose();

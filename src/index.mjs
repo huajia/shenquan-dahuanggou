@@ -18,6 +18,18 @@ export { pixiRendererPlugin } from "./pixi-adapter.mjs";
 export { createRenderSurface } from "./render-surface.mjs";
 export { bindBuiltInInput, bindTopInputWindow } from "./built-in-input.mjs";
 export { CooperativeTask } from "./cooperative-task.mjs";
+export { runCooperativeSteps } from "./cooperative-steps.mjs";
+export { createRasterImage } from "./raster-image.mjs";
+export {
+  createClassicModule,
+  publishClassicModule,
+} from "./classic-module.mjs";
+export {
+  retryResource,
+  waitForResourceRetry,
+  resourceRetryDelays,
+} from "./resource-recovery.mjs";
+export { AdaptiveQuality } from "./adaptive-quality.mjs";
 
 export {
   configureAssetRevisions,

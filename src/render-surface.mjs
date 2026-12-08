@@ -1,4 +1,4 @@
-import { canvasResolution } from "./canvas-compat.mjs";
+import { canvasResolution, resizeCanvasBuffer } from "./canvas-compat.mjs";
 // New renderer entry: real GPU sprite batches by default, no DOM or built-in skin.
 const vertex = `attribute vec2 p;attribute vec2 uv;attribute vec4 tint;uniform vec2 viewport;varying vec2 vuv;varying vec4 vtint;void main(){gl_Position=vec4(p.x/viewport.x*2.0-1.0,1.0-p.y/viewport.y*2.0,0.0,1.0);vuv=uv;vtint=tint;}`;
 const fragment = `precision mediump float;uniform sampler2D image;varying vec2 vuv;varying vec4 vtint;void main(){gl_FragColor=texture2D(image,vuv)*vtint;}`;
@@ -196,9 +196,9 @@ export class WebGLSprites {
     const r = canvasResolution({ width, height }, dpr);
     this.width = width;
     this.height = height;
-    this.canvas.width = r.width;
-    this.canvas.height = r.height;
-    this.gl.viewport(0, 0, r.width, r.height);
+    const changed = resizeCanvasBuffer(this.canvas, r);
+    if (changed) this.gl.viewport(0, 0, r.width, r.height);
+    return changed;
   }
   begin({ clear = [0, 0, 0, 0] } = {}) {
     if (this.closed || this.lost) return false;
@@ -386,8 +386,7 @@ export class CanvasSprites {
     if (!r) throw Error("Invalid surface size");
     this.width = width;
     this.height = height;
-    this.canvas.width = r.width;
-    this.canvas.height = r.height;
+    return resizeCanvasBuffer(this.canvas, r);
   }
   begin({ clear = [0, 0, 0, 0] } = {}) {
     if (this.closed) return false;

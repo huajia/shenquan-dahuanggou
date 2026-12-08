@@ -2,6 +2,8 @@ import { WindField } from "./grass-field.mjs";
 import { grassGroundGeometry } from "./grass-ground.mjs";
 import { spriteBounds } from "./height-terrain.mjs";
 import { meadowSun } from "./environment-light.mjs";
+import { createRasterImage } from "./raster-image.mjs";
+import { runCooperativeSteps } from "./cooperative-steps.mjs";
 const TAU = Math.PI * 2,
   fract = (x) => x - Math.floor(x);
 export const meadowNoise = (a, b = 0) =>
@@ -109,32 +111,15 @@ function flowers(c, p) {
   }
 }
 function freezeFieldPose(stage, canvas) {
-  const image = stage.canvas.ownerDocument.createElement("img"),
-    pose = { image: canvas, pending: image, native: false };
-  image.onload = () => {
-    if (pose.disposed) return;
-    pose.image = image;
-    pose.pending = null;
-    pose.native = true;
-    canvas.width = 1;
-    canvas.height = 1;
-  };
-  image.onerror = () => {
-    pose.pending = null;
-  };
-  image.src = canvas.toDataURL("image/png");
-  return pose;
+  return createRasterImage(canvas);
 }
 function releasePose(pose) {
-  if (!pose) return;
-  pose.disposed = true;
-  pose.pending?.removeAttribute("src");
-  pose.pending = null;
-  if (pose.image?.removeAttribute) pose.image.removeAttribute("src");
-  else if (pose.image) {
-    pose.image.width = 1;
-    pose.image.height = 1;
-  }
+  pose?.dispose();
+}
+function releasePoseCache(cache) {
+  cache.controller?.abort();
+  cache.frames.forEach(releasePose);
+  if (cache.working) cache.working.width = cache.working.height = 1;
 }
 function drawBatch(c, group, bounds) {
   c.fillStyle = "rgba(32,57,51,.08)";
@@ -242,8 +227,7 @@ export class MeadowField {
     if (key === this.layoutKey) return;
     this.layoutKey = key;
     this.groundCache = new WeakMap();
-    for (const cache of this.poseCache.values())
-      cache.frames.forEach(releasePose);
+    for (const cache of this.poseCache.values()) releasePoseCache(cache);
     this.poseCache.clear();
     releasePose(this.economyCache?.pose);
     this.economyCache = null;
@@ -474,78 +458,113 @@ export class MeadowField {
           height = Math.ceil(bounds.bottom - bounds.top),
           frames = [],
           period = (TAU * 1000) / this.wind.speed;
-        for (let i = 0; i < 8; i++) {
-          const canvas = stage.canvas.ownerDocument.createElement("canvas");
-          canvas.width = width;
-          canvas.height = height;
-          const c = canvas.getContext("2d"),
-            at = (i / 8) * period;
-          c.translate(-bounds.left, -bounds.top);
-          for (const base of groups) {
-            const row = base.map((p) => {
-                const wave = this.wind.sample(p.worldX, p.worldZ, at),
-                  longWave = Math.sin(
-                    p.worldX * 0.006 +
-                      p.worldZ * 0.009 -
-                      at * this.wind.speed * 0.001,
-                  );
-                return {
-                  ...p,
-                  wave,
-                  bend: 0.37 + wave * 0.61 + longWave * 0.09,
-                };
-              }),
-              top = Math.min(...row.map((p) => p.y - p.h)),
-              bottom = Math.max(...row.map((p) => p.y));
-            c.globalAlpha = row[0].alpha;
-            drawBatch(c, row, { y: bottom, h: bottom - top });
-          }
-          frames.push(freezeFieldPose(stage, canvas));
+        cache = {
+          frames,
+          bounds,
+          period,
+          width,
+          height,
+          ready: false,
+          controller: new AbortController(),
+          working: null,
+        };
+        if (this.poseCache.size >= 6) {
+          const oldest = this.poseCache.keys().next().value;
+          releasePoseCache(this.poseCache.get(oldest));
+          this.poseCache.delete(oldest);
         }
-        cache = { frames, bounds, period, width, height };
         this.poseCache.set(key, cache);
+        const own = cache,
+          wind = this.wind;
+        function* prepare() {
+          for (let i = 0; i < 8; i++) {
+            const canvas = stage.canvas.ownerDocument.createElement("canvas");
+            own.working = canvas;
+            canvas.width = width;
+            canvas.height = height;
+            const c = canvas.getContext("2d"),
+              at = (i / 8) * period;
+            c.translate(-bounds.left, -bounds.top);
+            for (const base of groups) {
+              const row = base.map((p) => {
+                  const wave = wind.sample(p.worldX, p.worldZ, at),
+                    longWave = Math.sin(
+                      p.worldX * 0.006 +
+                        p.worldZ * 0.009 -
+                        at * wind.speed * 0.001,
+                    );
+                  return {
+                    ...p,
+                    wave,
+                    bend: 0.37 + wave * 0.61 + longWave * 0.09,
+                  };
+                }),
+                top = Math.min(...row.map((p) => p.y - p.h)),
+                bottom = Math.max(...row.map((p) => p.y));
+              c.globalAlpha = row[0].alpha;
+              drawBatch(c, row, { y: bottom, h: bottom - top });
+              yield;
+            }
+            frames.push(freezeFieldPose(stage, canvas));
+            own.working = null;
+            yield;
+          }
+          own.ready = true;
+        }
+        void runCooperativeSteps(prepare(), {
+          signal: own.controller.signal,
+          document: stage.canvas.ownerDocument,
+        }).catch((error) => {
+          if (!own.controller.signal.aborted) {
+            own.error = String(error.message || error);
+            releasePoseCache(own);
+          }
+        });
       }
-      const phase =
-          ((((time % cache.period) + cache.period) % cache.period) /
-            cache.period) *
-          cache.frames.length,
-        a = Math.floor(phase),
-        b = (a + 1) % cache.frames.length,
-        mix = phase - a,
-        box = cache.bounds,
-        f = focus && layer === "front" ? spriteBounds(focus) : null;
-      const paint = (c, opacity) => {
-        c.globalAlpha = opacity;
-        c.drawImage(
-          cache.frames[a].image,
-          box.left,
-          box.top,
-          cache.width,
-          cache.height,
-        );
-        if (mix > 0.005) {
-          c.globalAlpha = opacity * mix;
+      if (cache.ready) {
+        const phase =
+            ((((time % cache.period) + cache.period) % cache.period) /
+              cache.period) *
+            cache.frames.length,
+          a = Math.floor(phase),
+          b = (a + 1) % cache.frames.length,
+          mix = phase - a,
+          box = cache.bounds,
+          f = focus && layer === "front" ? spriteBounds(focus) : null;
+        const paint = (c, opacity) => {
+          c.globalAlpha = opacity;
           c.drawImage(
-            cache.frames[b].image,
+            cache.frames[a].image,
             box.left,
             box.top,
             cache.width,
             cache.height,
           );
-        }
-      };
-      stage.queueDraw({
-        z: records.at(-1).z,
-        bounds: {
-          x: (box.left + box.right) / 2,
-          y: box.bottom,
-          w: cache.width,
-          h: cache.height,
-        },
-        draw: (c) => paint(c, 1),
-      });
-      cached = true;
-    } else
+          if (mix > 0.005) {
+            c.globalAlpha = opacity * mix;
+            c.drawImage(
+              cache.frames[b].image,
+              box.left,
+              box.top,
+              cache.width,
+              cache.height,
+            );
+          }
+        };
+        stage.queueDraw({
+          z: records.at(-1).z,
+          bounds: {
+            x: (box.left + box.right) / 2,
+            y: box.bottom,
+            w: cache.width,
+            h: cache.height,
+          },
+          draw: (c) => paint(c, 1),
+        });
+        cached = true;
+      }
+    }
+    if (!cached)
       for (const group of groups) {
         const l = Math.min(...group.map((p) => p.bounds.x - p.bounds.w / 2)),
           r = Math.max(...group.map((p) => p.bounds.x + p.bounds.w / 2)),
@@ -592,6 +611,13 @@ export class MeadowField {
       ),
     };
     return { ...this.stats };
+  }
+  dispose() {
+    for (const cache of this.poseCache.values()) releasePoseCache(cache);
+    this.poseCache.clear();
+    releasePose(this.economyCache?.pose);
+    this.economyCache = null;
+    this.layoutKey = "";
   }
 }
 

@@ -15,6 +15,37 @@ function feed(q, start, count, gap, cpu = 2, extra = {}) {
     q.observe({ now: start + i * gap, cpuMs: cpu, ...extra });
   return start + count * gap;
 }
+test("explicit starting level initializes actual detail, preserves auto recovery and never overrides manual selection", () => {
+  const q = new AdaptiveQuality({
+    initialLevel: "balanced",
+    windowMs: 300,
+    minSamples: 4,
+    recoveryWindows: 2,
+  });
+  assert.equal(q.snapshot().id, "balanced");
+  assert.equal(q.snapshot().detail, 0.65);
+  assert.equal(q.snapshot().changes, 0);
+  const t = feed(q, 0, 80, 16.67, 1);
+  assert.equal(q.snapshot().id, "full");
+  q.setMode("economy");
+  feed(q, t, 200, 16.67, 1);
+  assert.equal(q.snapshot().id, "economy");
+  assert.equal(new AdaptiveQuality().snapshot().id, "full");
+  assert.equal(
+    new AdaptiveQuality({
+      levels: [
+        { id: "low", detail: 0.3 },
+        { id: "high", detail: 1 },
+      ],
+      initialLevel: "low",
+    }).snapshot().detail,
+    0.3,
+  );
+  assert.throws(
+    () => new AdaptiveQuality({ initialLevel: "missing" }),
+    /Unknown initial/,
+  );
+});
 test("rendered slow frames lower detail, sustained headroom restores it gradually with bounded windows", () => {
   const q = setup();
   let t = feed(q, 0, 30, 50, 25);

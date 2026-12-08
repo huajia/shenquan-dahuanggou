@@ -56,3 +56,19 @@ export function canvasResolution(
     ratio,
   };
 }
+
+// Assigning either dimension clears pixels and context state, even at the same size.
+export function resizeCanvasBuffer(canvas, { width, height }) {
+  if (![width, height].every((v) => Number.isInteger(v) && v > 0))
+    throw Error("Invalid drawing buffer size");
+  let changed = false;
+  if (canvas.width !== width) {
+    canvas.width = width;
+    changed = true;
+  }
+  if (canvas.height !== height) {
+    canvas.height = height;
+    changed = true;
+  }
+  return changed;
+}

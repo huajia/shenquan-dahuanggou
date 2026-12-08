@@ -1,7 +1,82 @@
 {
   "schema": 1,
-  "catalogSha256": "8cc086b8e698f575d3520d58bc49f651147acb30f2c4f21198bd863b450b5282",
+  "catalogSha256": "25539142809fb4205ee8950130ecf2ab7e3899ab66f35c987b4097c0a17cf663",
   "documents": [
+    {
+      "path": "docs/startup-performance.md",
+      "group": "工具接入",
+      "summary": "引擎启动分段诊断、重复尺寸过滤、起始画质、分批准备、位图快照与经典脚本按需加载。",
+      "keywords": [
+        "启动",
+        "首屏",
+        "FCP",
+        "长任务",
+        "initialLevel",
+        "分片",
+        "位图",
+        "取消"
+      ],
+      "sections": [
+        {
+          "title": "启动诊断与按需准备",
+          "level": 1,
+          "start": 1,
+          "end": 69
+        },
+        {
+          "title": "公共引擎更新",
+          "level": 2,
+          "start": 3,
+          "end": 22
+        },
+        {
+          "title": "经典脚本按需加载",
+          "level": 2,
+          "start": 23,
+          "end": 45
+        },
+        {
+          "title": "开发侧启动采集",
+          "level": 2,
+          "start": 46,
+          "end": 63
+        },
+        {
+          "title": "验证边界",
+          "level": 2,
+          "start": 64,
+          "end": 69
+        }
+      ],
+      "sha256": "bd6c72a1c2c5de14dbde017a01c7de21bcec880eb6d036484501343a92f95e65",
+      "lines": 69,
+      "locations": [
+        {
+          "title": "公共引擎更新",
+          "level": 2,
+          "start": 3,
+          "end": 22
+        },
+        {
+          "title": "经典脚本按需加载",
+          "level": 2,
+          "start": 23,
+          "end": 45
+        },
+        {
+          "title": "开发侧启动采集",
+          "level": 2,
+          "start": 46,
+          "end": 63
+        },
+        {
+          "title": "验证边界",
+          "level": 2,
+          "start": 64,
+          "end": 69
+        }
+      ]
+    },
     {
       "path": "docs/content-data-and-updates.md",
       "group": "工具接入",
@@ -69,7 +144,7 @@
     {
       "path": "docs/capabilities.md",
       "group": "能力与边界",
-      "summary": "111 个运行时模块的源码分类、可选适配器和验证边界",
+      "summary": "115 个运行时模块的源码分类、可选适配器和验证边界",
       "keywords": [
         "骨骼",
         "地形",
@@ -82,7 +157,7 @@
           "title": "能力地图与边界",
           "level": 1,
           "start": 1,
-          "end": 131
+          "end": 137
         },
         {
           "title": "如何判断能力属于哪一层",
@@ -94,113 +169,113 @@
           "title": "全部运行时模块",
           "level": 2,
           "start": 12,
-          "end": 115
+          "end": 121
         },
         {
           "title": "调度、生命周期与短局状态",
           "level": 3,
           "start": 14,
-          "end": 21
+          "end": 23
         },
         {
           "title": "资源与共享租约",
           "level": 3,
-          "start": 22,
-          "end": 29
+          "start": 24,
+          "end": 33
         },
         {
           "title": "插件与外部渲染器",
           "level": 3,
-          "start": 30,
-          "end": 37
+          "start": 34,
+          "end": 41
         },
         {
           "title": "绘制、贴图与画质",
           "level": 3,
-          "start": 38,
-          "end": 45
+          "start": 42,
+          "end": 51
         },
         {
           "title": "空间、地形与遮挡",
           "level": 3,
-          "start": 46,
-          "end": 53
+          "start": 52,
+          "end": 59
         },
         {
           "title": "骨骼、形变、动作与接触",
           "level": 3,
-          "start": 54,
-          "end": 61
+          "start": 60,
+          "end": 67
         },
         {
           "title": "物理与规则原语",
           "level": 3,
-          "start": 62,
-          "end": 69
+          "start": 68,
+          "end": 75
         },
         {
           "title": "输入、坐标与演示",
           "level": 3,
-          "start": 70,
-          "end": 77
+          "start": 76,
+          "end": 83
         },
         {
           "title": "存档、宿主与运营接口",
           "level": 3,
-          "start": 78,
-          "end": 85
+          "start": 84,
+          "end": 91
         },
         {
           "title": "页面内协作计算",
           "level": 3,
-          "start": 86,
-          "end": 93
+          "start": 92,
+          "end": 99
         },
         {
           "title": "环境与视觉反馈",
           "level": 3,
-          "start": 94,
-          "end": 101
+          "start": 100,
+          "end": 107
         },
         {
           "title": "玩法与生态模型",
           "level": 3,
-          "start": 102,
-          "end": 109
+          "start": 108,
+          "end": 115
         },
         {
           "title": "内容数据与更新",
           "level": 3,
-          "start": 110,
-          "end": 115
+          "start": 116,
+          "end": 121
         },
         {
           "title": "对几个容易低估或高估的点",
           "level": 2,
-          "start": 116,
-          "end": 125
+          "start": 122,
+          "end": 131
         },
         {
           "title": "工具与验证在哪里",
           "level": 2,
-          "start": 126,
-          "end": 131
+          "start": 132,
+          "end": 137
         }
       ],
-      "sha256": "09553cd6d179b2fc85edb6d5edfd37f44d1202d50547e1dfba86f6fe22f65875",
-      "lines": 131,
+      "sha256": "7e50ba8a91c25b4a56255f62987bad6fdf9ba5b951d59ccb4d33bd34bfc61ecc",
+      "lines": 137,
       "locations": [
         {
           "title": "全部运行时模块",
           "level": 2,
           "start": 12,
-          "end": 115
+          "end": 121
         },
         {
           "title": "对几个容易低估或高估的点",
           "level": 2,
-          "start": 116,
-          "end": 125
+          "start": 122,
+          "end": 131
         }
       ]
     },

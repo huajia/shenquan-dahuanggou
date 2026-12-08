@@ -1,3 +1,7 @@
+import {
+  resourceRetryDelays,
+  waitForResourceRetry,
+} from "./resource-recovery.mjs";
 const abortError = () => new DOMException("Loading stopped", "AbortError");
 function callerWait(promise, signal) {
   if (!signal) return promise;
@@ -29,7 +33,14 @@ function precedes(a, b) {
   );
 }
 export class ResourcePipeline {
-  constructor({ concurrency = 4, backgroundConcurrency = 2, onChange } = {}) {
+  constructor({
+    concurrency = 4,
+    backgroundConcurrency = 2,
+    onChange,
+    autoRetry = true,
+    retryDelays = resourceRetryDelays,
+    environment = globalThis,
+  } = {}) {
     if (
       !Number.isInteger(concurrency) ||
       concurrency < 2 ||
@@ -38,7 +49,13 @@ export class ResourcePipeline {
       backgroundConcurrency >= concurrency
     )
       throw Error("Invalid resource concurrency");
-    Object.assign(this, { concurrency, backgroundConcurrency });
+    Object.assign(this, {
+      concurrency,
+      backgroundConcurrency,
+      autoRetry,
+      retryDelays,
+      environment,
+    });
     this.tasks = new Map();
     this.queue = [];
     this.listeners = new Set(onChange ? [onChange] : []);
@@ -64,6 +81,7 @@ export class ResourcePipeline {
         status: "idle",
         priority: 10,
         attempts: 0,
+        failures: 0,
         value: null,
         promise: null,
         error: null,
@@ -110,6 +128,23 @@ export class ResourcePipeline {
       this.emit();
     }
   }
+  setConcurrency({
+    concurrency = this.concurrency,
+    backgroundConcurrency = this.backgroundConcurrency,
+  } = {}) {
+    if (
+      !Number.isInteger(concurrency) ||
+      concurrency < 2 ||
+      !Number.isInteger(backgroundConcurrency) ||
+      backgroundConcurrency < 1 ||
+      backgroundConcurrency >= concurrency
+    )
+      throw Error("Invalid resource concurrency");
+    this.concurrency = concurrency;
+    this.backgroundConcurrency = backgroundConcurrency;
+    this.emit();
+    this.schedule();
+  }
   ensure(id, { priority = 0, signal, retry = false } = {}) {
     if (this.closed) return Promise.reject(abortError());
     if (signal?.aborted) return Promise.reject(signal.reason ?? abortError());
@@ -117,6 +152,29 @@ export class ResourcePipeline {
     if (!t) return Promise.reject(Error("Unknown resource: " + id));
     if (t.status === "ready")
       return callerWait(Promise.resolve(t.value), signal);
+    if (t.recovery) {
+      const promoted = priority < t.priority;
+      t.priority = Math.min(priority, t.priority);
+      if (promoted && priority < 10) {
+        t.recovery.abort();
+        t.recovery = null;
+        this.recover(t, 0);
+        this.emit();
+      }
+      return callerWait(t.promise, signal);
+    }
+    if (t.status === "loading") {
+      if (priority < t.priority) {
+        t.priority = priority;
+        if (priority < 10 && t.slot?.background) {
+          t.slot.background = false;
+          this.backgroundRunning--;
+          this.schedule();
+        }
+        this.emit();
+      }
+      return callerWait(t.promise, signal);
+    }
     if (t.status === "failed" && !retry)
       return callerWait(Promise.reject(t.error), signal);
     if (!t.promise || t.status === "failed") {
@@ -188,12 +246,19 @@ export class ResourcePipeline {
   }
   cancel(id) {
     const task = this.tasks.get(id);
-    if (this.closed || !task || !["queued", "loading"].includes(task.status))
+    if (
+      this.closed ||
+      !task ||
+      (!["queued", "loading"].includes(task.status) && !task.recovery)
+    )
       return false;
     if (task.status === "queued") this.removeQueued(task.queueIndex);
     const controller = task.controller;
     task.controller = null;
     controller?.abort();
+    task.recovery?.abort();
+    task.recovery = null;
+    task.failures = 0;
     task.reject(abortError());
     task.promise = null;
     task.resolve = null;
@@ -210,39 +275,69 @@ export class ResourcePipeline {
       this.pump();
     });
   }
+  recover(t, delay) {
+    const recovery = (t.recovery = new AbortController());
+    const ms =
+      delay ??
+      this.retryDelays[Math.min(t.failures - 1, this.retryDelays.length - 1)] ??
+      60000;
+    waitForResourceRetry(ms, {
+      signal: recovery.signal,
+      environment: this.environment,
+    }).then(
+      () => {
+        if (this.closed || t.recovery !== recovery) return;
+        t.recovery = null;
+        t.error = null;
+        this.transition(t, "queued");
+        this.promote(t, this.queue.length);
+        this.emit();
+        this.schedule();
+      },
+      () => {},
+    );
+  }
   pump() {
     while (!this.closed && this.running < this.concurrency) {
       const t = this.takeNext();
       if (!t) break;
-      const background = t.priority >= 10;
+      const slot = (t.slot = { background: t.priority >= 10 });
       this.transition(t, "loading");
       t.attempts++;
       const controller = (t.controller = new AbortController());
       this.running++;
-      if (background) this.backgroundRunning++;
+      if (slot.background) this.backgroundRunning++;
       this.emit();
       Promise.resolve()
         .then(() => {
           if (this.closed || controller.signal.aborted) throw abortError();
-          return t.run({ signal: controller.signal, priority: t.priority });
+          return t.run({
+            signal: controller.signal,
+            priority: t.priority,
+            attempt: t.attempts,
+          });
         })
         .then(
           (value) => {
             if (this.closed || t.controller !== controller) return;
             t.value = value;
+            t.failures = 0;
             this.transition(t, "ready");
             t.resolve(value);
           },
           (error) => {
             if (this.closed || t.controller !== controller) return;
             t.error = error;
+            t.failures++;
             this.transition(t, "failed");
-            t.reject(error);
+            if (this.autoRetry) this.recover(t);
+            else t.reject(error);
           },
         )
         .finally(() => {
           this.running--;
-          if (background) this.backgroundRunning--;
+          if (slot.background) this.backgroundRunning--;
+          if (t.slot === slot) t.slot = null;
           if (t.controller === controller) t.controller = null;
           this.emit();
           this.schedule();
@@ -305,7 +400,8 @@ export class ResourcePipeline {
     this.closed = true;
     for (const t of this.tasks.values()) {
       t.controller?.abort();
-      if (t.status === "queued" || t.status === "loading")
+      t.recovery?.abort();
+      if (t.status === "queued" || t.status === "loading" || t.recovery)
         t.reject(abortError());
     }
     this.listeners.clear();

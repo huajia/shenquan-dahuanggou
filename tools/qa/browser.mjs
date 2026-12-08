@@ -7,6 +7,7 @@ import { playwright, qaDependencyPath } from "./dependencies.mjs";
 import { inspectLayout } from "./layout-probe.mjs";
 import { profileHotspots, issue } from "./rules.mjs";
 import { instrumentCanvasText, inspectCanvasText } from "./canvas-probe.mjs";
+import { instrumentStartup } from "./startup-probe.mjs";
 const mime = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript",
@@ -147,6 +148,8 @@ export async function browserQuality({
           hasTouch: true,
         });
       let cdp,
+        page,
+        startup = null,
         profileStarted = false,
         hotspots = [],
         profileWindow = null;
@@ -161,8 +164,9 @@ export async function browserQuality({
             snapshots: true,
             sources: false,
           });
-        const page = await context.newPage();
+        page = await context.newPage();
         page.setDefaultTimeout(15000);
+        await page.addInitScript(instrumentStartup);
         await page.addInitScript(instrument);
         await page.addInitScript(instrumentCanvasText);
         page.on("pageerror", (e) => errors.push(e.message));
@@ -189,7 +193,14 @@ export async function browserQuality({
         const project = await import(pathToFileURL(adapter).href),
           entry = base + (project.query ?? "");
         await page.goto(entry, { waitUntil: "domcontentloaded" });
-        await project.ready?.(page);
+        await project.ready?.(page, {
+          markStartup: (name) =>
+            page.evaluate((value) => window.__qaMarkStartup(value), name),
+        });
+        startup = await page.evaluate(
+          (ready) => window.__qaFinishStartup(ready),
+          typeof project.ready === "function",
+        );
         const environment = await page.evaluate(() => ({
           userAgent: navigator.userAgent,
           versionMatch: navigator.userAgent.match(/Chrome\/(\d+)/)?.[1] ?? null,
@@ -338,6 +349,7 @@ export async function browserQuality({
         runs.push({
           viewport,
           environment,
+          startup,
           findings,
           network,
           checkpoints,
@@ -347,8 +359,15 @@ export async function browserQuality({
           nativeClientVerified: false,
         });
       } catch (error) {
+        if (!startup && page)
+          try {
+            startup = await page.evaluate(
+              () => window.__qaFinishStartup?.(false) ?? null,
+            );
+          } catch {}
         runs.push({
           viewport,
+          startup,
           findings: [
             ...findings,
             issue("BROWSER_RUN_FAILED", "error", error.message),

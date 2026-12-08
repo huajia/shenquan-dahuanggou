@@ -7,6 +7,7 @@ const defaults = [
 export class AdaptiveQuality {
   constructor({
     levels = defaults,
+    initialLevel,
     windowMs = 1200,
     minSamples = 12,
     downCooldownMs = 2500,
@@ -52,7 +53,11 @@ export class AdaptiveQuality {
       smoothingMs,
       maxGapMs,
     });
-    this.level = levels.length - 1;
+    this.level =
+      initialLevel === undefined
+        ? levels.length - 1
+        : levels.findIndex((v) => v.id === initialLevel);
+    if (this.level < 0) throw Error("Unknown initial quality level");
     this.detail = levels[this.level].detail;
     this.mode = "auto";
     this.changes = 0;

@@ -42,7 +42,7 @@ npm run preview
 
 ## 不止这些：按源码查看能力
 
-运行时已有 **111 个模块**，包括 H2D 与空间遮挡、连续地形、物理关系适配、关节/IK/形变、Rigby 分层 SVG、生态与玩法模型、内置输入法、广告回执和排行适配。完整分类、源码入口与各自局限见[能力地图](docs/capabilities.md)。
+运行时已有 **115 个模块**，包括 H2D 与空间遮挡、连续地形、物理关系适配、关节/IK/形变、Rigby 分层 SVG、生态与玩法模型、内置输入法、广告回执和排行适配。完整分类、源码入口与各自局限见[能力地图](docs/capabilities.md)。
 
 开发端还提供[工具箱](docs/toolbox.md)：路径工坊、SVG 自动绑骨、自动操作与界面 QA、文案导出、真实媒体解码、裁切与循环音、菜单切图、构建审计及标准 ZIP 强压缩。需要 Python、FFmpeg、模型或浏览器的功能均单独说明依赖。
 
@@ -73,6 +73,7 @@ import {FrameHost, SceneScope, ResourcePool, PluginRegistry} from './src/index.m
 
 | 文档与路径 | 摘要：何时看 | 快速定位 | 检索词 |
 |---|---|---|---|
+| [startup-performance.md](docs/startup-performance.md) | 引擎启动分段诊断、重复尺寸过滤、起始画质、分批准备、位图快照与经典脚本按需加载。 | `公共引擎更新` L3–22；`经典脚本按需加载` L23–45；`开发侧启动采集` L46–63；`验证边界` L64–69 | 启动、首屏、FCP、长任务、initialLevel、分片、位图、取消 |
 | [content-data-and-updates.md](docs/content-data-and-updates.md) | 文字与声音AES封装、Vite资源版本清单、安全更新提示与小岛真实接入。 | `文字与声音数据` L3–30；`内容地址与更新检测` L31–56 | AES、Base64、版本、缓存、声音、台词、release.json、Vite、资源更新 |
 | [toolbox.md](docs/toolbox.md) | 路径工坊、QA、文案、音频循环、素材处理、构建审计与ZIP压缩 | `安装与可选依赖` L5–19；`音频裁切与循环` L52–109；`路径工坊与 SVG 绑骨` L110–119 | QA、循环音、音频、路径工坊、压缩 |
 | [tools.md](docs/tools.md) | 资源租约、静态 Pixi、字体子集与开发检查 | `Pixi 静态实现` L24–47；`字体子集与缺字` L48–68 | Pixi、字体、插件 |
@@ -81,7 +82,7 @@ import {FrameHost, SceneScope, ResourcePool, PluginRegistry} from './src/index.m
 
 | 文档与路径 | 摘要：何时看 | 快速定位 | 检索词 |
 |---|---|---|---|
-| [capabilities.md](docs/capabilities.md) | 111 个运行时模块的源码分类、可选适配器和验证边界 | `全部运行时模块` L12–115；`对几个容易低估或高估的点` L116–125 | 骨骼、地形、物理、Fake Worker、能力 |
+| [capabilities.md](docs/capabilities.md) | 115 个运行时模块的源码分类、可选适配器和验证边界 | `全部运行时模块` L12–121；`对几个容易低估或高估的点` L122–131 | 骨骼、地形、物理、Fake Worker、能力 |
 
 ### 架构与边界
 

@@ -68,17 +68,22 @@ test("loading has no browser dependency, required sets can change without imposi
   silent.dispose();
   pipeline.dispose();
 });
-test("loading retry exposes failure and busy state, serializes repeated requests, and releases subscriptions", async () => {
-  const pipeline = new ResourcePipeline();
+test("automatic recovery exposes real failure state and releases subscriptions", async () => {
+  const pipeline = new ResourcePipeline({ retryDelays: [1] });
   let tries = 0;
   pipeline.define("picture", () => {
     if (!tries++) throw Error("missing");
     return 1;
   });
-  const state = createLoadingState(pipeline, { required: ["picture"] });
-  await assert.rejects(pipeline.ensure("picture"));
-  assert.equal(state.snapshot().canEnter, false);
-  await state.retry();
+  let observedFailure = false;
+  const state = createLoadingState(pipeline, {
+    required: ["picture"],
+    render: (s) => {
+      if (s.failed.length && !s.canEnter) observedFailure = true;
+    },
+  });
+  await pipeline.ensure("picture");
+  assert.equal(observedFailure, true);
   assert.equal(state.snapshot().canEnter, true);
   assert.equal(tries, 2);
   state.dispose();
@@ -136,8 +141,8 @@ test("disposing active resources leaves an empty summary even when an ignored ab
   assert.equal(p.summary().total, 0);
   assert.equal(p.snapshot().failed.length, 0);
 });
-test("immediate retry owns its abort controller even while the previous attempt is finishing", async () => {
-  const p = new ResourcePipeline();
+test("automatic recovery owns its new abort controller and disposal stops the pending attempt", async () => {
+  const p = new ResourcePipeline({ retryDelays: [0] });
   let attempts = 0,
     secondSignal;
   p.define("picture", ({ signal }) => {
@@ -145,10 +150,9 @@ test("immediate retry owns its abort controller even while the previous attempt 
     secondSignal = signal;
     return new Promise(() => {});
   });
-  const done = p
-    .ensure("picture")
-    .catch(() => p.ensure("picture", { retry: true }));
-  await flush();
+  const done = p.ensure("picture");
+  for (let i = 0; i < 100 && !secondSignal; i++)
+    await new Promise((resolve) => setTimeout(resolve, 1));
   assert.equal(attempts, 2);
   assert.ok(secondSignal);
   assert.equal(secondSignal.aborted, false);
