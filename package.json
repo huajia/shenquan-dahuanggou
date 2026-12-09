@@ -1,6 +1,6 @@
 {
   "name": "shenquan-dahuanggou",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "神犬大黄狗：从小游戏开发实践整理的模块、工具与经验，附完整小岛示例",
   "type": "module",
