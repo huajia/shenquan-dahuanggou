@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>应用预览</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="identity">
+        <span class="symbol">▣</span>
+        <div>
+          <h1>应用预览</h1>
+          <p>官方预览组件在本机运行，直接读取当前产物。</p>
+        </div>
+      </div>
+      <div class="actions">
+        <a
+          href="https://creator.iqiyi.com/interactive-app/catalog/create"
+          target="_blank"
+          rel="noopener"
+          >官方代码来源 ↗</a
+        ><button id="toggle-controls" aria-expanded="true">收起设置</button
+        ><button id="reload">↻ 刷新应用</button
+        ><a id="open" target="_blank" rel="noopener">单独打开 ↗</a>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <label>当前应用<select id="app" aria-label="当前应用"></select></label>
+        <fieldset>
+          <legend>预览环境</legend>
+          <div id="modes" class="modes"></div>
+        </fieldset>
+        <div class="device-controls">
+          <label
+            >常用设备<select id="size" aria-label="常用设备"></select
+          ></label>
+          <div class="orientation" role="group" aria-label="屏幕方向">
+            <button id="portrait" aria-pressed="true">▯ 竖屏</button
+            ><button id="landscape" aria-pressed="false">▭ 横屏</button>
+          </div>
+        </div>
+        <div class="dimension">
+          <span>作品实际可用</span><strong id="dimensions">—</strong>
+          <p id="mode-note"></p>
+        </div>
+        <section class="package">
+          <div class="section-heading">
+            <h2>包体与运行</h2>
+            <button id="check" aria-label="重新检查包体">↻</button>
+          </div>
+          <p id="bytes">正在检查…</p>
+          <p id="files"></p>
+          <p class="muted">ZIP 压缩体积另由正式打包器校验。</p>
+          <div id="package-issues"></div>
+        </section>
+        <div class="scope">
+          使用官方网页的预览组件与加载代码；无须登录或上传。原生能力仍需在爱奇艺
+          App 验证。
+        </div>
+      </aside>
+      <section class="workspace">
+        <div class="stage-heading">
+          <span id="stage-name">本地尺寸检查</span
+          ><span class="local">● 本机预览</span>
+        </div>
+        <div id="stage">
+          <div id="screen-wrap">
+            <div id="screen">
+              <iframe
+                id="preview"
+                title="可操作应用预览"
+                allow="autoplay; fullscreen 'none'"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+        <footer>
+          <span id="status">正在打开应用…</span
+          ><button id="show-errors">
+            运行记录 <span id="error-count">0</span>
+          </button>
+        </footer>
+        <section id="errors" hidden>
+          <div class="section-heading">
+            <h2>运行记录</h2>
+            <button id="clear-errors">清空</button>
+          </div>
+          <p class="muted">
+            记录资源和脚本错误；“页面已载入”不代表玩法已验收。
+          </p>
+          <ol id="error-list"></ol>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="/app.mjs"></script>
+  </body>
+</html>

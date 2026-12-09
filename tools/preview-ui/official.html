@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>官方预览组件 · 本地运行</title>
+    <link rel="stylesheet" href="/official-runtime/official-preview.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #fff;
+      }
+      #official-error {
+        font: 12px system-ui;
+        color: #a92828;
+        white-space: pre-wrap;
+        padding: 8px;
+      }
+      #official-error:empty {
+        display: none;
+      }
+      .app-preview-phone {
+        margin: 0 !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="official-root"></div>
+    <div id="official-error" role="alert"></div>
+    <script src="/official-runtime/vue.js"></script>
+    <script src="/official-runtime/icons.js"></script>
+    <script type="module" src="/official.mjs"></script>
+  </body>
+</html>

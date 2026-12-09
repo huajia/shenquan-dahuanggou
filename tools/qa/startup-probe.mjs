@@ -1,7 +1,7 @@
 // Development-only init script. No player UI, runtime import or network upload.
 // Called through Playwright before navigation; all times use the page time origin.
-export function instrumentStartup() {
-  if (window.top !== window) return;
+export function instrumentStartup({ includeFrames = false } = {}) {
+  if (!includeFrames && window.top !== window) return;
   const names = ["entry-executed", "core-ready", "first-playable"];
   const milestones = Object.fromEntries(names.map((name) => [name, null]));
   const tasks = [];

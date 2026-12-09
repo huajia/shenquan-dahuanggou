@@ -73,6 +73,7 @@ import {FrameHost, SceneScope, ResourcePool, PluginRegistry} from './src/index.m
 
 | 文档与路径 | 摘要：何时看 | 快速定位 | 检索词 |
 |---|---|---|---|
+| [official-preview.md](docs/official-preview.md) | 官方网页预览组件、ZIP校验和Service Worker在本地运行，无须登录上传，自动QA与iPhone/iPad横竖屏。 | `使用` L3–14；`实际复用的代码` L15–27；`自动 QA` L28–47；`范围` L48–53 | 官方预览、本地预览、Service Worker、ZIP、iPhone、iPad、QA |
 | [platform-capability-warnings.md](docs/platform-capability-warnings.md) | 爱奇艺目标能力范围与IndexedDB启动读取预警，包外报告及源码位置，保留通用浏览器目标。 | `何时启用` L3–16；`IndexedDB启动风险` L17–26；`报告与范围` L27–37 | IndexedDB、权限、启动卡顿、预警、warnings、iqiyi |
 | [startup-performance.md](docs/startup-performance.md) | 引擎启动分段诊断、重复尺寸过滤、起始画质、分批准备、位图快照与经典脚本按需加载。 | `公共引擎更新` L3–22；`经典脚本按需加载` L23–45；`开发侧启动采集` L46–63；`验证边界` L64–69 | 启动、首屏、FCP、长任务、initialLevel、分片、位图、取消 |
 | [content-data-and-updates.md](docs/content-data-and-updates.md) | 文字与声音AES封装、Vite资源版本清单、安全更新提示与小岛真实接入。 | `文字与声音数据` L3–30；`内容地址与更新检测` L31–56 | AES、Base64、版本、缓存、声音、台词、release.json、Vite、资源更新 |

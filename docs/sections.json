@@ -1,7 +1,81 @@
 {
   "schema": 1,
-  "catalogSha256": "91a84e3e612647b9fcf116ccd7d02ef1cf141802c0adfbdc162f1fa11091bb7f",
+  "catalogSha256": "3b4156b73cf41f0c4ef30310a0ae7f993676961f8922b30d6dd92255ae3907ca",
   "documents": [
+    {
+      "path": "docs/official-preview.md",
+      "summary": "官方网页预览组件、ZIP校验和Service Worker在本地运行，无须登录上传，自动QA与iPhone/iPad横竖屏。",
+      "group": "工具接入",
+      "sections": [
+        {
+          "title": "官方预览代码在本地运行",
+          "level": 1,
+          "start": 1,
+          "end": 53
+        },
+        {
+          "title": "使用",
+          "level": 2,
+          "start": 3,
+          "end": 14
+        },
+        {
+          "title": "实际复用的代码",
+          "level": 2,
+          "start": 15,
+          "end": 27
+        },
+        {
+          "title": "自动 QA",
+          "level": 2,
+          "start": 28,
+          "end": 47
+        },
+        {
+          "title": "范围",
+          "level": 2,
+          "start": 48,
+          "end": 53
+        }
+      ],
+      "keywords": [
+        "官方预览",
+        "本地预览",
+        "Service Worker",
+        "ZIP",
+        "iPhone",
+        "iPad",
+        "QA"
+      ],
+      "sha256": "43ed38651b5c80ce04843bf56ca964be1e5c49a3c08e8a5f23f02ecdbdb889ce",
+      "lines": 53,
+      "locations": [
+        {
+          "title": "使用",
+          "level": 2,
+          "start": 3,
+          "end": 14
+        },
+        {
+          "title": "实际复用的代码",
+          "level": 2,
+          "start": 15,
+          "end": 27
+        },
+        {
+          "title": "自动 QA",
+          "level": 2,
+          "start": 28,
+          "end": 47
+        },
+        {
+          "title": "范围",
+          "level": 2,
+          "start": 48,
+          "end": 53
+        }
+      ]
+    },
     {
       "path": "docs/platform-capability-warnings.md",
       "group": "工具接入",

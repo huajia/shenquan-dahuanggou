@@ -37,11 +37,12 @@
     "workflow": "node tools/engine.mjs",
     "qa": "node tools/qa/cli.mjs run --project examples/island/project.json",
     "test:tools": "node --test tests/qa-audio.optional.mjs tests/qa-media-loop.optional.mjs tests/menu-art-tool.optional.mjs tests/strong-zip.optional.mjs tests/package-roundtrip.optional.mjs tests/protected-audio.optional.mjs tests/platform-capability-pack.optional.mjs",
-    "test:browser": "node --test tests/qa-browser.optional.mjs tests/release-update-browser.optional.mjs tests/island-release.optional.mjs tests/startup-optimizations.optional.mjs tests/classic-module.optional.mjs tests/startup-probe.optional.mjs tests/render-surface.optional.mjs",
+    "test:browser": "node --test tests/qa-browser.optional.mjs tests/release-update-browser.optional.mjs tests/island-release.optional.mjs tests/startup-optimizations.optional.mjs tests/classic-module.optional.mjs tests/startup-probe.optional.mjs tests/render-surface.optional.mjs tests/interactive-preview.optional.mjs tests/host-container.optional.mjs tests/official-preview.optional.mjs",
     "deps:check": "node tools/check-dependencies.mjs",
     "path-studio": "python tools/path-studio/server.py",
     "pretest:tools": "node tools/prepare-work.mjs",
-    "pretest:browser": "node tools/prepare-work.mjs"
+    "pretest:browser": "node tools/prepare-work.mjs",
+    "view": "node tools/preview.mjs --project examples/island/project.json"
   },
   "devDependencies": {
     "@noble/ciphers": "2.4.0",

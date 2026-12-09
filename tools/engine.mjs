@@ -14,6 +14,7 @@ const own = path.dirname(fileURLToPath(import.meta.url)),
 export const modes = Object.freeze({
   doctor: "只读检查配置、目录和依赖",
   preview: "替换当前预览，构建时审计，不生成ZIP",
+  view: "打开可操作的本机设备与容器预览，不构建或导包",
   verify: "运行项目测试，再审计当前产物，不生成ZIP",
   qa: "自动通关、界面、资源与性能验收，不生成上传包",
   audit: "只审计当前产物，不生成ZIP",
@@ -207,6 +208,30 @@ export async function runEngine(
     version = JSON.parse(
       fs.readFileSync(within(root, config.versionFile), "utf8"),
     ).version;
+  if (mode === "view") {
+    const { createPreviewServer } = await import("./preview.mjs");
+    const preview = createPreviewServer({
+      projects: [path.resolve(options["--project"])],
+    });
+    if (options["--dry-run"]) {
+      print({
+        mode,
+        root,
+        runtime: within(root, config.runtime),
+        port: 4178,
+        createsZip: false,
+        writesRuntime: false,
+      });
+      return;
+    }
+    print({
+      mode,
+      url: await preview.start(),
+      apps: preview.entries.map((entry) => entry.title),
+      createsZip: false,
+    });
+    return;
+  }
   const commands = [];
   if (mode === "release") {
     const milestone = requireReleaseMilestone([

@@ -1,9 +1,6 @@
 {
   "output": "work/island-qa",
-  "textSources": [
-    "examples/island/src",
-    "examples/island/index.html"
-  ],
+  "textSources": ["examples/island/src", "examples/island/index.html"],
   "browserAdapter": "examples/island/qa-browser.mjs",
   "browsers": {
     "chromium": {}
@@ -14,9 +11,12 @@
       "height": 844
     },
     {
-      "width": 1280,
-      "height": 900
+      "width": 820,
+      "height": 1180
     }
   ],
-  "trace": true
+  "trace": true,
+  "previewPage": true,
+  "orientations": ["portrait", "landscape"],
+  "hostContainers": ["direct"]
 }
