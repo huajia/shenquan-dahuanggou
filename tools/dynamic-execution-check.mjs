@@ -1,6 +1,11 @@
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  capabilityPolicy,
+  browserCapabilityRules,
+  capabilityGlobalNames,
+} from "./platform-capability-policy.mjs";
 const require = createRequire(import.meta.url);
 let parser;
 function parse(text, sourceType) {
@@ -55,7 +60,7 @@ function children(node) {
 // Static analysis only: never invokes, imports or evaluates submitted code.
 export function findDynamicExecution(
   source,
-  { file = "runtime.js", workers = false } = {},
+  { file = "runtime.js", workers = false, capabilities = false } = {},
 ) {
   const findings = [],
     lines = [0];
@@ -104,6 +109,7 @@ export function findDynamicExecution(
     }
     const root = { parent: null, function: true, bindings: new Map() },
       scopes = new WeakMap(),
+      parents = new WeakMap(),
       nodes = [],
       assignments = [];
     const declare = (scope, name, value) => {
@@ -176,7 +182,10 @@ export function findDynamicExecution(
         node.left.type === "Identifier"
       )
         assignments.push({ scope, name: node.left.name, value: node.right });
-      for (const child of children(node)) stack.push({ node: child, scope });
+      for (const child of children(node)) {
+        if (capabilities) parents.set(child, node);
+        stack.push({ node: child, scope });
+      }
     }
     const binding = (scope, name) => {
       for (let s = scope; s; s = s.parent)
@@ -216,7 +225,12 @@ export function findDynamicExecution(
       if (n.type === "Identifier") {
         const b = binding(scope, n.name);
         if (!b)
-          return new Set(globals.has(n.name) ? [globals.get(n.name)] : []);
+          return new Set([
+            ...(globals.has(n.name) ? [globals.get(n.name)] : []),
+            ...(capabilities && capabilityGlobalNames.has(n.name)
+              ? ["cap:" + n.name]
+              : []),
+          ]);
         if (seen.has(b)) return new Set();
         seen = new Set(seen).add(b);
         return union(
@@ -248,6 +262,17 @@ export function findDynamicExecution(
           out = new Set();
         if (base.has("global")) {
           if (globals.has(key)) out.add(globals.get(key));
+        }
+        if (capabilities) {
+          if (base.has("global") && capabilityGlobalNames.has(key))
+            out.add("cap:" + key);
+          for (const value of base)
+            if (value.startsWith("cap:") && key !== null)
+              out.add(
+                ["call", "apply", "bind"].includes(key)
+                  ? value
+                  : value + "." + key,
+              );
         }
         if (base.has("navigator") && key === "serviceWorker")
           out.add("service-worker-container");
@@ -314,6 +339,178 @@ export function findDynamicExecution(
       return new Set();
     }
     for (const n of nodes) {
+      if (capabilities) {
+        const scope = scopes.get(n),
+          parent = parents.get(n);
+        const keyOnly =
+          n.type === "Identifier" &&
+          ((parent?.type === "MemberExpression" &&
+            parent.property === n &&
+            !parent.computed) ||
+            (["Property", "MethodDefinition", "PropertyDefinition"].includes(
+              parent?.type,
+            ) &&
+              parent.key === n &&
+              !parent.computed &&
+              !parent.shorthand) ||
+            (parent?.type === "VariableDeclarator" && parent.id === n) ||
+            (functions.has(parent?.type) &&
+              (parent.params.includes(n) || parent.id === n)) ||
+            [
+              "ClassDeclaration",
+              "ClassExpression",
+              "LabeledStatement",
+              "BreakStatement",
+              "ContinueStatement",
+              "ImportSpecifier",
+              "ImportDefaultSpecifier",
+              "ImportNamespaceSpecifier",
+            ].includes(parent?.type));
+        const reference =
+          ["Identifier", "MemberExpression", "CallExpression"].includes(
+            n.type,
+          ) && !keyOnly;
+        const emit = (code, api, detail, section, extra = {}) => {
+          report(code, original(n.start), api, detail);
+          Object.assign(findings.at(-1), {
+            severity: "warning",
+            api,
+            authority:
+              code === "PLATFORM_INDEXEDDB_STARTUP_REVIEW"
+                ? "user-startup-guidance"
+                : code === "PLATFORM_WEB_PERMISSION_ROUTE"
+                  ? "engine-official-route-policy"
+                  : "official-document-review",
+            policySource: capabilityPolicy.source + section,
+            ...extra,
+          });
+        };
+        if (reference) {
+          const paths = [...resolve(n, scope)]
+            .filter((value) => value.startsWith("cap:"))
+            .map((value) => value.slice(4));
+          for (const [api, code, detail, section] of browserCapabilityRules)
+            if (paths.includes(api)) {
+              let ancestor = n,
+                inFunction = false;
+              while ((ancestor = parents.get(ancestor)))
+                if (functions.has(ancestor.type)) {
+                  inFunction = true;
+                  break;
+                }
+              emit(code, api, detail, section, {
+                executionContext: inFunction ? "function-body" : "top-level",
+                startupTiming: "not-proven-by-static-analysis",
+              });
+            }
+          if (
+            n.type === "MemberExpression" &&
+            n.computed &&
+            property(n, scope) === null &&
+            [...resolve(n.object, scope)].some((value) =>
+              ["cap:navigator", "cap:iqiyi", "cap:screen", "global"].includes(
+                value,
+              ),
+            )
+          )
+            emit(
+              "PLATFORM_DYNAMIC_MEMBER_REVIEW",
+              "computed browser member",
+              "浏览器/平台对象使用动态属性，无法静态确认实际能力，请核对键值来源。",
+              "#s2-4",
+            );
+        }
+        if (["CallExpression", "NewExpression"].includes(n.type)) {
+          let callee = n.callee,
+            args = n.arguments ?? [],
+            key =
+              callee.type === "MemberExpression"
+                ? property(callee, scope)
+                : null,
+            targets = resolve(callee, scope);
+          if (
+            callee.type === "MemberExpression" &&
+            resolve(callee.object, scope).has("reflect") &&
+            ["apply", "construct"].includes(key)
+          ) {
+            targets = resolve(args[0], scope);
+            args = args[key === "apply" ? 2 : 1]?.elements ?? [];
+          } else if (key === "call") args = args.slice(1);
+          else if (key === "apply") args = args[1]?.elements ?? [];
+          const nativeMember =
+            key === "nativeCallback" ||
+            (["call", "apply"].includes(key) &&
+              callee.object?.type === "MemberExpression" &&
+              property(callee.object, scope) === "nativeCallback");
+          if (
+            (targets.has("cap:iqiyi.nativeCallback") || nativeMember) &&
+            key !== "bind"
+          ) {
+            const group = constant(args[0], scope),
+              method = constant(args[1], scope),
+              api =
+                group && method
+                  ? group + "." + method
+                  : "iqiyi.nativeCallback(dynamic)";
+            if (!group || !method)
+              emit(
+                "PLATFORM_API_DYNAMIC_REVIEW",
+                api,
+                "原生组名或方法由运行时决定，无法静态核对官方清单，请检查调用来源。",
+                "#s3",
+              );
+            else if (!capabilityPolicy.nativeMethods[group]?.includes(method))
+              emit(
+                "PLATFORM_API_UNDOCUMENTED",
+                api,
+                "官方 API 清单未收录此组名/方法，请核对拼写及当前文档。",
+                "#s3",
+              );
+          }
+          // Engine wrappers are identified as candidates, never as proof of transport.
+          if (
+            ["call", "subscribe"].includes(key) &&
+            !targets.has("cap:iqiyi.nativeCallback")
+          ) {
+            const group = constant(n.arguments[0], scope),
+              method = constant(n.arguments[1], scope);
+            if (
+              group &&
+              method &&
+              capabilityPolicy.nativeMethods[group] &&
+              !capabilityPolicy.nativeMethods[group].includes(method)
+            )
+              emit(
+                "PLATFORM_API_UNDOCUMENTED",
+                group + "." + method,
+                "疑似桥接调用的方法未收录于官方清单，请核对该包装器。",
+                "#s3",
+                { confidence: "wrapper-candidate" },
+              );
+          }
+          if (
+            targets.has("cap:addEventListener") ||
+            [...targets].some((value) =>
+              /^cap:(?:document|navigator)\.addEventListener$/.test(value),
+            )
+          ) {
+            const event = constant(n.arguments[0], scope);
+            if (
+              [
+                "deviceorientation",
+                "deviceorientationabsolute",
+                "devicemotion",
+              ].includes(event)
+            )
+              emit(
+                "PLATFORM_WEB_PERMISSION_ROUTE",
+                event,
+                "浏览器传感器事件请核对是否绕过官方 Device.openGyroscope 授权与生命周期。",
+                "#s3-5",
+              );
+          }
+        }
+      }
       if (
         ![
           "CallExpression",
@@ -379,74 +576,12 @@ export function findDynamicExecution(
         );
     }
   }
-  const ext = path.extname(file).toLowerCase();
-  if ([".js", ".mjs", ".cjs"].includes(ext)) inspect(source);
-  else if ([".html", ".svg", ".xml"].includes(ext)) {
-    const tags =
-      /<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<([A-Za-z][\w:.-]*)\b(?:[^>"']|"[^"]*"|'[^']*')*>/g;
-    let match;
-    while ((match = tags.exec(source))) {
-      if (!match[1]) continue;
-      const fullTag = match[1].toLowerCase(),
-        tag = fullTag.split(":").at(-1),
-        attrs = [];
-      const attr = /([^\s=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g;
-      attr.lastIndex = match[0].indexOf(match[1]) + match[1].length;
-      let a;
-      while ((a = attr.exec(match[0]))) {
-        const raw = a[2] ?? a[3] ?? a[4] ?? "",
-          local = raw ? a.index + a[0].lastIndexOf(raw) : a.index;
-        attrs.push({
-          name: a[1].toLowerCase(),
-          value: raw,
-          index: match.index + local,
-        });
-      }
-      for (const a of attrs)
-        if (/^on[a-z]/.test(a.name) && a.value) {
-          const decoded = decodeAttribute(a.value);
-          inspect(decoded.text, a.index, decoded.map, "script");
-        }
-      if (tag === "script") {
-        const close = new RegExp("</" + fullTag + "\\s*>", "gi");
-        close.lastIndex = tags.lastIndex;
-        const end = close.exec(source),
-          bodyEnd = end?.index ?? source.length,
-          start = tags.lastIndex;
-        const type =
-          attrs
-            .find((a) => a.name === "type")
-            ?.value.trim()
-            .toLowerCase() ?? "";
-        if (
-          !type ||
-          type === "module" ||
-          /^(?:(?:text|application)\/(?:x-)?(?:java|ecma)script(?:1\.[0-5])?|text\/(?:jscript|livescript))(?:\s*;|$)/.test(
-            type,
-          )
-        ) {
-          let body = source.slice(start, bodyEnd);
-          if (ext !== ".html")
-            body = body.replace(/<!\[CDATA\[|\]\]>/g, (m) =>
-              " ".repeat(m.length),
-            );
-          if (body.trim())
-            inspect(body, start, null, type === "module" ? "module" : "script");
-        }
-        tags.lastIndex = end ? close.lastIndex : source.length;
-      } else if (["style", "textarea", "title"].includes(tag)) {
-        const close = new RegExp("</" + tag + "\\s*>", "gi");
-        close.lastIndex = tags.lastIndex;
-        const end = close.exec(source);
-        tags.lastIndex = end ? close.lastIndex : source.length;
-      }
-    }
-  }
+  visitExecutableScripts(source, { file }, inspect);
   const seen = new Set();
   return findings
     .sort((a, b) => a.index - b.index)
     .filter((hit) => {
-      const key = hit.index + ":" + hit.kind;
+      const key = hit.index + ":" + hit.code + ":" + hit.kind;
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
@@ -457,39 +592,8 @@ export function findUnsupportedWorkers(source, options = {}) {
     (hit) => hit.code === "PLATFORM_UNSUPPORTED_WORKER",
   );
 }
-function decodeAttribute(source) {
-  let text = "",
-    map = [],
-    last = 0;
-  const entities =
-    /&#x([\da-f]+);?|&#(\d+);?|&(quot|apos|amp|lt|gt|Tab|NewLine);/gi;
-  for (const m of source.matchAll(entities)) {
-    text += source.slice(last, m.index);
-    for (let i = last; i < m.index; i++) map.push(i);
-    const n = m[1] ? parseInt(m[1], 16) : m[2] ? Number(m[2]) : null,
-      value =
-        n !== null
-          ? n > 0 && n <= 0x10ffff
-            ? String.fromCodePoint(n)
-            : "\uFFFD"
-          : {
-              quot: '"',
-              apos: "'",
-              amp: "&",
-              lt: "<",
-              gt: ">",
-              tab: "\t",
-              newline: "\n",
-            }[m[3].toLowerCase()];
-    text += value;
-    for (let i = 0; i < value.length; i++) map.push(m.index);
-    last = m.index + m[0].length;
-  }
-  text += source.slice(last);
-  for (let i = last; i < source.length; i++) map.push(i);
-  return { text, map };
-}
-
+// Shared extraction: both execution and content policies inspect exactly the
+// same runtime files, executable script bodies and decoded event attributes.
 export function visitExecutableScripts(
   source,
   { file = "runtime.js" } = {},
@@ -558,4 +662,36 @@ export function visitExecutableScripts(
       }
     }
   }
+}
+function decodeAttribute(source) {
+  let text = "",
+    map = [],
+    last = 0;
+  const entities =
+    /&#x([\da-f]+);?|&#(\d+);?|&(quot|apos|amp|lt|gt|Tab|NewLine);/gi;
+  for (const m of source.matchAll(entities)) {
+    text += source.slice(last, m.index);
+    for (let i = last; i < m.index; i++) map.push(i);
+    const n = m[1] ? parseInt(m[1], 16) : m[2] ? Number(m[2]) : null,
+      value =
+        n !== null
+          ? n > 0 && n <= 0x10ffff
+            ? String.fromCodePoint(n)
+            : "\uFFFD"
+          : {
+              quot: '"',
+              apos: "'",
+              amp: "&",
+              lt: "<",
+              gt: ">",
+              tab: "\t",
+              newline: "\n",
+            }[m[3].toLowerCase()];
+    text += value;
+    for (let i = 0; i < value.length; i++) map.push(m.index);
+    last = m.index + m[0].length;
+  }
+  text += source.slice(last);
+  for (let i = last; i < source.length; i++) map.push(i);
+  return { text, map };
 }

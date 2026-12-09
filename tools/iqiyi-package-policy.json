@@ -35,13 +35,14 @@
   },
   "project": {
     "forbiddenWords": [],
-    "forbiddenSchemes": [
-      "javascript",
-      "vbscript"
-    ],
+    "forbiddenSchemes": ["javascript", "vbscript"],
     "officialIdentifiers": [],
     "requiredLicenseNotices": [],
-    "excludedRootDirectories": []
+    "excludedRootDirectories": [],
+    "indexedDBPolicy": {
+      "allowed": true,
+      "startupGuidance": "Warn only. Avoid startup reads; missing database/store, blocked open, failed or pending reads must not block play. Prefer deferred background reads with deadlines and failure handling."
+    }
   },
   "scope": "Historical platform profile, not a current platform certification. Check the linked official documentation before submission."
 }

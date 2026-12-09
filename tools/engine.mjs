@@ -328,6 +328,8 @@ export async function runEngine(
       fileCount: report.fileCount,
       zipBytes: report.zipBytes,
       unpackedBytes: report.unpackedBytes,
+      platformCapabilities: report.platformCapabilities,
+      warnings: report.warnings,
       report: file,
     });
   };

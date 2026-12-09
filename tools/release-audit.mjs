@@ -3,6 +3,10 @@ import {
   findDynamicExecution,
   findUnsupportedWorkers,
 } from "./dynamic-execution-check.mjs";
+import {
+  findPlatformCapabilityWarnings,
+  capabilitySummary,
+} from "./platform-capability-check.mjs";
 import { isExternalAuthorizationDirectory } from "./runtime-files.mjs";
 import { findProjectWords } from "./project-word-check.mjs";
 import { inspectProtectedText } from "./protected-text.mjs";
@@ -44,6 +48,7 @@ export function auditRelease(
 ) {
   const root = path.resolve(input),
     issues = [],
+    warnings = [],
     wordFindings = [],
     protectedTextPackets = [],
     protectedAudioPackets = [],
@@ -180,6 +185,8 @@ export function auditRelease(
       } catch {
         continue;
       }
+      if (policy.id === packagePolicy.id)
+        warnings.push(...findPlatformCapabilityWarnings(text, { file: rel }));
       const protectedText = inspectProtectedText(text, {
           file: rel,
           enforceWords: policy.project.forbiddenWords.length > 0,
@@ -245,6 +252,16 @@ export function auditRelease(
   return {
     root,
     passed: !issues.length,
+    warnings,
+    platformCapabilities:
+      policy.id === packagePolicy.id
+        ? { enabled: true, ...capabilitySummary(warnings) }
+        : {
+            enabled: false,
+            target: "browser",
+            warningCount: 0,
+            requiresReview: false,
+          },
     policyId: policy.id,
     policySource: policy.source.url,
     officialExtensions: [...allowed],

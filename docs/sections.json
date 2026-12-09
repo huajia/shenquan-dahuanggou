@@ -1,7 +1,68 @@
 {
   "schema": 1,
-  "catalogSha256": "25539142809fb4205ee8950130ecf2ab7e3899ab66f35c987b4097c0a17cf663",
+  "catalogSha256": "91a84e3e612647b9fcf116ccd7d02ef1cf141802c0adfbdc162f1fa11091bb7f",
   "documents": [
+    {
+      "path": "docs/platform-capability-warnings.md",
+      "group": "工具接入",
+      "summary": "爱奇艺目标能力范围与IndexedDB启动读取预警，包外报告及源码位置，保留通用浏览器目标。",
+      "keywords": [
+        "IndexedDB",
+        "权限",
+        "启动卡顿",
+        "预警",
+        "warnings",
+        "iqiyi"
+      ],
+      "sections": [
+        {
+          "title": "平台能力与启动读取预警",
+          "level": 1,
+          "start": 1,
+          "end": 37
+        },
+        {
+          "title": "何时启用",
+          "level": 2,
+          "start": 3,
+          "end": 16
+        },
+        {
+          "title": "IndexedDB启动风险",
+          "level": 2,
+          "start": 17,
+          "end": 26
+        },
+        {
+          "title": "报告与范围",
+          "level": 2,
+          "start": 27,
+          "end": 37
+        }
+      ],
+      "sha256": "4651fd53ae0c40cec67b3d2eb3802fabe27d31be7eb3bce41f0c7e8ed0023912",
+      "lines": 37,
+      "locations": [
+        {
+          "title": "何时启用",
+          "level": 2,
+          "start": 3,
+          "end": 16
+        },
+        {
+          "title": "IndexedDB启动风险",
+          "level": 2,
+          "start": 17,
+          "end": 26
+        },
+        {
+          "title": "报告与范围",
+          "level": 2,
+          "start": 27,
+          "end": 37
+        }
+      ]
+    },
     {
       "path": "docs/startup-performance.md",
       "group": "工具接入",

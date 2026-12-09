@@ -17,7 +17,7 @@ export function auditOfficialPolicy(configFile) {
     return p;
   };
   const rules = [
-    ["WEB_STORAGE", /\b(?:localStorage|sessionStorage|indexedDB)\b/],
+    ["WEB_STORAGE", /\b(?:localStorage|sessionStorage)\b/],
     ["WEB_VIBRATION", /navigator\s*\.\s*vibrate/],
     ["WEB_SHARE", /navigator\s*\.\s*(?:share|clipboard)/],
     ["WEB_LOCATION", /navigator\s*\.\s*geolocation/],

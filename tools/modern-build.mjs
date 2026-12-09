@@ -2,6 +2,12 @@ import {
   findDynamicExecution,
   findUnsupportedWorkers,
 } from "./dynamic-execution-check.mjs";
+import {
+  findPlatformCapabilityWarnings,
+  capabilitySummary,
+  printCapabilityWarnings,
+} from "./platform-capability-check.mjs";
+import path from "node:path";
 import crypto from "node:crypto";
 import { encodeZipEntry } from "./zip-entry.mjs";
 import { fileURLToPath } from "node:url";
@@ -132,10 +138,45 @@ export async function compactRuntime({
       .filter(([, value]) => value.bytesInOutput > 0)
       .map(([file, value]) => ({ file, bytes: value.bytesInOutput })),
   );
+  const capabilityWarnings =
+      profile.target === "iqiyi"
+        ? findPlatformCapabilityWarnings(selected.code, { file: "bundle.js" })
+        : [],
+    sourceWarnings = [],
+    sourceInspectionSkipped = [];
+  if (profile.target === "iqiyi")
+    for (const { file } of included) {
+      const absolute = path.resolve(root, file);
+      if (!/\.(?:js|mjs|cjs)$/i.test(file) || !fs.existsSync(absolute)) {
+        sourceInspectionSkipped.push(file);
+        continue;
+      }
+      sourceWarnings.push(
+        ...findPlatformCapabilityWarnings(fs.readFileSync(absolute, "utf8"), {
+          file: absolute,
+        }),
+      );
+    }
+  printCapabilityWarnings(
+    sourceWarnings.length ? sourceWarnings : capabilityWarnings,
+  );
+  const platformCapabilities =
+    profile.target === "iqiyi"
+      ? {
+          enabled: true,
+          ...capabilitySummary(capabilityWarnings),
+          warnings: capabilityWarnings,
+          sourceWarnings,
+          sourceInspectionSkipped,
+          sourceInspectionScope:
+            "Included original JS files for navigation; may contain tree-shaken branches. Final selected bundle warnings describe emitted code.",
+        }
+      : { enabled: false, target: "browser", warnings: [] };
   return {
     code: selected.code,
     files: audio.outputs,
     report: {
+      platformCapabilities,
       textProtection: protectedText.report,
       audioProtection: {
         enabled: audio.records.length > 0,

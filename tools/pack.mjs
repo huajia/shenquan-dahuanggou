@@ -1,3 +1,4 @@
+import { printCapabilityWarnings } from "./platform-capability-check.mjs";
 import { runtimeFiles } from "./runtime-files.mjs";
 import { policyFor, auditRelease } from "./release-audit.mjs";
 import { prepareStrongZip } from "./strong-zip.mjs";
@@ -31,6 +32,7 @@ fs.mkdirSync(path.dirname(reportPath), { recursive: true });
 fs.writeFileSync(reportPath, JSON.stringify(before, null, 2));
 if (blocking.length)
   throw Error("Release audit rejected package: " + JSON.stringify(blocking));
+printCapabilityWarnings(before.warnings);
 const standardZipBytes =
   22 +
   runtimeFiles(root).reduce(
@@ -159,6 +161,9 @@ fs.mkdirSync(path.dirname(target), { recursive: true });
 fs.writeFileSync(target, zip);
 
 const result = {
+  platformCapabilities: approved.platformCapabilities,
+  capabilityWarnings: approved.warnings,
+  capabilityReport: path.basename(reportPath),
   releaseMilestone: { ...milestone.record, recordSha256: milestone.sha256 },
   compression: {
     encoder: strong.encoder,

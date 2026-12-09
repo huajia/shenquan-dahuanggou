@@ -1,0 +1,14 @@
+{
+  "url": "https://pages.iqiyi.com/up/interactive-app.html",
+  "retrievedAt": "2026-12-09T06:50:42.388Z",
+  "sha256": "eca092b6ac9443267a210432e0996f77eadccd362d08c2d32be1f7884229b07f",
+  "capabilitySectionText": "4、支持的能力列表\n下表汇总互动小应用涉及的主要能力及开始支持的爱奇艺APP版本。\n分类\n需要覆盖的能力\n状态\n\n页面与渲染\nHTML、CSS、ES 语法、Canvas 2D、WebGL、SVG、动画、媒体查询\n支持\n\n资源加载\n包内资源、data URL、blob URL、动态 import、字体\n支持\n\n存储\nlocalStorage、sessionStorage、IndexedDB、Cookie、Cache API\n支持\n\n媒体与设备权限\n图片选择、拍摄、录音、传感器、相机、麦克风\nV17.9.5以上版本支持\n\n\n",
+  "nativeApiSummaryText": "已支持的API：\n能力\n方法名\n状态\n最低爱奇艺客户端版本\n\n打开爱奇艺分享能力\nShare.share\n已支持\niOS 17.9.2 / Android 17.9.0\n\n请求或展示激励广告\nAd.showRewardAdByH5Game\n已支持\niOS 17.9.2 / Android 17.9.0\n\n本地存储\nStorage.get 和 Storage.set\n已支持\niOS 17.9.2 / Android 17.9.2\n\n读取地理位置\nLocation.getCurrentLocation\n已支持\niOS 17.9.5 / Android 17.9.5\n\n打开陀螺仪\nDevice.openGyroscope\n已支持\niOS 17.9.5 / Android 17.9.5\n\n关闭陀螺仪\nDevice.stopGyroscope\n已支持\niOS 17.9.5 / Android 17.9.5\n\n读取相册图片\nMedia.selectImage\n已支持\niOS 17.9.5 / Android 17.9.5\n\n写入图片至相册\nMedia.saveImageToGallery\n已支持\niOS 17.9.5 / Android 17.9.5\n\n读取摄像头权限\nCamera.requestAccess\n已支持\niOS 17.9.5 / Android 17.9.5\n\n读取麦克风权限\nMicrophone.requestAccess\n已支持\niOS 17.9.5 / Android 17.9.5\n\n读取用户头像昵称\nUser.getProfile\n已支持\niOS 17.9.5 / Android 17.9.5\n\n读取用户播放历史\napiCall.play_record\n已支持\niOS 17.9.5 / Android 17.9.5\n\n排行榜读/写\napiCall.rank 和 apiCall.rank.report\n已支持\niOS 17.9.5 / Android 17.9.5\n\n播放页成就级别\nPlayer.h5GameLevel\n已支持\n播放器 H5 场景\n\n播放页关闭小应用\nPlayer.h5GameClose\n已支持\n播放器 H5 场景\n\n保存视频到相册\nMedia.createVideoSaveTask、appendVideoChunk、queryVideoSaveTask、commitVideoSaveTask、abortVideoSaveTask\n已支持\niOS 17.10.0 / Android 17.10.0\n\n触发设备震动\nDevice.vibrate\n已支持\niOS 17.10.0 / Android 17.10.0\n\n用户收藏列表\napiCall.collect_list\n已支持\niOS 17.10.0 / Android 17.10.0\n\n用户赞过列表\napiCall.like_list\n已支持\niOS 17.10.0 / Android 17.10.0\n\n用户首次注册时间\napiCall.register_time\n已支持\niOS 17.10.0 / Android 17.10.0\n\n用户关注列表\napiCall.follow_list\n已支持\niOS 17.10.0 / Android 17.10.0\n\n用户弹幕和评论\napiCall.comment_bullet_list\n已支持\niOS 17.10.0 / Android 17.10.0\n\n用户追剧列表\napiCall.chase_list\n已支持\niOS 17.10.0 / Android 17.10.0\n\n用户预约列表\napiCall.subscribe_list\n已支持\niOS 17.10.0 / Android 17.10.0\n\n\n",
+  "additionalDocumentedMethods": [
+    "Device.setScreenOrientation",
+    "apiCall.sensitive_word.check"
+  ],
+  "storagePrimaryGuidance": "17.9.2+以Native Storage作为主存储，不要再把localStorage当主存储。",
+  "captureGuidance": "Camera/Microphone.requestAccess returns permission, not a MediaStream. The page explicitly allows getUserMedia after grant.",
+  "userCorrection": "IndexedDB allowed; avoid startup reads and do not block play on missing/blocked/failed/pending storage."
+}

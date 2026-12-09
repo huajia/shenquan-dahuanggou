@@ -5,8 +5,16 @@ import {
   findDynamicExecution,
   findUnsupportedWorkers,
 } from "./dynamic-execution-check.mjs";
-export function auditPlatform(root) {
-  const issues = [];
+import {
+  findPlatformCapabilityWarnings,
+  capabilitySummary,
+  printCapabilityWarnings,
+} from "./platform-capability-check.mjs";
+export function auditPlatform(root, { target = "browser" } = {}) {
+  if (!["browser", "iqiyi"].includes(target))
+    throw Error("Unknown target profile: " + target);
+  const issues = [],
+    warnings = [];
   let files = 0;
   function walk(dir) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -18,6 +26,10 @@ export function auditPlatform(root) {
         files++;
         const name = path.relative(root, file).replaceAll("\\", "/"),
           source = fs.readFileSync(file, "utf8");
+        if (target === "iqiyi")
+          warnings.push(
+            ...findPlatformCapabilityWarnings(source, { file: name }),
+          );
         for (const hit of [
           ...findDynamicExecution(source, { file: name }),
           ...findUnsupportedWorkers(source, { file: name }),
@@ -31,6 +43,16 @@ export function auditPlatform(root) {
     passed: issues.length === 0,
     files,
     issues,
+    warnings,
+    platformCapabilities:
+      target === "iqiyi"
+        ? { enabled: true, ...capabilitySummary(warnings) }
+        : {
+            enabled: false,
+            target: "browser",
+            warningCount: 0,
+            requiresReview: false,
+          },
     scope:
       "Target-platform runtime check: no native workers or dynamic JavaScript generation. Page-local cooperative tasks are supported.",
   };
@@ -39,7 +61,11 @@ if (
   process.argv[1] &&
   path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 ) {
-  const result = auditPlatform(process.argv[2] ?? "dist/island");
+  const profileAt = process.argv.indexOf("--profile");
+  const result = auditPlatform(process.argv[2] ?? "dist/island", {
+    target: profileAt < 0 ? "browser" : process.argv[profileAt + 1],
+  });
+  printCapabilityWarnings(result.warnings);
   console.log(JSON.stringify(result, null, 2));
   if (!result.passed) process.exitCode = 1;
 }
